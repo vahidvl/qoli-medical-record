@@ -1,0 +1,17 @@
+{
+  "name": "qoli-dashboard-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP stdio server for reading and updating Qoli (Tileh) medical record dashboard (local or live GitHub sync).",
+  "type": "module",
+  "main": "server.mjs",
+  "bin": {
+    "qoli-dashboard-mcp": "./server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "license": "MIT"
+}
