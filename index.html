@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پرونده پزشکی جامع و پویا — قلی (تیله)</title>
+  <meta name="description" content="سیستم تعاملی، مبتنی بر شواهد (EBVM) و دیتابیس‌محور پرونده پزشکی قلی (تیله) با قابلیت افزودن، ویرایش، آپلود فایل، همگام‌سازی گیت‌هاب و گزارش قابل پرینت برای دامپزشک.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-group">
+          <h1 class="brand-title">
+            <span class="brand-dot" aria-hidden="true"></span>
+            پرونده پزشکی جامع و پویا — قلی (تیله)
+          </h1>
+          <div class="header-chips" id="header-chips"></div>
+        </div>
+        <div class="header-actions no-print">
+          <button class="btn" id="btn-sync-modal" type="button" title="مدیریت دیتابیس و همگام‌سازی گیت‌هاب">
+            <span class="sync-dot synced" id="header-sync-dot"></span>
+            <span id="header-sync-label">دیتابیس</span>
+          </button>
+          <button class="btn" id="btn-theme-toggle" type="button" title="تغییر تم روشن/تیره">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label">تم تیره</span>
+          </button>
+          <button class="btn btn-primary" id="btn-quick-print" type="button">
+            🖨️ پرینت گزارش دامپزشک
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs-wrap no-print">
+        <nav class="tabs" role="tablist" aria-label="تب‌های پرونده">
+          <button class="tab-btn active" role="tab" data-tab="overview" aria-selected="true">
+            📊 نمای کلی لایه‌بندی‌شده
+          </button>
+          <button class="tab-btn" role="tab" data-tab="timeline" aria-selected="false">
+            🕒 تایم‌لاین تعاملی کامل
+          </button>
+          <button class="tab-btn" role="tab" data-tab="datacloud" aria-selected="false">
+            ☁️ ابر داده و نقاط کور
+          </button>
+          <button class="tab-btn" role="tab" data-tab="analysis" aria-selected="false">
+            🧠 تحلیل تخصصی و خط درمانی
+          </button>
+          <button class="tab-btn" role="tab" data-tab="report" aria-selected="false">
+            📄 گزارش فنی دامپزشک (پرینت)
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="sync-banner no-print" id="sync-banner" style="display:none;">
+    <div class="sync-banner-inner">
+      <div id="sync-banner-text">تغییرات محلی در حافظه مرورگر ذخیره شده و آماده ثبت دائمی در گیت‌هاب است.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" id="btn-banner-sync" type="button">☁️ همگام‌سازی با گیت‌هاب</button>
+        <button class="btn btn-sm" id="btn-banner-backup" type="button">💾 دانلود بکاپ JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="app-main" id="app-main">
+    <section class="tab-panel active" id="tab-overview" role="tabpanel"></section>
+    <section class="tab-panel" id="tab-timeline" role="tabpanel"></section>
+    <section class="tab-panel" id="tab-datacloud" role="tabpanel"></section>
+    <section class="tab-panel" id="tab-analysis" role="tabpanel"></section>
+    <section class="tab-panel" id="tab-report" role="tabpanel"></section>
+  </main>
+
+  <!-- Generic CRUD Modal -->
+  <div class="modal-backdrop" id="crud-modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="crud-modal-title">ویرایش</h3>
+        <button class="btn btn-sm" id="crud-modal-close" type="button">✕</button>
+      </div>
+      <form id="crud-modal-form">
+        <div class="form-grid" id="crud-modal-fields"></div>
+        <div class="modal-foot">
+          <button class="btn" id="crud-modal-cancel" type="button">انصراف</button>
+          <button class="btn btn-primary" type="submit">ذخیره تغییرات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GitHub Sync & Database Modal -->
+  <div class="modal-backdrop" id="sync-modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>⚙️ مدیریت دیتابیس و همگام‌سازی گیت‌هاب</h3>
+        <button class="btn btn-sm" id="sync-modal-close" type="button">✕</button>
+      </div>
+      <div id="sync-modal-status" class="report-box" style="margin-bottom:12px;"></div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="gh-owner">نام کاربری گیت‌هاب (Owner)</label>
+          <input class="input ltr" id="gh-owner" type="text" placeholder="vahidvl">
+        </div>
+        <div class="form-group">
+          <label for="gh-repo">نام مخزن (Repository)</label>
+          <input class="input ltr" id="gh-repo" type="text" placeholder="qoli-medical-record">
+        </div>
+        <div class="form-group">
+          <label for="gh-branch">شاخه (Branch)</label>
+          <input class="input ltr" id="gh-branch" type="text" placeholder="main">
+        </div>
+        <div class="form-group">
+          <label for="gh-token">توکن دسترسی محدود (Fine-Grained PAT)</label>
+          <input class="input ltr" id="gh-token" type="password" placeholder="github_pat_...">
+        </div>
+        <div class="form-group full" style="font-size:12px;color:var(--text-muted);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;">
+          <strong>راهنمای سریع اتصال دائمی (فقط یک‌بار روی هر دستگاه):</strong>
+          <ol style="margin:6px 0 0;padding-right:18px;">
+            <li>وارد <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">ساخت Fine-Grained Token گیت‌هاب</a> شوید.</li>
+            <li>در بخش <b>Repository access</b> فقط مخزن <code class="ltr">vahidvl/qoli-medical-record</code> را انتخاب کنید و در <b>Permissions → Contents</b> دسترسی <b>Read and write</b> بدهید.</li>
+            <li>توکن را اینجا وارد و «ذخیره تنظیمات» را بزنید. توکن فقط در مرورگر همین دستگاه ذخیره می‌شود و هیچ‌وقت داخل مخزن گیت‌هاب قرار نمی‌گیرد.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="modal-foot" style="flex-wrap:wrap;justify-content:space-between;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-soft" id="btn-export-backup" type="button">💾 دانلود بکاپ کامل</button>
+          <label class="btn btn-soft" style="cursor:pointer;">
+            📂 بازیابی بکاپ
+            <input type="file" id="input-import-backup" accept="application/json,.json" style="display:none;">
+          </label>
+          <button class="btn btn-danger" id="btn-reset-static" type="button">↺ بازنشانی به نسخه مخزن</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btn-save-gh-cfg" type="button">ذخیره تنظیمات</button>
+          <button class="btn" id="btn-pull-gh" type="button">↓ دریافت آخرین نسخه</button>
+          <button class="btn btn-primary" id="btn-push-gh" type="button">↑ همگام‌سازی در گیت‌هاب</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoomable Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-bar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong id="lb-title" style="font-size:13.5px;"></strong>
+        <span id="lb-meta" style="font-size:12px;color:#94a3b8;"></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm" id="lb-zoom-btn" type="button">🔍 بزرگ‌نمایی (1x)</button>
+        <button class="btn btn-sm" id="lb-invert-btn" type="button">◐ معکوس‌کردن رنگ</button>
+        <button class="btn btn-sm" id="lb-contrast-btn" type="button">◈ کنتراست بالا</button>
+        <button class="btn btn-sm" id="lb-prev-btn" type="button">→ قبلی</button>
+        <button class="btn btn-sm" id="lb-next-btn" type="button">بعدی ←</button>
+        <button class="btn btn-sm btn-danger" id="lb-close-btn" type="button">✕ بستن</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lb-stage">
+      <img id="lb-img" src="" alt="">
+    </div>
+    <div class="lb-caption" id="lb-caption"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/db.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
