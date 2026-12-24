@@ -195,12 +195,26 @@
         if (saved && saved.data && saved.dirty) {
           // Local unsynced edits take priority so nothing is ever lost
           this.data = saved.data;
-          if (!this.data.similar_cases || !(this.data.similar_cases.cases || []).length) {
+          const missingAny =
+            !this.data.similar_cases || !(this.data.similar_cases.cases || []).length ||
+            !this.data.model_opinions || !(this.data.model_opinions.entries || []).length ||
+            !this.data.rescue_plan;
+          if (missingAny) {
             try {
               const r = await fetch(`./${this.gh.dbPath}?t=${Date.now()}`, { cache: "no-store" });
               if (r.ok) {
                 const fresh = await r.json();
-                if (fresh && fresh.similar_cases) this.data.similar_cases = fresh.similar_cases;
+                if (fresh) {
+                  if (!this.data.similar_cases || !(this.data.similar_cases.cases || []).length) {
+                    if (fresh.similar_cases) this.data.similar_cases = fresh.similar_cases;
+                  }
+                  if (!this.data.model_opinions || !(this.data.model_opinions.entries || []).length) {
+                    if (fresh.model_opinions) this.data.model_opinions = fresh.model_opinions;
+                  }
+                  if (!this.data.rescue_plan && fresh.rescue_plan) {
+                    this.data.rescue_plan = fresh.rescue_plan;
+                  }
+                }
               }
             } catch (_) {}
           }

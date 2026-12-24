@@ -20,6 +20,9 @@
     caseOutcomeFilter: "all",
     caseSearch: "",
     openCaseIds: new Set(["case_lw_1", "case_impa_1"]),
+    modelFilter: "all",
+    modelSearch: "",
+    openModelIds: new Set(["mo_neon_v1", "mo_claude_v2"]),
     lb: { items: [], idx: 0, zoomIdx: 0, invert: false, hiContrast: false }
   };
 
@@ -1892,6 +1895,23 @@
           ${(db.clinical_notes || []).map((n) => `<div class="report-box" style="margin-top:8px;"><strong>${esc(n.author)} (${esc(n.date)}):</strong> ${esc(n.text)}</div>`).join("")}
         </section>
 
+        ${db.rescue_plan ? `
+        <section class="report-sec">
+          <h3>۸. 🚑 برنامه نجات پیشنهادی (تلفیق شواهد نئون و کلاود برای ویزیت پیش‌رو)</h3>
+          <div class="report-box">
+            <div><strong>وضعیت فعلی:</strong> ${esc(db.rescue_plan.status_now_fa)}</div>
+            <div style="margin-top:5px;color:#9f1239;"><strong>پرچم احتیاط دارویی:</strong> ${esc(db.rescue_plan.allergy_flag_fa)}</div>
+            <div style="margin-top:8px;"><strong>چک‌لیست اولویت‌دار ویزیت:</strong></div>
+            <ul style="margin:4px 0 0;padding-right:18px;list-style:none;">
+              ${(db.rescue_plan.vet_checklist || []).slice().sort((a, b) => (a.priority || 99) - (b.priority || 99)).map((c) => `<li>${c.done ? "☑" : "☐"} <strong>(${esc(c.priority)})</strong> ${esc(c.item_fa)}</li>`).join("")}
+            </ul>
+            <div style="margin-top:8px;"><strong>ریتم پیشنهادی کرم ریه (Profender روز ۰ و ۱۴ پس از بائرمن ۳ روزه):</strong></div>
+            <ol style="margin:4px 0 0;padding-right:18px;">
+              ${(db.rescue_plan.lungworm_protocol?.steps || []).map((st) => `<li><strong>${esc(st.day_fa)}:</strong> ${esc(st.action_fa)}</li>`).join("")}
+            </ol>
+          </div>
+        </section>` : ""}
+
         <div class="report-footer">
           <span>تهیه‌شده از سیستم پرونده پزشکی پویا — قلی (تیله)</span>
           <span>دارای ${(db.references || []).length} منبع معتبر EBVM (ABCD, ESCCAP 2026, ISCAID, ISFM/AAFP 2024, eClinpath)</span>
@@ -2312,6 +2332,573 @@
     });
   }
 
+  /* ==================== TAB 7: AI MODEL OPINIONS (CUSTOMIZABLE) ==================== */
+  function renderModelOpinions() {
+    const container = document.getElementById("tab-models");
+    if (!container) return;
+    const db = D();
+    const mo = db.model_opinions;
+    if (!mo) {
+      container.innerHTML = `<div class="card"><p style="color:var(--text-soft);">بخش نظرات مدل‌ها هنوز در دیتابیس موجود نیست.</p></div>`;
+      return;
+    }
+
+    const entries = mo.entries || [];
+    const matrix = mo.consensus_matrix || [];
+    const modelNames = Array.from(new Set(entries.map((e) => e.model_name).filter(Boolean)));
+    const q = (state.modelSearch || "").trim().toLowerCase();
+    const filtered = entries.filter((e) => {
+      if (state.modelFilter !== "all" && e.model_name !== state.modelFilter) return false;
+      if (q) {
+        const hay = [
+          e.model_name, e.provider_tag, e.stance_fa, e.summary_fa,
+          ...(e.top_hypotheses || []), ...(e.action_plan || []), ...(e.cautions || []),
+          e.strengths_or_notes_fa, e.raw_quote_fa
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const consensusCount = matrix.filter((r) => r.status === "consensus").length;
+    const refinedCount = matrix.filter((r) => r.status !== "consensus").length;
+
+    container.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🤖 ${esc(mo.title_fa)}</h2>
+            <div class="card-sub">${esc(mo.subtitle_fa)}</div>
+          </div>
+          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="btn-add-model-opinion" type="button">+ افزودن نظر مدل جدید</button>
+            <button class="btn btn-sm" id="btn-add-cm-row" type="button">+ افزودن ردیف مقایسه</button>
+          </div>
+        </div>
+        <div class="kpi-grid" style="margin-top:8px;">
+          <div class="kpi-card">
+            <div class="kpi-label">مدل‌های ثبت‌شده</div>
+            <div class="kpi-value">${modelNames.length}</div>
+            <div class="kpi-sub">${esc(modelNames.join(" · ") || "—")}</div>
+          </div>
+          <div class="kpi-card" style="border-top-color:var(--blue);">
+            <div class="kpi-label">تعداد گزارش‌ها / نوبت‌ها</div>
+            <div class="kpi-value">${entries.length}</div>
+            <div class="kpi-sub">قابل ویرایش و افزودن نامحدود</div>
+          </div>
+          <div class="kpi-card" style="border-top-color:var(--emerald);">
+            <div class="kpi-label">محورهای اجماع</div>
+            <div class="kpi-value">${consensusCount}</div>
+            <div class="kpi-sub">اتفاق نظر شواهد‌محور</div>
+          </div>
+          <div class="kpi-card" style="border-top-color:var(--amber);">
+            <div class="kpi-label">محورهای اصلاح / اختلاف</div>
+            <div class="kpi-value">${refinedCount}</div>
+            <div class="kpi-sub">نیازمند دقت در ویزیت</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">⚖️ لایه ۱: ماتریس مقایسه، اجماع و اصلاحات (نئون در برابر کلاود)</h3>
+            <div class="card-sub">نگاه یک‌صفحه‌ای روی نقاط توافق کامل و ۵ اصلاح بالینی کلیدی بر اساس داده‌های واقعی پرونده قلی</div>
+          </div>
+        </div>
+        <div class="model-matrix-grid">
+          ${matrix.map((row) => `
+            <div class="model-cm-card ${esc(row.status || "consensus")}">
+              <div class="model-cm-head">
+                <div class="model-cm-topic">${esc(row.topic_fa)}</div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="badge ${row.status === "consensus" ? "badge-emerald" : row.status === "divergent" ? "badge-purple" : "badge-amber"}">${esc(row.status_label_fa)}</span>
+                  <button class="btn btn-xs btn-danger no-print" type="button" data-del-cm="${esc(row.id)}">حذف</button>
+                </div>
+              </div>
+              <div class="model-cm-cols">
+                <div class="model-cm-col">
+                  <strong>🟢 نظر نئون (Neon)</strong>
+                  ${esc(row.neon_view_fa)}
+                </div>
+                <div class="model-cm-col">
+                  <strong>🟠 نظر کلاود (Claude)</strong>
+                  ${esc(row.claude_view_fa)}
+                </div>
+              </div>
+              <div class="model-cm-verdict">
+                <strong>جمع‌بندی عملیاتی برای دامپزشک:</strong> ${esc(row.clinical_verdict_fa)}
+              </div>
+            </div>
+          `).join("") || `<p style="color:var(--text-soft);">ردیفی برای مقایسه ثبت نشده است.</p>`}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">🗂️ لایه ۲: آرشیو کامل نظرات مدل‌ها (${filtered.length} از ${entries.length})</h3>
+            <div class="card-sub">روی هر کارت کلیک کنید تا فرضیه‌ها، برنامه اقدام، هشدارها و متن مرجع باز شود. می‌توانید نظر هر مدل جدیدی (GPT، Grok، Gemini، Claude یا دامپزشک) را اضافه یا ویرایش کنید.</div>
+          </div>
+          <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="btn-expand-all-models" type="button">باز کردن همه</button>
+            <button class="btn btn-sm" id="btn-collapse-all-models" type="button">بستن همه</button>
+          </div>
+        </div>
+
+        <div class="model-toolbar no-print">
+          <div class="filter-row" style="margin:0;">
+            <button class="filter-pill ${state.modelFilter === "all" ? "active" : ""}" type="button" data-model-filter="all">همه مدل‌ها (${entries.length})</button>
+            ${modelNames.map((mn) => {
+              const cnt = entries.filter((x) => x.model_name === mn).length;
+              return `<button class="filter-pill ${state.modelFilter === mn ? "active" : ""}" type="button" data-model-filter="${esc(mn)}">${esc(mn)} (${cnt})</button>`;
+            }).join("")}
+          </div>
+          <input class="input case-search" id="inp-model-search" type="search" placeholder="جستجو در متن نظرات مدل‌ها..." value="${esc(state.modelSearch)}">
+        </div>
+
+        <div>
+          ${filtered.map((entry) => {
+            const isOpen = state.openModelIds.has(entry.id);
+            const color = entry.accent_color || "var(--primary)";
+            return `
+              <article class="model-entry-card ${isOpen ? "open" : ""}" style="border-right-color:${esc(color)};">
+                <button class="model-entry-head" type="button" data-toggle-model="${esc(entry.id)}">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <span class="model-badge" style="background:${esc(color)};">${esc(entry.model_name)}</span>
+                      <strong style="font-size:14px;color:var(--text);">${esc(entry.provider_tag || "")}</strong>
+                    </div>
+                    <div style="font-size:12px;color:var(--text-soft);margin-top:4px;">${esc(entry.date_fa || "")} · ${esc(entry.stance_fa || "")}</div>
+                  </div>
+                  <div class="case-badges">
+                    <span style="font-size:14px;color:var(--text-soft);">${isOpen ? "▴" : "▾"}</span>
+                  </div>
+                </button>
+                <div class="model-entry-body">
+                  <p style="margin:0 0 10px;font-size:13px;color:var(--text);">${esc(entry.summary_fa)}</p>
+
+                  ${(entry.top_hypotheses || []).length ? `
+                    <div class="case-layer sim">
+                      <h4>🎯 فرضیه‌ها و تحلیل کلیدی</h4>
+                      <ul>${entry.top_hypotheses.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+                    </div>` : ""}
+
+                  ${(entry.action_plan || []).length ? `
+                    <div class="case-layer proto">
+                      <h4>📋 برنامه اقدام پیشنهادی</h4>
+                      <ul>${entry.action_plan.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
+                    </div>` : ""}
+
+                  ${(entry.cautions || []).length ? `
+                    <div class="case-layer diff">
+                      <h4>⚠️ هشدارها، محدودیت‌ها و اصلاحات</h4>
+                      <ul>${entry.cautions.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+                    </div>` : ""}
+
+                  ${entry.strengths_or_notes_fa ? `
+                    <div class="case-layer takeaway">
+                      <h4>💡 ارزش افزوده / جمع‌بندی</h4>
+                      <div>${esc(entry.strengths_or_notes_fa)}</div>
+                    </div>` : ""}
+
+                  ${entry.raw_quote_fa ? `
+                    <details style="margin-top:10px;">
+                      <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--primary);">مشاهده چکیده / نقل‌قول مستقیم این مدل</summary>
+                      <div class="model-quote">${esc(entry.raw_quote_fa)}</div>
+                    </details>` : ""}
+
+                  <div class="no-print" style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap;">
+                    <button class="btn btn-xs" type="button" data-edit-model="${esc(entry.id)}">✏️ ویرایش نظر</button>
+                    <button class="btn btn-xs btn-danger" type="button" data-del-model="${esc(entry.id)}">🗑️ حذف</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("") || `<div class="report-box" style="margin-top:10px;">موردی با این فیلتر یافت نشد.</div>`}
+        </div>
+      </div>
+    `;
+
+    document.getElementById("btn-add-model-opinion").onclick = () => openModelOpinionModal(null);
+    document.getElementById("btn-add-cm-row").onclick = () => openConsensusRowModal();
+    document.querySelectorAll("[data-model-filter]").forEach((btn) => {
+      btn.onclick = () => {
+        state.modelFilter = btn.dataset.modelFilter;
+        renderModelOpinions();
+      };
+    });
+    const srch = document.getElementById("inp-model-search");
+    if (srch) {
+      srch.oninput = (e) => {
+        state.modelSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        renderModelOpinions();
+        const r = document.getElementById("inp-model-search");
+        if (r) {
+          r.focus();
+          try { r.setSelectionRange(pos, pos); } catch (_) {}
+        }
+      };
+    }
+    document.querySelectorAll("[data-toggle-model]").forEach((btn) => {
+      btn.onclick = () => {
+        const id = btn.dataset.toggleModel;
+        if (state.openModelIds.has(id)) state.openModelIds.delete(id);
+        else state.openModelIds.add(id);
+        btn.closest(".model-entry-card").classList.toggle("open");
+        const arrow = btn.querySelector(".case-badges span:last-child");
+        if (arrow) arrow.textContent = state.openModelIds.has(id) ? "▴" : "▾";
+      };
+    });
+    document.getElementById("btn-expand-all-models").onclick = () => {
+      filtered.forEach((e) => state.openModelIds.add(e.id));
+      renderModelOpinions();
+    };
+    document.getElementById("btn-collapse-all-models").onclick = () => {
+      state.openModelIds.clear();
+      renderModelOpinions();
+    };
+    document.querySelectorAll("[data-edit-model]").forEach((btn) => {
+      btn.onclick = () => {
+        const found = (D().model_opinions?.entries || []).find((x) => x.id === btn.dataset.editModel);
+        if (found) openModelOpinionModal(found);
+      };
+    });
+    document.querySelectorAll("[data-del-model]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (!confirm("این نظر مدل از آرشیو حذف شود؟")) return;
+        D().model_opinions.entries = D().model_opinions.entries.filter((x) => x.id !== btn.dataset.delModel);
+        await dbm.commitLocal("model_opinion_deleted");
+        renderModelOpinions();
+        toast("نظر مدل حذف شد.");
+      };
+    });
+    document.querySelectorAll("[data-del-cm]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (!confirm("این ردیف مقایسه حذف شود؟")) return;
+        D().model_opinions.consensus_matrix = D().model_opinions.consensus_matrix.filter((x) => x.id !== btn.dataset.delCm);
+        await dbm.commitLocal("consensus_row_deleted");
+        renderModelOpinions();
+        toast("ردیف مقایسه حذف شد.");
+      };
+    });
+  }
+
+  function openModelOpinionModal(existing) {
+    const splitL = (s) => String(s || "").split("\n").map((x) => x.trim()).filter(Boolean);
+    openFormModal(existing ? "ویرایش نظر مدل" : "افزودن نظر مدل جدید (قابل سفارشی‌سازی)", [
+      { name: "model_name", label: "نام مدل (مثلاً نئون، کلاود، GPT-5، Grok، دامپزشک)", value: existing?.model_name || "", required: true },
+      { name: "provider_tag", label: "عنوان نوبت / نقش", value: existing?.provider_tag || "مشاوره تخصصی جدید" },
+      { name: "date_fa", label: "تاریخ ثبت", value: existing?.date_fa || new Date().toLocaleDateString("fa-IR"), required: true },
+      { name: "accent_color", label: "رنگ شاخص کارت", type: "select", value: existing?.accent_color || "#2563eb", options: [
+        { value: "#0f766e", label: "سبز فیروزه‌ای (نئون)" },
+        { value: "#c26a2b", label: "نارنجی گرم (کلاود)" },
+        { value: "#2563eb", label: "آبی (GPT / عمومی)" },
+        { value: "#7c3aed", label: "بنفش (Grok / تخصصی)" },
+        { value: "#059669", label: "سبز زمردی (دامپزشک)" },
+        { value: "#be123c", label: "زرشکی (هشدار)" }
+      ]},
+      { name: "stance_fa", label: "موضع کوتاه / تیتر اصلی", value: existing?.stance_fa || "", full: true, required: true },
+      { name: "summary_fa", label: "خلاصه تحلیل", type: "textarea", value: existing?.summary_fa || "", full: true, required: true },
+      { name: "top_hypotheses", label: "فرضیه‌های اصلی (هر مورد در یک خط)", type: "textarea", value: (existing?.top_hypotheses || []).join("\n"), full: true },
+      { name: "action_plan", label: "برنامه اقدام پیشنهادی (هر مورد در یک خط)", type: "textarea", value: (existing?.action_plan || []).join("\n"), full: true },
+      { name: "cautions", label: "هشدارها و محدودیت‌ها (هر مورد در یک خط)", type: "textarea", value: (existing?.cautions || []).join("\n"), full: true },
+      { name: "strengths_or_notes_fa", label: "نکته تکمیلی / ارزش افزوده", value: existing?.strengths_or_notes_fa || "", full: true },
+      { name: "raw_quote_fa", label: "متن کامل یا نقل‌قول مستقیم مدل (اختیاری)", type: "textarea", value: existing?.raw_quote_fa || "", full: true }
+    ], async (fd) => {
+      const rec = {
+        id: existing ? existing.id : uid("mo"),
+        model_name: fd.model_name,
+        provider_tag: fd.provider_tag,
+        accent_color: fd.accent_color || "#2563eb",
+        date_fa: fd.date_fa,
+        stance_fa: fd.stance_fa,
+        summary_fa: fd.summary_fa,
+        top_hypotheses: splitL(fd.top_hypotheses),
+        action_plan: splitL(fd.action_plan),
+        cautions: splitL(fd.cautions),
+        strengths_or_notes_fa: fd.strengths_or_notes_fa,
+        raw_quote_fa: fd.raw_quote_fa
+      };
+      if (!D().model_opinions) D().model_opinions = { title_fa: "نظرات مدل‌ها", subtitle_fa: "", consensus_matrix: [], entries: [] };
+      if (existing) {
+        Object.assign(existing, rec);
+      } else {
+        D().model_opinions.entries.unshift(rec);
+        state.openModelIds.add(rec.id);
+      }
+      await dbm.commitLocal(existing ? "model_opinion_updated" : "model_opinion_added");
+      renderModelOpinions();
+      toast(existing ? "نظر مدل به‌روزرسانی شد." : "نظر مدل جدید اضافه شد.");
+    });
+  }
+
+  function openConsensusRowModal() {
+    openFormModal("افزودن ردیف جدید به ماتریس مقایسه", [
+      { name: "topic_fa", label: "موضوع بالینی", required: true, full: true },
+      { name: "status", label: "وضعیت اجماع", type: "select", value: "consensus", options: [
+        { value: "consensus", label: "✅ اجماع کامل" },
+        { value: "refined", label: "🔧 تکمیل / اصلاح" },
+        { value: "divergent", label: "⚖️ اختلاف نظر" }
+      ]},
+      { name: "status_label_fa", label: "برچسب وضعیت", value: "✅ اجماع کامل", required: true },
+      { name: "neon_view_fa", label: "نظر نئون (یا مدل اول)", type: "textarea", full: true, required: true },
+      { name: "claude_view_fa", label: "نظر کلاود (یا مدل دوم)", type: "textarea", full: true, required: true },
+      { name: "clinical_verdict_fa", label: "جمع‌بندی عملیاتی برای دامپزشک", type: "textarea", full: true, required: true }
+    ], async (fd) => {
+      if (!D().model_opinions.consensus_matrix) D().model_opinions.consensus_matrix = [];
+      D().model_opinions.consensus_matrix.push({
+        id: uid("cm"),
+        topic_fa: fd.topic_fa,
+        status: fd.status,
+        status_label_fa: fd.status_label_fa,
+        neon_view_fa: fd.neon_view_fa,
+        claude_view_fa: fd.claude_view_fa,
+        clinical_verdict_fa: fd.clinical_verdict_fa
+      });
+      await dbm.commitLocal("consensus_row_added");
+      renderModelOpinions();
+      toast("ردیف مقایسه اضافه شد.");
+    });
+  }
+
+  /* ==================== TAB 8: RESCUE PLAN ==================== */
+  function renderRescuePlan() {
+    const container = document.getElementById("tab-rescue");
+    if (!container) return;
+    const db = D();
+    const rp = db.rescue_plan;
+    if (!rp) {
+      container.innerHTML = `<div class="card"><p style="color:var(--text-soft);">بخش برنامه نجات هنوز در دیتابیس موجود نیست.</p></div>`;
+      return;
+    }
+
+    const checklist = (rp.vet_checklist || []).slice().sort((a, b) => (a.priority || 99) - (b.priority || 99));
+    const doneCnt = checklist.filter((c) => c.done).length;
+    const pct = checklist.length ? Math.round((doneCnt / checklist.length) * 100) : 0;
+    const lp = rp.lungworm_protocol || {};
+    const notes = rp.notes || [];
+
+    container.innerHTML = `
+      <div class="rescue-banner">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;">
+          <div>
+            <h2 style="margin:0 0 6px;font-size:17px;font-weight:800;color:var(--text);">🚑 ${esc(rp.title_fa)}</h2>
+            <div style="font-size:12.5px;color:var(--text-muted);">${esc(rp.disclaimer_fa)}</div>
+          </div>
+          <span class="badge badge-primary">آپدیت: ${esc(rp.updated_fa || "")}</span>
+        </div>
+        <div class="report-box" style="margin-top:12px;background:var(--surface);">
+          <strong>وضعیت فعلی قلی:</strong> ${esc(rp.status_now_fa)}
+        </div>
+        ${rp.neon_review_fa ? `
+          <div class="rescue-neon-audit" style="margin-top:10px;">
+            <strong>🔬 بازبینی و تکمیل شواهد‌محور نئون روی این برنامه:</strong> ${esc(rp.neon_review_fa)}
+          </div>` : ""}
+      </div>
+
+      <div class="card rescue-red-card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <h3 class="card-title" style="color:var(--rose);">🚨 علائم هشدار فوری (در صورت مشاهده، بدون معطلی اورژانس!)</h3>
+        </div>
+        <ul style="margin:0;padding-right:20px;font-size:13px;color:var(--text);line-height:1.75;">
+          ${(rp.red_flags || []).map((rf) => `<li><strong>${esc(rf)}</strong></li>`).join("")}
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">🔄 بازخوانی تایم‌لاین (اپیزود حاد دست‌ها در برابر ریه مزمن)</h3>
+            <div class="card-sub">تلفیق بازبینی تایم‌لاین کلاود با داده‌های دقیق پرونده قلی (نئون)</div>
+          </div>
+        </div>
+        <div>
+          ${(rp.timeline_reinterpretation || []).map((item) => `
+            <div class="rescue-reinterp-row">
+              <div class="rescue-reinterp-point">• ${esc(item.point_fa)}</div>
+              <div class="rescue-reinterp-meaning">${esc(item.meaning_fa)}</div>
+            </div>
+          `).join("")}
+        </div>
+        ${rp.allergy_flag_fa ? `<div class="rescue-allergy-box">⚠️ پرچم احتیاط دارویی: ${esc(rp.allergy_flag_fa)}</div>` : ""}
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">✅ چک‌لیست اولویت‌دار ویزیت دامپزشک (${doneCnt} از ${checklist.length} — ${pct}%)</h3>
+            <div class="card-sub">تیک زدن هر مورد فوراً در دیتابیس مرورگر ذخیره و در گزارش پرینتی دامپزشک منعکس می‌شود.</div>
+          </div>
+          <button class="btn btn-sm btn-primary no-print" id="btn-add-rescue-check" type="button">+ افزودن مورد جدید</button>
+        </div>
+        <div class="progress-track" style="height:11px;margin-bottom:10px;">
+          <div class="progress-fill" id="rescue-progress-fill" style="width:${pct}%;background:var(--emerald);"></div>
+        </div>
+        <div>
+          ${checklist.map((item) => `
+            <label class="check-item" style="cursor:pointer;">
+              <input type="checkbox" data-rescue-chk="${esc(item.id)}" ${item.done ? "checked" : ""}>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:700;color:var(--text);${item.done ? "text-decoration:line-through;opacity:0.65;" : ""}">
+                  <span class="badge badge-primary" style="margin-left:6px;">اولویت ${esc(item.priority)}</span>
+                  ${esc(item.item_fa)}
+                </div>
+              </div>
+              <button class="btn btn-xs btn-danger no-print" type="button" data-del-rescue-chk="${esc(item.id)}" title="حذف">✕</button>
+            </label>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">🪱 پروتکل پیشنهادی کرم ریه (برای مطرح‌کردن با دامپزشک)</h3>
+            <div class="card-sub">${esc(lp.rationale_fa || "")}</div>
+          </div>
+        </div>
+
+        <div class="rescue-opt-grid">
+          ${(lp.options || []).map((opt) => `
+            <div class="rescue-opt-card rank-${esc(opt.rank)}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <span class="badge ${opt.rank === 1 ? "badge-emerald" : opt.rank === 2 ? "badge-blue" : "badge-amber"}">اولویت ${esc(opt.rank)}</span>
+              </div>
+              <div style="font-size:13.5px;font-weight:800;color:var(--text);" dir="ltr">${esc(opt.product)}</div>
+              <div style="font-size:12.2px;color:var(--text-muted);"><strong>دوز:</strong> <span class="ltr">${esc(opt.dose)}</span></div>
+              <div style="font-size:12.4px;color:var(--text);"><strong>ریتم:</strong> ${esc(opt.schedule_fa)}</div>
+              <div style="font-size:12.3px;color:var(--emerald);font-weight:700;">${esc(opt.efficacy_fa)}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px;">
+                ${(opt.urls || []).map((u, idx) => `<a class="btn btn-xs" href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">🔗 منبع ${idx + 1}</a>`).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <h4 style="margin:16px 0 6px;font-size:13.8px;font-weight:800;color:var(--text);">🗓️ گام‌های زمان‌بندی‌شده اجرا و پایش</h4>
+        <div class="rescue-step-list">
+          ${(lp.steps || []).map((st, idx) => `
+            <div class="rescue-step">
+              <span class="rescue-step-num">${idx + 1}</span>
+              <div style="min-width:0;">
+                <div style="font-size:13px;font-weight:800;color:var(--text);">${esc(st.day_fa)}</div>
+                <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">${esc(st.action_fa)}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="warn-card high" style="margin-top:12px;">
+          <h4>⚠️ احتیاط‌های ضروری پروتکل کرم ریه</h4>
+          <ul style="margin:6px 0 0;padding-right:18px;color:var(--text-muted);">
+            ${(lp.cautions || []).map((c) => `<li>${esc(c)}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="warn-card info" style="margin:0;">
+          <h4>💊 وضعیت درد و قانون ایمنی مسکن</h4>
+          <p>${esc(rp.pain_note_fa || "")}</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">📝 یادداشت‌های برنامه نجات و ویزیت (${notes.length})</h3>
+            <div class="card-sub">نتیجه ویزیت فردا، پاسخ دامپزشک یا مشاهدات شبانه را اینجا ثبت کنید.</div>
+          </div>
+          <button class="btn btn-sm btn-primary no-print" id="btn-add-rescue-note" type="button">+ افزودن یادداشت</button>
+        </div>
+        <div>
+          ${notes.map((n) => `
+            <div class="rescue-note-item">
+              <div style="min-width:0;">
+                <div style="font-size:11.5px;font-weight:700;color:var(--text-soft);">${esc(n.date)}</div>
+                <div style="font-size:13px;color:var(--text);margin-top:3px;white-space:pre-wrap;">${esc(n.text)}</div>
+              </div>
+              <button class="btn btn-xs btn-danger no-print" type="button" data-del-rescue-note="${esc(n.id)}">حذف</button>
+            </div>
+          `).join("") || `<p style="color:var(--text-soft);font-size:12.8px;margin:0;">هنوز یادداشتی ثبت نشده است.</p>`}
+        </div>
+      </div>
+    `;
+
+    document.querySelectorAll("[data-rescue-chk]").forEach((inp) => {
+      inp.onchange = async () => {
+        const item = (D().rescue_plan.vet_checklist || []).find((x) => x.id === inp.dataset.rescueChk);
+        if (!item) return;
+        item.done = inp.checked;
+        await dbm.commitLocal("rescue_check");
+        renderRescuePlan();
+        renderReport();
+      };
+    });
+    document.querySelectorAll("[data-del-rescue-chk]").forEach((btn) => {
+      btn.onclick = async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!confirm("این مورد از چک‌لیست حذف شود؟")) return;
+        D().rescue_plan.vet_checklist = D().rescue_plan.vet_checklist.filter((x) => x.id !== btn.dataset.delRescueChk);
+        await dbm.commitLocal("rescue_check_deleted");
+        renderRescuePlan();
+        renderReport();
+        toast("از چک‌لیست حذف شد.");
+      };
+    });
+    document.getElementById("btn-add-rescue-check").onclick = () => openRescueChecklistModal();
+    document.getElementById("btn-add-rescue-note").onclick = () => openRescueNoteModal();
+    document.querySelectorAll("[data-del-rescue-note]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (!confirm("این یادداشت حذف شود؟")) return;
+        D().rescue_plan.notes = (D().rescue_plan.notes || []).filter((n) => n.id !== btn.dataset.delRescueNote);
+        await dbm.commitLocal("rescue_note_deleted");
+        renderRescuePlan();
+        toast("یادداشت حذف شد.");
+      };
+    });
+  }
+
+  function openRescueChecklistModal() {
+    const nextPri = (D().rescue_plan?.vet_checklist || []).length + 1;
+    openFormModal("افزودن مورد به چک‌لیست ویزیت", [
+      { name: "priority", label: "اولویت (عدد)", type: "number", value: nextPri, required: true },
+      { name: "item_fa", label: "شرح اقدام یا سؤال از دامپزشک", type: "textarea", full: true, required: true }
+    ], async (fd) => {
+      if (!D().rescue_plan.vet_checklist) D().rescue_plan.vet_checklist = [];
+      D().rescue_plan.vet_checklist.push({
+        id: uid("rc"),
+        priority: Number(fd.priority) || nextPri,
+        item_fa: fd.item_fa,
+        done: false
+      });
+      await dbm.commitLocal("rescue_check_added");
+      renderRescuePlan();
+      renderReport();
+      toast("مورد جدید به چک‌لیست اضافه شد.");
+    });
+  }
+
+  function openRescueNoteModal() {
+    openFormModal("افزودن یادداشت برنامه نجات", [
+      { name: "date", label: "تاریخ", value: new Date().toLocaleDateString("fa-IR"), required: true },
+      { name: "text", label: "یادداشت", type: "textarea", full: true, required: true }
+    ], async (fd) => {
+      if (!D().rescue_plan.notes) D().rescue_plan.notes = [];
+      D().rescue_plan.notes.unshift({
+        id: uid("rn"),
+        date: fd.date,
+        text: fd.text
+      });
+      await dbm.commitLocal("rescue_note_added");
+      renderRescuePlan();
+      toast("یادداشت ذخیره شد.");
+    });
+  }
+
   /* ==================== GLOBAL INIT ==================== */
   function renderAll() {
     renderHeader();
@@ -2320,6 +2907,8 @@
     renderDataCloud();
     renderAnalysis();
     renderSimilarCases();
+    renderModelOpinions();
+    renderRescuePlan();
     renderReport();
     updateSyncUI();
   }
