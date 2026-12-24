@@ -141,7 +141,7 @@ const VALID_SECTIONS = new Set([
   "profile", "weights", "daily_logs", "labs", "medications",
   "media", "timeline", "data_cloud", "attention_gap",
   "lung_differentials", "paw_differentials", "roadmap_phases",
-  "safety_warnings", "references", "clinical_notes"
+  "safety_warnings", "references", "clinical_notes", "similar_cases"
 ]);
 
 const RESOURCES = [

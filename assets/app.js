@@ -16,6 +16,10 @@
     xrayContrast: 105,
     reportIncludeXrays: true,
     openLayers: new Set(["l1", "l2", "l3", "l4"]),
+    caseCatFilter: "all",
+    caseOutcomeFilter: "all",
+    caseSearch: "",
+    openCaseIds: new Set(["case_lw_1", "case_impa_1"]),
     lb: { items: [], idx: 0, zoomIdx: 0, invert: false, hiContrast: false }
   };
 
@@ -1910,6 +1914,404 @@
     };
   }
 
+  /* ==================== TAB 6: REAL SIMILAR PUBLISHED CASES ==================== */
+  function buildCasesCompareSVG(categories) {
+    if (!categories || !categories.length) return "";
+    const W = 780;
+    const rowH = 44;
+    const padT = 14, padB = 18, labelX = 248, barStart = 266, barMax = 458;
+    const H = padT + categories.length * rowH + padB;
+    const rows = categories.map((cat, idx) => {
+      const y = padT + idx * rowH;
+      const mW = Math.round(((+cat.match_pct || 0) / 100) * barMax);
+      const pW = Math.round(((+cat.prognosis_pct || 0) / 100) * barMax);
+      return `
+        <g data-svg-cat="${esc(cat.id)}" style="cursor:pointer;">
+          <text x="${labelX}" y="${y + 21}" text-anchor="start" direction="rtl" fill="var(--text)" font-size="12" font-weight="700">${esc(cat.short_fa)}</text>
+          <rect x="${barStart}" y="${y + 4}" width="${barMax}" height="12" rx="6" fill="var(--surface-3)"/>
+          <rect x="${barStart}" y="${y + 4}" width="${mW}" height="12" rx="6" fill="${esc(cat.color || "var(--primary)")}"/>
+          <text x="${barStart + mW + 6}" y="${y + 14}" text-anchor="start" fill="var(--text)" font-size="11" font-weight="800">${cat.match_pct}%</text>
+          <rect x="${barStart}" y="${y + 21}" width="${barMax}" height="12" rx="6" fill="var(--surface-3)"/>
+          <rect x="${barStart}" y="${y + 21}" width="${pW}" height="12" rx="6" fill="var(--emerald)"/>
+          <text x="${barStart + pW + 6}" y="${y + 31}" text-anchor="start" fill="var(--emerald)" font-size="11" font-weight="800">${cat.prognosis_pct}%</text>
+        </g>
+      `;
+    }).join("");
+    return `<svg viewBox="0 0 ${W} ${H}" style="direction:ltr;width:100%;min-width:600px;height:auto;" role="img" aria-label="نمودار تطابق بالینی و نرخ بهبودی دسته‌بندی‌ها">${rows}</svg>`;
+  }
+
+  function renderSimilarCases() {
+    const container = document.getElementById("tab-cases");
+    if (!container) return;
+    const sc = D().similar_cases;
+    if (!sc) {
+      container.innerHTML = `<div class="card"><p style="color:var(--text-soft);">بخش پژوهش کیس‌های مشابه در دیتابیس موجود نیست.</p></div>`;
+      return;
+    }
+
+    const categories = sc.categories || [];
+    const cases = sc.cases || [];
+    const catMap = new Map(categories.map((c) => [c.id, c]));
+    const triage = sc.triage_alert_fa || {};
+
+    const totalCases = cases.length;
+    const curedCount = cases.filter((c) => c.outcome === "cured").length;
+    const controlledCount = cases.filter((c) => c.outcome === "controlled").length;
+    const avgMatch = totalCases ? Math.round(cases.reduce((s, c) => s + (+c.match_pct || 0), 0) / totalCases) : 0;
+
+    const q = (state.caseSearch || "").trim().toLowerCase();
+    const filtered = cases
+      .filter((c) => state.caseCatFilter === "all" || c.category_id === state.caseCatFilter)
+      .filter((c) => state.caseOutcomeFilter === "all" || c.outcome === state.caseOutcomeFilter)
+      .filter((c) => {
+        if (!q) return true;
+        const hay = [
+          c.title_fa, c.citation, c.signalment, c.diagnostics_fa,
+          c.protocol?.drugs, c.takeaway_for_qoli_fa,
+          ...(c.similarities_fa || [])
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      })
+      .sort((a, b) => (+b.match_pct || 0) - (+a.match_pct || 0));
+
+    const outcomeChip = (o, lbl) => {
+      if (o === "cured") return `<span class="chip chip-emerald">✅ ${esc(lbl || "بهبود کامل")}</span>`;
+      if (o === "controlled") return `<span class="chip chip-blue">🩺 ${esc(lbl || "قابل کنترل")}</span>`;
+      return `<span class="chip chip-rose">⚠️ ${esc(lbl || "درس عبرت")}</span>`;
+    };
+
+    container.innerHTML = `
+      <div class="triage-alert-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+          <div>
+            <span class="chip chip-rose" style="margin-bottom:6px;">اولویت حیاتی — ۳ و ۴ دی ۱۴۰۵</span>
+            <h2>🚨 ${esc(triage.title || "")}</h2>
+          </div>
+          <span class="chip chip-emerald num">${totalCases} کیس/کوهورت واقعی PMC/PubMed</span>
+        </div>
+        <p>${esc(triage.summary || "")}</p>
+        <div class="grid-2">
+          <div class="triage-box danger">
+            <h4>🔴 علائم هشدار فوری امشب (تا فردا صبر نکنید!)</h4>
+            <ul>${(triage.tonight_red_flags || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          </div>
+          <div class="triage-box action">
+            <h4>🩺 ۵ اولویت کلیدی ویزیت فردا (۴ دی — بدون بیهوشی)</h4>
+            <ul>${(triage.tomorrow_vet_top5 || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid section-gap">
+        <div class="kpi-card">
+          <div class="kpi-label">کیس‌ها و مطالعات واقعی</div>
+          <div class="kpi-val num">${totalCases}</div>
+          <div class="kpi-note">۱۰۰٪ دارای لینک PMC/PubMed</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-label">دسته‌بندی تشخیصی</div>
+          <div class="kpi-val num">${categories.length}</div>
+          <div class="kpi-note">تفکیک‌شده بر اساس علت</div>
+        </div>
+        <div class="kpi-card ok">
+          <div class="kpi-label">کیس‌های بهبود کامل</div>
+          <div class="kpi-val num">${curedCount}</div>
+          <div class="kpi-note">درمان قطعی با پروتکل صحیح</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">کیس‌های کنترل موفق</div>
+          <div class="kpi-val num">${controlledCount}</div>
+          <div class="kpi-note">پاسخ پایدار با پایش منظم</div>
+        </div>
+        <div class="kpi-card warn">
+          <div class="kpi-label">میانگین تطابق با قلی</div>
+          <div class="kpi-val num">${avgMatch}%</div>
+          <div class="kpi-note">بر اساس الگوی چندارگانی</div>
+        </div>
+        <div class="kpi-card ok">
+          <div class="kpi-label">بالاترین نرخ بهبودی</div>
+          <div class="kpi-val num">۹۴–۹۶٪</div>
+          <div class="kpi-note">کرم ریه، مایکوپلاسما و FIP+GS</div>
+        </div>
+      </div>
+
+      <div class="card section-gap">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📊 لایه ۱: ماتریس مقایسه ۶ دسته تشخیصی (کلیک برای فیلتر کیس‌ها)</h2>
+            <p class="card-sub">نوار رنگی بالا: میزان تطابق با پرونده قلی | نوار سبز پایین: نرخ بهبودی/پیش‌آگهی واقعی در مقالات</p>
+          </div>
+          ${state.caseCatFilter !== "all" ? `<button class="btn btn-sm" id="btn-clear-cat-filter" type="button">نمایش همه دسته‌ها</button>` : ""}
+        </div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--primary);"></span>میزان تطابق با پرونده قلی (%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--emerald);"></span>نرخ بهبودی / پیش‌آگهی منتشرشده (%)</span>
+        </div>
+        <div class="chart-box">${buildCasesCompareSVG(categories)}</div>
+        <div class="cat-grid" style="margin-top:12px;">
+          ${categories.map((cat) => {
+            const cnt = cases.filter((c) => c.category_id === cat.id).length;
+            const active = state.caseCatFilter === cat.id;
+            return `<button class="cat-card ${active ? "active" : ""}" style="border-top-color:${esc(cat.color)};" data-pick-cat="${esc(cat.id)}" type="button">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <span class="cat-card-title">${esc(cat.short_fa)}</span>
+                <span class="chip num">${cnt} کیس</span>
+              </div>
+              <div class="cat-meters">
+                <div>
+                  <div class="cat-meter-row"><span>تطابق با قلی</span><span class="num">${cat.match_pct}%</span></div>
+                  <div class="progress-track" style="height:6px;margin-top:3px;"><div class="progress-fill" style="width:${cat.match_pct}%;background:${esc(cat.color)};"></div></div>
+                </div>
+                <div>
+                  <div class="cat-meter-row"><span>پیش‌آگهی با درمان</span><span class="num" style="color:var(--emerald);">${cat.prognosis_pct}%</span></div>
+                  <div class="progress-track" style="height:6px;margin-top:3px;"><div class="progress-fill" style="width:${cat.prognosis_pct}%;background:var(--emerald);"></div></div>
+                </div>
+              </div>
+              <div class="cat-card-clue">${esc(cat.qoli_clue_fa)}</div>
+              <div style="font-size:11.5px;color:var(--text-soft);"><strong>تشخیص طلایی:</strong> ${esc(cat.gold_diagnostic_fa)}</div>
+            </button>`;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="card section-gap">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🔬 لایه ۲: بانک کیس‌های واقعی منتشرشده (${filtered.length} از ${totalCases})</h2>
+            <p class="card-sub">روی هر کیس کلیک کنید تا شباهت/تفاوت با قلی، روند تشخیصی، پروتکل دقیق دارویی (دوز و مدت)، سیر بهبودی و لینک اصل مقاله باز شود.</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
+            <button class="btn btn-sm" id="btn-expand-all-cases" type="button">باز کردن همه</button>
+            <button class="btn btn-sm" id="btn-collapse-all-cases" type="button">بستن همه</button>
+            <button class="btn btn-primary btn-sm" id="btn-add-case" type="button">+ افزودن کیس مشابه</button>
+          </div>
+        </div>
+
+        <div class="case-toolbar">
+          <div class="filter-row">
+            <button class="filter-pill ${state.caseCatFilter === "all" ? "active" : ""}" data-case-cat="all">همه دسته‌ها (${totalCases})</button>
+            ${categories.map((cat) => {
+              const cnt = cases.filter((c) => c.category_id === cat.id).length;
+              return `<button class="filter-pill ${state.caseCatFilter === cat.id ? "active" : ""}" data-case-cat="${esc(cat.id)}">${esc(cat.short_fa)} (${cnt})</button>`;
+            }).join("")}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select class="input" id="sel-case-outcome" style="width:auto;min-width:155px;">
+              <option value="all" ${state.caseOutcomeFilter === "all" ? "selected" : ""}>همه نتایج</option>
+              <option value="cured" ${state.caseOutcomeFilter === "cured" ? "selected" : ""}>✅ بهبود کامل</option>
+              <option value="controlled" ${state.caseOutcomeFilter === "controlled" ? "selected" : ""}>🩺 قابل کنترل</option>
+              <option value="fatal_lesson" ${state.caseOutcomeFilter === "fatal_lesson" ? "selected" : ""}>⚠️ درس عبرت</option>
+            </select>
+            <input class="input case-search" id="inp-case-search" type="search" value="${esc(state.caseSearch)}" placeholder="جستجو در نام دارو، علائم، تشخیص...">
+          </div>
+        </div>
+
+        ${filtered.length ? filtered.map((c) => {
+          const cat = catMap.get(c.category_id);
+          const isOpen = state.openCaseIds.has(c.id);
+          return `<article class="case-card ${isOpen ? "open" : ""}" style="border-right-color:${esc(cat?.color || "var(--primary)")};" data-case-id="${esc(c.id)}">
+            <button class="case-card-head" type="button" data-toggle-case="${esc(c.id)}">
+              <div style="min-width:0;flex:1;">
+                <div class="case-card-title">${esc(c.title_fa)}</div>
+                <div class="case-card-cite">${esc(c.citation)} · ${esc(c.signalment)}</div>
+              </div>
+              <div class="case-badges">
+                <span class="chip" style="border-color:${esc(cat?.color || "var(--border)")};">${esc(cat?.short_fa || c.category_id)}</span>
+                <span class="chip chip-primary num">تطابق ${esc(c.match_pct)}%</span>
+                ${outcomeChip(c.outcome, c.outcome_label_fa)}
+                <span style="font-size:15px;color:var(--text-soft);">${isOpen ? "▴" : "▾"}</span>
+              </div>
+            </button>
+            <div class="case-card-body">
+              <div class="grid-2">
+                <div class="case-layer sim" style="margin-top:0;">
+                  <h4>✅ شباهت‌ها با پرونده قلی</h4>
+                  <ul>${(c.similarities_fa || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+                </div>
+                <div class="case-layer diff" style="margin-top:0;">
+                  <h4>⚖️ تفاوت‌ها با پرونده قلی</h4>
+                  <ul>${(c.differences_fa || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+                </div>
+              </div>
+
+              <div class="case-layer">
+                <h4>🧪 روند تشخیصی انجام‌شده</h4>
+                <div style="color:var(--text-muted);">${esc(c.diagnostics_fa || "")}</div>
+              </div>
+
+              <div class="case-layer proto">
+                <h4>💊 پروتکل دقیق درمانی (مستند در مقاله — صرفاً جهت بررسی دامپزشک معالج)</h4>
+                <div class="proto-grid">
+                  <div class="proto-kv"><strong>دارو و دوز دقیق</strong>${esc(c.protocol?.drugs || "")}</div>
+                  <div class="proto-kv"><strong>مدت زمان درمان</strong>${esc(c.protocol?.duration || "")}</div>
+                  <div class="proto-kv"><strong>پایش و پیگیری</strong>${esc(c.protocol?.monitoring || "")}</div>
+                  <div class="proto-kv" style="border-color:color-mix(in srgb, var(--rose) 35%, transparent);"><strong style="color:var(--rose);">⚠️ هشدار کلیدی</strong>${esc(c.protocol?.caution || "")}</div>
+                </div>
+              </div>
+
+              <div class="case-layer">
+                <h4>📈 سیر بهبودی و پیش‌آگهی واقعی</h4>
+                <div style="color:var(--text-muted);"><strong>پیش‌آگهی:</strong> ${esc(c.prognosis_fa || "")}</div>
+                <div style="color:var(--text-muted);margin-top:4px;"><strong>نتیجه واقعی:</strong> ${esc(c.recovery_course_fa || "")}</div>
+              </div>
+
+              <div class="case-layer takeaway">
+                <h4>🎯 کاربرد مستقیم این کیس برای تصمیم‌گیری درباره قلی</h4>
+                <div style="color:var(--text);font-weight:600;">${esc(c.takeaway_for_qoli_fa || "")}</div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
+                <a class="btn btn-soft btn-sm" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">🔗 مطالعه اصل مقاله در PubMed / PMC ↗</a>
+                <button class="btn btn-xs btn-danger no-print" data-del-case="${esc(c.id)}" type="button">حذف کیس</button>
+              </div>
+            </div>
+          </article>`;
+        }).join("") : `<div style="padding:18px;text-align:center;color:var(--text-soft);">کیسی با این فیلتر پیدا نشد.</div>`}
+      </div>
+
+      <div class="card section-gap">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📋 لایه ۳: جدول مرجع مقایسه پروتکل‌های درمانی شواهد‌محور</h2>
+            <p class="card-sub">جمع‌بندی خطوط اول درمانی در ۶ دسته تشخیصی (برای مرور سریع همراه با دامپزشک معالج در ویزیت فردا — تنظیم دوز نهایی صرفاً بر عهده دامپزشک است)</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>دسته تشخیصی</th>
+                <th>پروتکل خط اول شواهد‌محور</th>
+                <th>مدت درمان</th>
+                <th>زمان انتظار پاسخ</th>
+                <th>هشدار حیاتی اختصاصی قلی</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${(sc.protocol_matrix || []).map((row) => `
+                <tr>
+                  <td><strong>${esc(row.category)}</strong></td>
+                  <td>${esc(row.first_line)}</td>
+                  <td style="white-space:nowrap;">${esc(row.duration)}</td>
+                  <td>${esc(row.expected_response)}</td>
+                  <td style="color:var(--rose);font-weight:600;">${esc(row.warning)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    // Bind events
+    document.querySelectorAll("[data-pick-cat], [data-case-cat], [data-svg-cat]").forEach((el) => {
+      el.onclick = () => {
+        const val = el.dataset.pickCat || el.dataset.caseCat || el.dataset.svgCat;
+        state.caseCatFilter = (el.dataset.pickCat && state.caseCatFilter === val) ? "all" : val;
+        renderSimilarCases();
+      };
+    });
+    const clr = document.getElementById("btn-clear-cat-filter");
+    if (clr) clr.onclick = () => { state.caseCatFilter = "all"; renderSimilarCases(); };
+
+    document.getElementById("sel-case-outcome").onchange = (e) => {
+      state.caseOutcomeFilter = e.target.value;
+      renderSimilarCases();
+    };
+    const searchEl = document.getElementById("inp-case-search");
+    searchEl.oninput = (e) => {
+      state.caseSearch = e.target.value;
+      const pos = e.target.selectionStart;
+      renderSimilarCases();
+      const refreshed = document.getElementById("inp-case-search");
+      if (refreshed) {
+        refreshed.focus();
+        try { refreshed.setSelectionRange(pos, pos); } catch (_) {}
+      }
+    };
+
+    document.querySelectorAll("[data-toggle-case]").forEach((btn) => {
+      btn.onclick = () => {
+        const id = btn.dataset.toggleCase;
+        if (state.openCaseIds.has(id)) state.openCaseIds.delete(id);
+        else state.openCaseIds.add(id);
+        btn.closest(".case-card").classList.toggle("open");
+        const arrow = btn.querySelector(".case-badges span:last-child");
+        if (arrow) arrow.textContent = state.openCaseIds.has(id) ? "▴" : "▾";
+      };
+    });
+    document.getElementById("btn-expand-all-cases").onclick = () => {
+      filtered.forEach((c) => state.openCaseIds.add(c.id));
+      renderSimilarCases();
+    };
+    document.getElementById("btn-collapse-all-cases").onclick = () => {
+      state.openCaseIds.clear();
+      renderSimilarCases();
+    };
+    document.getElementById("btn-add-case").onclick = () => openAddCaseModal();
+    document.querySelectorAll("[data-del-case]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (!confirm("این کیس از بانک کیس‌های مشابه حذف شود؟")) return;
+        D().similar_cases.cases = D().similar_cases.cases.filter((c) => c.id !== btn.dataset.delCase);
+        await dbm.commitLocal("case_deleted");
+        renderSimilarCases();
+        toast("کیس حذف شد.");
+      };
+    });
+  }
+
+  function openAddCaseModal() {
+    const cats = (D().similar_cases?.categories || []).map((c) => ({ value: c.id, label: c.short_fa }));
+    openFormModal("افزودن کیس مشابه واقعی جدید", [
+      { name: "title_fa", label: "عنوان کیس", required: true, full: true },
+      { name: "category_id", label: "دسته‌بندی", type: "select", value: cats[0]?.value || "lungworm", options: cats },
+      { name: "match_pct", label: "درصد تطابق با قلی (%)", type: "number", value: 75, required: true },
+      { name: "outcome", label: "نتیجه نهایی", type: "select", value: "cured", options: [
+        { value: "cured", label: "✅ بهبود کامل" },
+        { value: "controlled", label: "🩺 قابل کنترل" },
+        { value: "fatal_lesson", label: "⚠️ درس عبرت" }
+      ]},
+      { name: "outcome_label_fa", label: "برچسب کوتاه نتیجه", value: "بهبود کامل" },
+      { name: "citation", label: "نویسنده / ژورنال / سال", required: true, full: true },
+      { name: "url", label: "لینک معتبر مقاله (https://...)", ltr: true, required: true, full: true },
+      { name: "signalment", label: "سن و مشخصات گربه کیس", full: true },
+      { name: "similarities_fa", label: "شباهت‌ها با قلی (هر مورد در یک خط)", type: "textarea", full: true },
+      { name: "differences_fa", label: "تفاوت‌ها با قلی (هر مورد در یک خط)", type: "textarea", full: true },
+      { name: "diagnostics_fa", label: "روند تشخیصی", type: "textarea", full: true },
+      { name: "drugs", label: "پروتکل دارویی و دوز", type: "textarea", full: true },
+      { name: "duration", label: "مدت درمان" },
+      { name: "caution", label: "هشدار کلیدی" },
+      { name: "prognosis_fa", label: "پیش‌آگهی", full: true },
+      { name: "recovery_course_fa", label: "سیر بهبودی واقعی", type: "textarea", full: true },
+      { name: "takeaway_for_qoli_fa", label: "کاربرد مستقیم برای قلی", type: "textarea", full: true }
+    ], async (fd) => {
+      const splitL = (s) => String(s || "").split("\n").map((x) => x.trim()).filter(Boolean);
+      const rec = {
+        id: uid("case"),
+        category_id: fd.category_id,
+        title_fa: fd.title_fa,
+        citation: fd.citation,
+        url: fd.url,
+        signalment: fd.signalment,
+        match_pct: Math.max(0, Math.min(100, +fd.match_pct || 70)),
+        outcome: fd.outcome,
+        outcome_label_fa: fd.outcome_label_fa,
+        prognosis_fa: fd.prognosis_fa,
+        similarities_fa: splitL(fd.similarities_fa),
+        differences_fa: splitL(fd.differences_fa),
+        diagnostics_fa: fd.diagnostics_fa,
+        protocol: { drugs: fd.drugs, duration: fd.duration, monitoring: "پایش با دامپزشک معالج", caution: fd.caution },
+        recovery_course_fa: fd.recovery_course_fa,
+        takeaway_for_qoli_fa: fd.takeaway_for_qoli_fa
+      };
+      D().similar_cases.cases.unshift(rec);
+      state.openCaseIds.add(rec.id);
+      await dbm.commitLocal("case_added");
+      renderSimilarCases();
+      toast("کیس جدید اضافه شد.");
+    });
+  }
+
   /* ==================== GLOBAL INIT ==================== */
   function renderAll() {
     renderHeader();
@@ -1917,6 +2319,7 @@
     renderTimeline();
     renderDataCloud();
     renderAnalysis();
+    renderSimilarCases();
     renderReport();
     updateSyncUI();
   }
