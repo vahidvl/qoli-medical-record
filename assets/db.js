@@ -195,6 +195,15 @@
         if (saved && saved.data && saved.dirty) {
           // Local unsynced edits take priority so nothing is ever lost
           this.data = saved.data;
+          if (!this.data.similar_cases || !(this.data.similar_cases.cases || []).length) {
+            try {
+              const r = await fetch(`./${this.gh.dbPath}?t=${Date.now()}`, { cache: "no-store" });
+              if (r.ok) {
+                const fresh = await r.json();
+                if (fresh && fresh.similar_cases) this.data.similar_cases = fresh.similar_cases;
+              }
+            } catch (_) {}
+          }
           this.dirty = true;
           this.lastSavedAt = saved.lastSavedAt || null;
           this.lastSyncedAt = saved.lastSyncedAt || null;
