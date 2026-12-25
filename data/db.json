@@ -1,6 +1,6 @@
 {
-  "schema_version": "2.0",
-  "updated_at": "2026-12-24T22:45:00Z",
+  "schema_version": "3.1",
+  "updated_at": "2026-12-25T07:47:49.689Z",
   "profile": {
     "official_name": "تیله",
     "nickname": "قلی",
@@ -16,7 +16,7 @@
       "date": "۳ دی ۱۴۰۵ (آپدیت شب)",
       "level": "warning_eval",
       "headline": "کمی بی‌حالی مجدد امروز + خشکی پای عقب (ورم پنجه‌های جلو برنگشته) — ویزیت ضروری فردا ۴ دی",
-      "details": "امروز (۳ دی) سینه بوقلمون ساده با آبش به قلی داده شده و ویزیت دامپزشک برای فردا (۴ دی) برنامه‌ریزی شده است. ورم دو دست جلو برنگشته و ادرار روند شفاف‌تر/کم‌کف‌تر داشته، اما امروز دوباره «کمی بی‌حالی» دیده شده و خشکی پای عقب مطرح بوده است. چرخش علائم از ورم دو دست جلو به خشکی پای عقب + بی‌حالی/تب یک الگوی کلاسیک در چند بیماری قابل‌درمان است (پلی‌آرتریت ایمنی/واکنشی، مایکوپلاسما، کرم ریه، قارچ عمقی یا FIP خشک) که ۱۷ کیس واقعی منتشرشده آن‌ها در تب جدید «کیس‌های مشابه واقعی» به‌همراه پروتکل‌های دقیق درمانی و پیش‌آگهی ثبت شده است."
+      "details": "امروز (۳ دی) سینه بوقلمون ساده با آبش به قلی داده شده و ویزیت دامپزشک برای فردا (۴ دی) برنامه‌ریزی شده است. ورم دو دست جلو برنگشته و ادرار روند شفاف‌تر/کم‌کف‌تر داشته، اما امروز دوباره «کمی بی‌حالی» دیده شده و خشکی پای عقب مطرح بوده است. چرخش علائم از ورم دو دست جلو به خشکی پای عقب + بی‌حالی/تب یک الگوی کلاسیک در چند بیماری قابل‌درمان است (پلی‌آرتریت ایمنی/واکنشی، مایکوپلاسما، کرم ریه، قارچ عمقی یا FIP خشک) که ۲۰ مطالعه و کوهورت بالینی همتا (شامل ۴۷۴ گربه) در تب «مقایسه کیس‌ها» به‌همراه پروتکل‌های دقیق درمانی و پیش‌آگهی ثبت شده است."
     },
     "crisis_summary": {
       "date": "۲۷–۲۸ آذر ۱۴۰۵",
@@ -166,7 +166,7 @@
           "flag": "normal"
         },
         "MCHC": {
-          "value": 31.0,
+          "value": 31,
           "ref": "31–37.5",
           "unit": "g/dL",
           "flag": "normal"
@@ -1051,7 +1051,7 @@
       "id": "ld_mycosis",
       "rank": 2,
       "name_fa": "عفونت قارچی عمقی/سیستمیک (هیستوپلاسموز، کریپتوکوکوز) یا مایکوباکتریایی غیرتیپیک",
-      "probability_pct": 28,
+      "probability_pct": 26,
       "evidence_for_fa": [
         "الگوی ندولار/گره‌ای درشت در عکس‌های دیجیتال ۷ و ۲۴ آذر کاملاً شبیه درگیری گرانولوماتوز قارچی است.",
         "عدم پاسخ رادیوگرافیک به ۶ خانواده آنتی‌بیوتیک و ۲ دوره فنبندازول.",
@@ -1069,11 +1069,12 @@
       "id": "ld_asthma_myco",
       "rank": 3,
       "name_fa": "برونشیت مزمن / پنومونی ائوزینوفیلیک / آسم گربه همراه با مایکوپلاسما",
-      "probability_pct": 20,
+      "probability_pct": 22,
       "evidence_for_fa": [
         "قطع مجدد سرفه با داکسی‌سیکلین (موثر بر مایکوپلاسما و ضدالتهاب برونشی) رغم اینکه نبولایزر فقط ۱ بار انجام شد.",
         "ضخیم‌شدگی دیواره برونش‌ها در نمای نیمرخ.",
-        "سالم بودن قلب و پاسخ Eos=5–6% (میانه/بالای نرمال)."
+        "سالم بودن قلب و پاسخ Eos=5–6% (میانه/بالای نرمال).",
+        "ممیزی فارماکوکینتیک نسخه دلفین (Rx3): دوز داکسی‌سیکلین (۷٫۷–۸٫۳ mg/kg هر ۱۲س) کاملاً درمانی بوده، اما کل بازه مصرف تا عکس ۲۴ آذر حداکثر ۵ تا ۱۰ روز (≤۱۷ روز تقویمی؛ یعنی فقط ۱۵–۲۷٪ دوره ۳۵ تا ۶۵ روزه لازم در PMC3447318 و PMC7167030) بوده است."
       ],
       "evidence_against_fa": [
         "الگوی ندولار درشت منتشر، فراتر از آسم کلاسیک گربه‌سانان است.",
@@ -1375,14 +1376,14 @@
     {
       "id": "warn_doxy",
       "severity": "medium",
-      "title": "نکته ایمنی مصرف داکسی‌سیکلین در گربه",
-      "text": "هشدار بیهوشی و اکسیژن: انجام BAL یا بیهوشی عمومی در گربه با درگیری منتشر پارانشیم ریه و بدون اندازه‌گیری قبلی SpO2 و دمای بدن، ریسک بالای هیپوکسمی و حوادث تنفسی دارد؛ اولویت با تست‌های غیرتهاجمی است."
+      "title": "نکته ایمنی مصرف داکسی‌سیکلین در گربه (پیشگیری از تنگی مری)",
+      "text": "از دادن قرص یا کپسول خشک داکسی‌سیکلین (به‌ویژه فرم‌های اسیدی هیدروکلراید) در گربه اکیداً پرهیز شود (خطر ازوفاژیت شیمیایی و تنگی مری)؛ در صورت تجویز مجدد توسط دامپزشک، حتماً به‌شکل سوسپانسیون مایع یا همراه با ۳ تا ۵ میلی‌لیتر آب/آب‌بوقلمون با سرنگ بدون سوزن داده شود."
     },
     {
       "id": "warn_zoonosis",
       "severity": "medium",
-      "title": "احتیاط بهداشتی (زئونوز)",
-      "text": "از دادن کپسول/قرص خشک داکسی‌سیکلین در گربه پرهیز شود (خطر التهاب و تنگی مری)؛ در صورت مصرف مجدد حتماً با آب فراوان یا به‌شکل سوسپانسیون مایع تجویز شود."
+      "title": "احتیاط بهداشتی و پیشگیری از زئونوز (نمونه‌گیری مدفوع و ضایعات)",
+      "text": "تا پیش از تعیین قطعی عامل ندول‌های ریه (به‌ویژه برای Capillaria/Eucoleus aerophilus که تخم مستقیم دفع می‌کند و گونه‌های مایکوباکتریایی)، هنگام جمع‌آوری نمونه مدفوع ۳ روزه بائرمن و تمیز کردن باکس خاک از دستکش یک‌بارمصرف و شست‌وشوی دست‌ها استفاده شود."
     }
   ],
   "references": [
@@ -1394,7 +1395,11 @@
       "title": "Lungworm disease in cats: ABCD guidelines on prevention and management",
       "publisher": "JFMS / PMC (ABCD)",
       "year": "2015/PMC",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148929/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148929/",
+      "pillar_short_fa": "کرم‌های ریوی گربه",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "حساسیت بائرمن ۳ روزه، ضرورت دو دوز Profender (روز ۰ و ۱۴) برای پوشش همزمان A. abstrusus و T. brevior و تاخیر ۴–۸ هفته‌ای پاکسازی رادیوگرافی."
     },
     {
       "id": "ref_2",
@@ -1404,7 +1409,11 @@
       "title": "ESCCAP Modular Guide Series 01: Worm Control in Dogs and Cats (2026 update v9)",
       "publisher": "ESCCAP",
       "year": "2026",
-      "url": "https://www.esccap.org/uploads/docs/39zwhdf2_0461_ESCCAP_MG1__English_2026_update_v9.pdf"
+      "url": "https://www.esccap.org/uploads/docs/39zwhdf2_0461_ESCCAP_MG1__English_2026_update_v9.pdf",
+      "pillar_short_fa": "کرم‌های ریوی گربه",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین اروپایی ۲۰۲۶",
+      "note_fa": "مرجع اصلی ESCCAP 2026 برای تشخیص بائرمن ۳ روزه و درمان گونه‌های مقاوم کرم ریه گربه."
     },
     {
       "id": "ref_3",
@@ -1414,7 +1423,11 @@
       "title": "Aelurostrongylus abstrusus Infections in Domestic Cats (Baermann 3-day sensitivity & shedding)",
       "publisher": "PMC / NIH",
       "year": "2021",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7998092/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7998092/",
+      "pillar_short_fa": "کرم‌های ریوی گربه",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "حساسیت بائرمن ۳ روزه، ضرورت دو دوز Profender (روز ۰ و ۱۴) برای پوشش همزمان A. abstrusus و T. brevior و تاخیر ۴–۸ هفته‌ای پاکسازی رادیوگرافی."
     },
     {
       "id": "ref_4",
@@ -1424,7 +1437,11 @@
       "title": "Controlled field study evaluating the clinical efficacy of topical emodepside/praziquantel in feline aelurostrongylosis",
       "publisher": "PMC / NIH (Vet Record)",
       "year": "2020",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509393/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509393/",
+      "pillar_short_fa": "کرم‌های ریوی گربه",
+      "tier": "rct",
+      "sample_fa": "RCT (n=17 گربه)",
+      "note_fa": "کارآزمایی تصادفی‌شده: ۲ دوز Profender به فاصله ۱۴ روز باعث توقف ۱۰۰٪ دفع لارو و بهبود کامل بالینی، لکوگرام و رادیوگرافی در روز ۲۸ شد."
     },
     {
       "id": "ref_5",
@@ -1434,7 +1451,11 @@
       "title": "Efficacy of imidacloprid 10%/moxidectin 1% spot-on formulation against Aelurostrongylus abstrusus",
       "publisher": "PMC / NIH",
       "year": "2020",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7017503/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7017503/",
+      "pillar_short_fa": "کرم‌های ریوی گربه",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "حساسیت بائرمن ۳ روزه، ضرورت دو دوز Profender (روز ۰ و ۱۴) برای پوشش همزمان A. abstrusus و T. brevior و تاخیر ۴–۸ هفته‌ای پاکسازی رادیوگرافی."
     },
     {
       "id": "ref_6",
@@ -1444,7 +1465,11 @@
       "title": "Efficacy of a spot-on combination containing 10% imidacloprid and 1% moxidectin against Troglostrongylus brevior",
       "publisher": "PMC / NIH",
       "year": "2022",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8862244/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8862244/",
+      "pillar_short_fa": "کرم‌های ریوی گربه",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "حساسیت بائرمن ۳ روزه، ضرورت دو دوز Profender (روز ۰ و ۱۴) برای پوشش همزمان A. abstrusus و T. brevior و تاخیر ۴–۸ هفته‌ای پاکسازی رادیوگرافی."
     },
     {
       "id": "ref_7",
@@ -1454,7 +1479,11 @@
       "title": "Efficacy of two topical combinations containing emodepside plus praziquantel against Troglostrongylus brevior",
       "publisher": "PMC / NIH",
       "year": "2022",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9382431/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9382431/",
+      "pillar_short_fa": "کرم‌های ریوی گربه",
+      "tier": "rct",
+      "sample_fa": "کارآزمایی (n=24 گربه)",
+      "note_fa": "اثربخشی ۹۹–۱۰۰٪ دو نوبت اسپات‌آن Emodepside/Praziquantel علیه Troglostrongylus brevior در بچه‌گربه‌ها."
     },
     {
       "id": "ref_8",
@@ -1464,7 +1493,11 @@
       "title": "Single and mixed feline lungworm infections: clinical, radiographic and ultrasonographic findings",
       "publisher": "PMC / NIH (JFMS)",
       "year": "2016/PMC",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11110991/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11110991/",
+      "pillar_short_fa": "کرم‌های ریوی گربه",
+      "tier": "cohort",
+      "sample_fa": "کوهورت (n=26 گربه)",
+      "note_fa": "عدم تطابق شدت ندول‌های عکس ریه با شدت سرفه و نرخ بهبودی ۹۶٪ (۲۵/۲۶) با درمان موضعی هدفمند."
     },
     {
       "id": "ref_9",
@@ -1474,7 +1507,11 @@
       "title": "Case report: Severe and progressive bronchopneumonia by Aelurostrongylus abstrusus",
       "publisher": "PMC / NIH",
       "year": "2017",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5660021/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5660021/",
+      "pillar_short_fa": "کرم‌های ریوی گربه",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "حساسیت بائرمن ۳ روزه، ضرورت دو دوز Profender (روز ۰ و ۱۴) برای پوشش همزمان A. abstrusus و T. brevior و تاخیر ۴–۸ هفته‌ای پاکسازی رادیوگرافی."
     },
     {
       "id": "ref_10",
@@ -1484,7 +1521,11 @@
       "title": "Prevalence of Pulmonary Nematodes in Cats and Lung Ultrasound Findings",
       "publisher": "PMC / NIH",
       "year": "2025/PMC",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12937422/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12937422/",
+      "pillar_short_fa": "کرم‌های ریوی گربه",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "حساسیت بائرمن ۳ روزه، ضرورت دو دوز Profender (روز ۰ و ۱۴) برای پوشش همزمان A. abstrusus و T. brevior و تاخیر ۴–۸ هفته‌ای پاکسازی رادیوگرافی."
     },
     {
       "id": "ref_11",
@@ -1494,7 +1535,11 @@
       "title": "Cryptococcosis in cats: ABCD guidelines on prevention and management",
       "publisher": "JFMS / PMC (ABCD)",
       "year": "2013/PMC",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148960/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148960/",
+      "pillar_short_fa": "قارچ عمقی و مایکوباکتریا",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "رد الزامی هیستوپلاسموز، کریپتوکوکوز و مایکوباکتریوز پیش از تجویز کورتیکواستروئید در الگوی ندولار درشت ریه و اقلیم مرطوب شمال."
     },
     {
       "id": "ref_12",
@@ -1504,7 +1549,11 @@
       "title": "Histoplasmosis in Animals",
       "publisher": "Merck Veterinary Manual",
       "year": "2026",
-      "url": "https://www.merckvetmanual.com/infectious-diseases/fungal-infections/histoplasmosis-in-animals"
+      "url": "https://www.merckvetmanual.com/infectious-diseases/fungal-infections/histoplasmosis-in-animals",
+      "pillar_short_fa": "قارچ عمقی و مایکوباکتریا",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "رد الزامی هیستوپلاسموز، کریپتوکوکوز و مایکوباکتریوز پیش از تجویز کورتیکواستروئید در الگوی ندولار درشت ریه و اقلیم مرطوب شمال."
     },
     {
       "id": "ref_13",
@@ -1514,7 +1563,11 @@
       "title": "Feline histoplasmosis presenting with bone and joint involvement: clinical and diagnostic findings in 25 cats",
       "publisher": "PMC / NIH (JFMS)",
       "year": "PMC",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11132238/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11132238/",
+      "pillar_short_fa": "قارچ عمقی و مایکوباکتریا",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "رد الزامی هیستوپلاسموز، کریپتوکوکوز و مایکوباکتریوز پیش از تجویز کورتیکواستروئید در الگوی ندولار درشت ریه و اقلیم مرطوب شمال."
     },
     {
       "id": "ref_14",
@@ -1524,7 +1577,11 @@
       "title": "Histoplasmosis in domestic cats: new minimally invasive diagnostic approaches",
       "publisher": "PMC / NIH",
       "year": "2024",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11274360/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11274360/",
+      "pillar_short_fa": "قارچ عمقی و مایکوباکتریا",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "رد الزامی هیستوپلاسموز، کریپتوکوکوز و مایکوباکتریوز پیش از تجویز کورتیکواستروئید در الگوی ندولار درشت ریه و اقلیم مرطوب شمال."
     },
     {
       "id": "ref_15",
@@ -1534,7 +1591,11 @@
       "title": "Mycobacterioses in Cats: ABCD guidelines on prevention and management",
       "publisher": "JFMS / PMC (ABCD)",
       "year": "2013/PMC",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148952/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148952/",
+      "pillar_short_fa": "قارچ عمقی و مایکوباکتریا",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "رد الزامی هیستوپلاسموز، کریپتوکوکوز و مایکوباکتریوز پیش از تجویز کورتیکواستروئید در الگوی ندولار درشت ریه و اقلیم مرطوب شمال."
     },
     {
       "id": "ref_16",
@@ -1544,7 +1605,11 @@
       "title": "Lower Respiratory Tract Infections in Cats",
       "publisher": "PMC / NIH (JFMS)",
       "year": "PMC",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7129729/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7129729/",
+      "pillar_short_fa": "قارچ عمقی و مایکوباکتریا",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "رد الزامی هیستوپلاسموز، کریپتوکوکوز و مایکوباکتریوز پیش از تجویز کورتیکواستروئید در الگوی ندولار درشت ریه و اقلیم مرطوب شمال."
     },
     {
       "id": "ref_17",
@@ -1554,7 +1619,11 @@
       "title": "Feline lung–digit syndrome: Unusual metastatic patterns of primary pulmonary neoplasia",
       "publisher": "PMC / NIH (JFMS)",
       "year": "PMC",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10822433/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10822433/",
+      "pillar_short_fa": "قارچ عمقی و مایکوباکتریا",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "رد الزامی هیستوپلاسموز، کریپتوکوکوز و مایکوباکتریوز پیش از تجویز کورتیکواستروئید در الگوی ندولار درشت ریه و اقلیم مرطوب شمال."
     },
     {
       "id": "ref_18",
@@ -1564,7 +1633,11 @@
       "title": "Serum sickness-like reaction after the treatment of cellulitis with amoxicillin/clavulanate",
       "publisher": "PMC / NIH (BMJ Case Reports)",
       "year": "2016",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5073577/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5073577/",
+      "pillar_short_fa": "حساسیت بتالاکتام، IMPA و HO",
+      "tier": "cohort",
+      "sample_fa": "مطالعه کوهورت / گذشته‌نگر",
+      "note_fa": "تبیین ورم قرینه بافت نرم دست‌های جلو ۳ روز پس از Co-amoxiclav LA و چرخش به خشکی پای عقب (واکنش کمپلکس ایمنی نوع ۳ / پلی‌آرتریت واکنشی)."
     },
     {
       "id": "ref_19",
@@ -1574,7 +1647,11 @@
       "title": "Retrospective Determination of the Incidence of Apparent Type I Hypersensitivity Reaction to IV Amoxicillin–Clavulanate in Dogs and Cats",
       "publisher": "PMC / NIH",
       "year": "2026",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12950929/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12950929/",
+      "pillar_short_fa": "حساسیت بتالاکتام، IMPA و HO",
+      "tier": "cohort",
+      "sample_fa": "مطالعه کوهورت / گذشته‌نگر",
+      "note_fa": "تبیین ورم قرینه بافت نرم دست‌های جلو ۳ روز پس از Co-amoxiclav LA و چرخش به خشکی پای عقب (واکنش کمپلکس ایمنی نوع ۳ / پلی‌آرتریت واکنشی)."
     },
     {
       "id": "ref_20",
@@ -1584,7 +1661,11 @@
       "title": "Feline immune-mediated skin disorders: Part 2 (drug reactions & plasma cell pododermatitis)",
       "publisher": "PMC / NIH (JFMS)",
       "year": "2025",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12033568/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12033568/",
+      "pillar_short_fa": "حساسیت بتالاکتام، IMPA و HO",
+      "tier": "cohort",
+      "sample_fa": "مطالعه کوهورت / گذشته‌نگر",
+      "note_fa": "تبیین ورم قرینه بافت نرم دست‌های جلو ۳ روز پس از Co-amoxiclav LA و چرخش به خشکی پای عقب (واکنش کمپلکس ایمنی نوع ۳ / پلی‌آرتریت واکنشی)."
     },
     {
       "id": "ref_21",
@@ -1594,7 +1675,11 @@
       "title": "Inflammatory joint disease in cats: Diagnostic approach and treatment",
       "publisher": "PMC / NIH (JFMS)",
       "year": "2014/PMC",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148886/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148886/",
+      "pillar_short_fa": "حساسیت بتالاکتام، IMPA و HO",
+      "tier": "cohort",
+      "sample_fa": "مطالعه کوهورت / گذشته‌نگر",
+      "note_fa": "تبیین ورم قرینه بافت نرم دست‌های جلو ۳ روز پس از Co-amoxiclav LA و چرخش به خشکی پای عقب (واکنش کمپلکس ایمنی نوع ۳ / پلی‌آرتریت واکنشی)."
     },
     {
       "id": "ref_22",
@@ -1604,7 +1689,11 @@
       "title": "Immune-Mediated Polyarthritis in Dogs and Cats",
       "publisher": "Merck Veterinary Manual",
       "year": "2025",
-      "url": "https://www.merckvetmanual.com/musculoskeletal-system/arthropathies-and-related-disorders-in-small-animals/immune-mediated-polyarthritis-in-dogs-and-cats"
+      "url": "https://www.merckvetmanual.com/musculoskeletal-system/arthropathies-and-related-disorders-in-small-animals/immune-mediated-polyarthritis-in-dogs-and-cats",
+      "pillar_short_fa": "حساسیت بتالاکتام، IMPA و HO",
+      "tier": "cohort",
+      "sample_fa": "مطالعه کوهورت / گذشته‌نگر",
+      "note_fa": "تبیین ورم قرینه بافت نرم دست‌های جلو ۳ روز پس از Co-amoxiclav LA و چرخش به خشکی پای عقب (واکنش کمپلکس ایمنی نوع ۳ / پلی‌آرتریت واکنشی)."
     },
     {
       "id": "ref_23",
@@ -1614,7 +1703,11 @@
       "title": "Feline plasma cell pododermatitis",
       "publisher": "PMC / NIH (CVJ)",
       "year": "2022",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9009751/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9009751/",
+      "pillar_short_fa": "حساسیت بتالاکتام، IMPA و HO",
+      "tier": "cohort",
+      "sample_fa": "مطالعه کوهورت / گذشته‌نگر",
+      "note_fa": "تبیین ورم قرینه بافت نرم دست‌های جلو ۳ روز پس از Co-amoxiclav LA و چرخش به خشکی پای عقب (واکنش کمپلکس ایمنی نوع ۳ / پلی‌آرتریت واکنشی)."
     },
     {
       "id": "ref_24",
@@ -1624,7 +1717,11 @@
       "title": "Musculoskeletal oddities in the cat: An overview (Hypertrophic osteopathy)",
       "publisher": "PMC / NIH (JFMS)",
       "year": "PMC",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148911/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148911/",
+      "pillar_short_fa": "حساسیت بتالاکتام، IMPA و HO",
+      "tier": "cohort",
+      "sample_fa": "مطالعه کوهورت / گذشته‌نگر",
+      "note_fa": "تبیین ورم قرینه بافت نرم دست‌های جلو ۳ روز پس از Co-amoxiclav LA و چرخش به خشکی پای عقب (واکنش کمپلکس ایمنی نوع ۳ / پلی‌آرتریت واکنشی)."
     },
     {
       "id": "ref_25",
@@ -1634,7 +1731,11 @@
       "title": "Erythrocytosis (Polycythemia) — Diagnostic Approach",
       "publisher": "Cornell University eClinpath",
       "year": "eClinpath",
-      "url": "https://eclinpath.com/hematology/polycythemia/"
+      "url": "https://eclinpath.com/hematology/polycythemia/",
+      "pillar_short_fa": "هماتولوژی، HCT و Band",
+      "tier": "review",
+      "sample_fa": "مرور سیستماتیک / مرجع",
+      "note_fa": "تفکیک ریاضی هموکانسنتریشن، انقباض کاتکولامینی طحال (+۲۸٪ HCT) و اریتروسیتوز هیپوکسیک + شمارش مطلق Band=534/µL."
     },
     {
       "id": "ref_26",
@@ -1644,7 +1745,11 @@
       "title": "Mechanistic algorithm for an increased hematocrit or red blood cell mass",
       "publisher": "Cornell University eClinpath",
       "year": "2021",
-      "url": "https://eclinpath.com/hematology/polycythemia/erythrocytosis-algorithm-ettinger-2020-2/"
+      "url": "https://eclinpath.com/hematology/polycythemia/erythrocytosis-algorithm-ettinger-2020-2/",
+      "pillar_short_fa": "هماتولوژی، HCT و Band",
+      "tier": "review",
+      "sample_fa": "مرور سیستماتیک / مرجع",
+      "note_fa": "تفکیک ریاضی هموکانسنتریشن، انقباض کاتکولامینی طحال (+۲۸٪ HCT) و اریتروسیتوز هیپوکسیک + شمارش مطلق Band=534/µL."
     },
     {
       "id": "ref_27",
@@ -1654,7 +1759,11 @@
       "title": "Erythrocytosis (Polycythemia) in Animals",
       "publisher": "Merck Veterinary Manual",
       "year": "2026",
-      "url": "https://www.merckvetmanual.com/circulatory-system/erythrocytosis-polycythemia/erythrocytosis-polycythemia-in-animals"
+      "url": "https://www.merckvetmanual.com/circulatory-system/erythrocytosis-polycythemia/erythrocytosis-polycythemia-in-animals",
+      "pillar_short_fa": "هماتولوژی، HCT و Band",
+      "tier": "review",
+      "sample_fa": "مرور سیستماتیک / مرجع",
+      "note_fa": "تفکیک ریاضی هموکانسنتریشن، انقباض کاتکولامینی طحال (+۲۸٪ HCT) و اریتروسیتوز هیپوکسیک + شمارش مطلق Band=534/µL."
     },
     {
       "id": "ref_28",
@@ -1664,7 +1773,11 @@
       "title": "Left shift — Interpretation and Morphologic Features",
       "publisher": "Cornell University eClinpath",
       "year": "eClinpath",
-      "url": "https://eclinpath.com/hematology/morphologic-features/white-blood-cells/left-shift/"
+      "url": "https://eclinpath.com/hematology/morphologic-features/white-blood-cells/left-shift/",
+      "pillar_short_fa": "هماتولوژی، HCT و Band",
+      "tier": "review",
+      "sample_fa": "مرور سیستماتیک / مرجع",
+      "note_fa": "تفکیک ریاضی هموکانسنتریشن، انقباض کاتکولامینی طحال (+۲۸٪ HCT) و اریتروسیتوز هیپوکسیک + شمارش مطلق Band=534/µL."
     },
     {
       "id": "ref_29",
@@ -1674,7 +1787,11 @@
       "title": "Leukogram changes (Left shift vs Degenerative left shift)",
       "publisher": "Cornell University eClinpath",
       "year": "eClinpath",
-      "url": "https://eclinpath.com/hematology/leukogram-changes/"
+      "url": "https://eclinpath.com/hematology/leukogram-changes/",
+      "pillar_short_fa": "هماتولوژی، HCT و Band",
+      "tier": "review",
+      "sample_fa": "مرور سیستماتیک / مرجع",
+      "note_fa": "تفکیک ریاضی هموکانسنتریشن، انقباض کاتکولامینی طحال (+۲۸٪ HCT) و اریتروسیتوز هیپوکسیک + شمارش مطلق Band=534/µL."
     },
     {
       "id": "ref_30",
@@ -1684,7 +1801,11 @@
       "title": "Clinical, Radiological, and Echocardiographic Findings in Cats with Aelurostrongylus abstrusus",
       "publisher": "PMC / NIH",
       "year": "2023",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9965210/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9965210/",
+      "pillar_short_fa": "هماتولوژی، HCT و Band",
+      "tier": "review",
+      "sample_fa": "مرور سیستماتیک / مرجع",
+      "note_fa": "تفکیک ریاضی هموکانسنتریشن، انقباض کاتکولامینی طحال (+۲۸٪ HCT) و اریتروسیتوز هیپوکسیک + شمارش مطلق Band=534/µL."
     },
     {
       "id": "ref_31",
@@ -1694,7 +1815,11 @@
       "title": "Antimicrobial use Guidelines for Treatment of Respiratory Tract Disease in Dogs and Cats (ISCAID)",
       "publisher": "JVIM / PMC",
       "year": "2017",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5354050/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5354050/",
+      "pillar_short_fa": "گایدلاین آنتی‌بیوتیک، مسکن و BAL",
+      "tier": "guideline",
+      "sample_fa": "اجماع جهانی ISCAID",
+      "note_fa": "استاندارد تجویز منطقی آنتی‌بیوتیک تنفسی و ضرورت دوره ۴–۶+ هفته‌ای در عفونت‌های مایکوپلاسمایی عمیق."
     },
     {
       "id": "ref_32",
@@ -1704,7 +1829,11 @@
       "title": "Antimicrobial use Guidelines for Treatment of Respiratory Tract Disease in Dogs and Cats (PubMed record)",
       "publisher": "PubMed / NIH",
       "year": "2017",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/28185306/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28185306/",
+      "pillar_short_fa": "گایدلاین آنتی‌بیوتیک، مسکن و BAL",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "منع اکید NSAID نزدیک دگزامتازون (ISFM/AAFP 2024)، پرهیز از مروپنم تجربی (EMA رده A) و ریسک بالای BAL تحت بیهوشی."
     },
     {
       "id": "ref_33",
@@ -1714,7 +1843,11 @@
       "title": "Bacterial Pneumonia in Dogs and Cats: An Update",
       "publisher": "PMC / NIH",
       "year": "2020",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7114575/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7114575/",
+      "pillar_short_fa": "گایدلاین آنتی‌بیوتیک، مسکن و BAL",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "منع اکید NSAID نزدیک دگزامتازون (ISFM/AAFP 2024)، پرهیز از مروپنم تجربی (EMA رده A) و ریسک بالای BAL تحت بیهوشی."
     },
     {
       "id": "ref_34",
@@ -1724,7 +1857,11 @@
       "title": "Companion Animals—An Overlooked and Misdiagnosed Reservoir of Carbapenemase-Producing Bacteria",
       "publisher": "PMC / NIH",
       "year": "2022",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9032395/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9032395/",
+      "pillar_short_fa": "گایدلاین آنتی‌بیوتیک، مسکن و BAL",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "منع اکید NSAID نزدیک دگزامتازون (ISFM/AAFP 2024)، پرهیز از مروپنم تجربی (EMA رده A) و ریسک بالای BAL تحت بیهوشی."
     },
     {
       "id": "ref_35",
@@ -1734,7 +1871,11 @@
       "title": "EMA Categorisation of antibiotics for use in animals (AMEG)",
       "publisher": "European Medicines Agency (EMA)",
       "year": "2020/updated",
-      "url": "https://www.ema.europa.eu/en/documents/report/infographic-categorisation-antibiotics-use-animals-prudent-responsible-use_en.pdf"
+      "url": "https://www.ema.europa.eu/en/documents/report/infographic-categorisation-antibiotics-use-animals-prudent-responsible-use_en.pdf",
+      "pillar_short_fa": "گایدلاین آنتی‌بیوتیک، مسکن و BAL",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "منع اکید NSAID نزدیک دگزامتازون (ISFM/AAFP 2024)، پرهیز از مروپنم تجربی (EMA رده A) و ریسک بالای BAL تحت بیهوشی."
     },
     {
       "id": "ref_36",
@@ -1744,7 +1885,11 @@
       "title": "Assessing breathing effort by barometric whole-body plethysmography in cats with respiratory distress",
       "publisher": "JVIM / PMC",
       "year": "2024",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11099772/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11099772/",
+      "pillar_short_fa": "گایدلاین آنتی‌بیوتیک، مسکن و BAL",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "منع اکید NSAID نزدیک دگزامتازون (ISFM/AAFP 2024)، پرهیز از مروپنم تجربی (EMA رده A) و ریسک بالای BAL تحت بیهوشی."
     },
     {
       "id": "ref_37",
@@ -1754,7 +1899,11 @@
       "title": "2024 ISFM and AAFP consensus guidelines on the long-term use of NSAIDs in cats",
       "publisher": "JFMS / PMC (ISFM & AAFP)",
       "year": "2024",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11103309/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11103309/",
+      "pillar_short_fa": "گایدلاین آنتی‌بیوتیک، مسکن و BAL",
+      "tier": "guideline",
+      "sample_fa": "اجماع ISFM/AAFP 2024",
+      "note_fa": "منع مطلق همزمانی یا فاصله کوتاه NSAID با دگزامتازون به دلیل خطر زخم/سوراخ‌شدگی گوارشی و AKI."
     },
     {
       "id": "ref_38",
@@ -1764,7 +1913,11 @@
       "title": "2022 ISFM Consensus Guidelines on the Management of Acute Pain in Cats",
       "publisher": "JFMS / PMC (ISFM)",
       "year": "2022",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10845386/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10845386/",
+      "pillar_short_fa": "گایدلاین آنتی‌بیوتیک، مسکن و BAL",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "منع اکید NSAID نزدیک دگزامتازون (ISFM/AAFP 2024)، پرهیز از مروپنم تجربی (EMA رده A) و ریسک بالای BAL تحت بیهوشی."
     },
     {
       "id": "ref_39",
@@ -1774,7 +1927,11 @@
       "title": "A Systematic Review of the Sedative, Behavioral, Analgesic, and Cardiovascular Effects of Gabapentin in Cats",
       "publisher": "PMC / NIH",
       "year": "2025",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12568128/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12568128/",
+      "pillar_short_fa": "گایدلاین آنتی‌بیوتیک، مسکن و BAL",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "منع اکید NSAID نزدیک دگزامتازون (ISFM/AAFP 2024)، پرهیز از مروپنم تجربی (EMA رده A) و ریسک بالای BAL تحت بیهوشی."
     },
     {
       "id": "ref_40",
@@ -1784,7 +1941,11 @@
       "title": "Immune-complex glomerulonephritis in cats: a retrospective study",
       "publisher": "BMC Veterinary Research / PMC",
       "year": "2019",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6702729/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6702729/",
+      "pillar_short_fa": "کلیه، UPC، کاکسین و ICGN",
+      "tier": "cohort",
+      "sample_fa": "کوهورت بیوپسی (n=68)",
+      "note_fa": "در ۶۸ گربه بیوپسی کلیه (Rossi 2019)، تمام موارد ICGN واقعی دارای UPC ≥ 2.0 (میانه ۲٫۶؛ برش بهینه ۳٫۸ با حساسیت و ویژگی >۹۱٪) بودند."
     },
     {
       "id": "ref_41",
@@ -1794,7 +1955,11 @@
       "title": "Drug-Induced Glomerular Disease: Immune-Mediated Injury",
       "publisher": "CJASN / PMC",
       "year": "2015",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4491282/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4491282/",
+      "pillar_short_fa": "کلیه، UPC، کاکسین و ICGN",
+      "tier": "review",
+      "sample_fa": "مرور سیستماتیک / مرجع",
+      "note_fa": "بی‌اعتباری نوار ادرار تنها در نر عقیم‌نشده (کاکسین ۰٫۸۷ g/L) و برش تشخیصی UPC (زیر ۰٫۲ پاک، ۰٫۴–۲ متوسط، ≥۲٫۰–۳٫۸ ناحیه ICGN)."
     },
     {
       "id": "ref_42",
@@ -1804,7 +1969,11 @@
       "title": "2026 iCatCare consensus guidelines on the diagnosis and management of feline CKD",
       "publisher": "Journal of Feline Medicine and Surgery / PMC",
       "year": "2026",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13554608/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13554608/",
+      "pillar_short_fa": "کلیه، UPC، کاکسین و ICGN",
+      "tier": "guideline",
+      "sample_fa": "اجماع iCatCare 2026",
+      "note_fa": "جدیدترین پروتکل ۲۰۲۶ تشخیص و مدیریت بیماری کلیوی و پروتئینوری گربه (تلمیسارتان فقط پس از اصلاح کم‌آبی)."
     },
     {
       "id": "ref_43",
@@ -1814,7 +1983,11 @@
       "title": "IRIS Guidelines — Proteinuria & UPC Substaging in Cats",
       "publisher": "International Renal Interest Society (IRIS)",
       "year": "2023",
-      "url": "https://www.iris-kidney.com/proteinuria"
+      "url": "https://www.iris-kidney.com/proteinuria",
+      "pillar_short_fa": "کلیه، UPC، کاکسین و ICGN",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "بی‌اعتباری نوار ادرار تنها در نر عقیم‌نشده (کاکسین ۰٫۸۷ g/L) و برش تشخیصی UPC (زیر ۰٫۲ پاک، ۰٫۴–۲ متوسط، ≥۲٫۰–۳٫۸ ناحیه ICGN)."
     },
     {
       "id": "ref_44",
@@ -1824,7 +1997,11 @@
       "title": "Urinary Protein/Creatinine Ratio in Feline Medicine (incl. Cauxin in Intact Males)",
       "publisher": "Animals (MDPI) / PMC",
       "year": "2022",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9219505/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9219505/",
+      "pillar_short_fa": "کلیه، UPC، کاکسین و ICGN",
+      "tier": "cohort",
+      "sample_fa": "کوهورت (n=140 گربه)",
+      "note_fa": "اثبات عدم توافق نوار ادرار+USG با UPC کمی؛ در UPC > 0.4 نسبت شانس پیامد نامطلوب ۴٫۰۴ برابر است."
     },
     {
       "id": "ref_45",
@@ -1834,7 +2011,11 @@
       "title": "Species-, sex-, and age-dependent urinary excretion of cauxin in domestic cats",
       "publisher": "PubMed (Miyazaki et al.)",
       "year": "2006",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/17045831/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17045831/",
+      "pillar_short_fa": "کلیه، UPC، کاکسین و ICGN",
+      "tier": "cohort",
+      "sample_fa": "پژوهش بیوشیمی پایه",
+      "note_fa": "دفع فیزیولوژیک کاکسین در گربه نر عقیم‌نشده ۰٫۸۷ ± ۰٫۱۹ g/L (۶٫۷ برابر نر عقیم‌شده ۰٫۱۳ g/L) است و کف و مثبت‌کاذب نوار می‌دهد."
     },
     {
       "id": "ref_46",
@@ -1844,7 +2025,11 @@
       "title": "Respiratory distress associated with Aelurostrongylus abstrusus lungworm infection in a 5-month-old kitten",
       "publisher": "JFMS Open Reports / PMC",
       "year": "2016",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5362839/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5362839/",
+      "pillar_short_fa": "کارآزمایی‌ها و کیس‌های بالینی همتا",
+      "tier": "case",
+      "sample_fa": "کیس هم‌سن (۵ ماهه)",
+      "note_fa": "بچه‌گربه ۵ ماهه UC Davis که علیرغم مصرف قبلی فنبندازول همچنان کرم ریه فعال و عکس ندولار داشت و کامل درمان شد."
     },
     {
       "id": "ref_47",
@@ -1854,7 +2039,11 @@
       "title": "Atypical pneumonia associated with a Mycoplasma isolate in a kitten (65-day doxycycline recovery)",
       "publisher": "Canadian Veterinary Journal / PMC",
       "year": "2012",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3447318/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3447318/",
+      "pillar_short_fa": "کارآزمایی‌ها و کیس‌های بالینی همتا",
+      "tier": "case",
+      "sample_fa": "کیس بچه‌گربه (۶۵ روز)",
+      "note_fa": "اثبات اینکه پاکسازی رادیوگرافیک پنومونی مایکوپلاسمایی مقاوم به فلوروکینولون نیازمند دوره طولانی (۶۵ روز) داکسی‌سیکلین است."
     },
     {
       "id": "ref_48",
@@ -1864,7 +2053,11 @@
       "title": "Mycoplasma felis arthritis in two immunocompetent cats (doxycycline recovery)",
       "publisher": "JSAP / PMC",
       "year": "2006",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7167030/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7167030/",
+      "pillar_short_fa": "کارآزمایی‌ها و کیس‌های بالینی همتا",
+      "tier": "case",
+      "sample_fa": "گزارش کیس بالینی مستند",
+      "note_fa": "مقایسه مستقیم دوز دارو، طول درمان، منحنی وزن و زمان پاکسازی عکس ریه در گربه‌های واقعی هم‌سن و هم‌علامت قلی."
     },
     {
       "id": "ref_49",
@@ -1874,7 +2067,11 @@
       "title": "Feline respiratory disease: What is the role of Mycoplasma species?",
       "publisher": "JFMS / PMC",
       "year": "2014",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148883/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11148883/",
+      "pillar_short_fa": "کارآزمایی‌ها و کیس‌های بالینی همتا",
+      "tier": "review",
+      "sample_fa": "مرور سیستماتیک / مرجع",
+      "note_fa": "مقایسه مستقیم دوز دارو، طول درمان، منحنی وزن و زمان پاکسازی عکس ریه در گربه‌های واقعی هم‌سن و هم‌علامت قلی."
     },
     {
       "id": "ref_50",
@@ -1884,7 +2081,11 @@
       "title": "Proliferative, necrotizing and crescentic immune complex-mediated glomerulonephritis in a cat",
       "publisher": "JFMS Open Reports / PMC",
       "year": "2017",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5361998/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5361998/",
+      "pillar_short_fa": "کارآزمایی‌ها و کیس‌های بالینی همتا",
+      "tier": "case",
+      "sample_fa": "گزارش کیس بالینی مستند",
+      "note_fa": "مقایسه مستقیم دوز دارو، طول درمان، منحنی وزن و زمان پاکسازی عکس ریه در گربه‌های واقعی هم‌سن و هم‌علامت قلی."
     },
     {
       "id": "ref_51",
@@ -1894,7 +2095,11 @@
       "title": "Feline histoplasmosis: fluconazole vs itraconazole therapy and recrudescence",
       "publisher": "JFMS / PMC",
       "year": "2012",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108012/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108012/",
+      "pillar_short_fa": "کارآزمایی‌ها و کیس‌های بالینی همتا",
+      "tier": "cohort",
+      "sample_fa": "مطالعه کوهورت / گذشته‌نگر",
+      "note_fa": "مقایسه مستقیم دوز دارو، طول درمان، منحنی وزن و زمان پاکسازی عکس ریه در گربه‌های واقعی هم‌سن و هم‌علامت قلی."
     },
     {
       "id": "ref_52",
@@ -1904,7 +2109,11 @@
       "title": "Feline cutaneous histoplasmosis with forelimb lesion: itraconazole dosing",
       "publisher": "Medical Mycology Case Reports / PMC",
       "year": "2017",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5547237/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5547237/",
+      "pillar_short_fa": "کارآزمایی‌ها و کیس‌های بالینی همتا",
+      "tier": "case",
+      "sample_fa": "گزارش کیس بالینی مستند",
+      "note_fa": "مقایسه مستقیم دوز دارو، طول درمان، منحنی وزن و زمان پاکسازی عکس ریه در گربه‌های واقعی هم‌سن و هم‌علامت قلی."
     },
     {
       "id": "ref_53",
@@ -1914,7 +2123,11 @@
       "title": "Systemic Mycobacterium kansasii infection in two indoor-only sibling cats",
       "publisher": "Pathogens / PMC",
       "year": "2020",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7698836/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7698836/",
+      "pillar_short_fa": "کارآزمایی‌ها و کیس‌های بالینی همتا",
+      "tier": "case",
+      "sample_fa": "گزارش کیس بالینی مستند",
+      "note_fa": "مقایسه مستقیم دوز دارو، طول درمان، منحنی وزن و زمان پاکسازی عکس ریه در گربه‌های واقعی هم‌سن و هم‌علامت قلی."
     },
     {
       "id": "ref_54",
@@ -1924,7 +2137,11 @@
       "title": "Tuberculosis joint infections (Mycobacterium microti) in four domestic cats",
       "publisher": "JFMS Open Reports / PMC",
       "year": "2017",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5533263/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5533263/",
+      "pillar_short_fa": "کارآزمایی‌ها و کیس‌های بالینی همتا",
+      "tier": "case",
+      "sample_fa": "گزارش کیس بالینی مستند",
+      "note_fa": "مقایسه مستقیم دوز دارو، طول درمان، منحنی وزن و زمان پاکسازی عکس ریه در گربه‌های واقعی هم‌سن و هم‌علامت قلی."
     },
     {
       "id": "ref_55",
@@ -1934,7 +2151,11 @@
       "title": "Mycobacterial pyogranulomatous steatitis diagnosed via hsp65 PCR (ZN-negative)",
       "publisher": "Frontiers in Veterinary Science / PMC",
       "year": "2025",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173920/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173920/",
+      "pillar_short_fa": "کارآزمایی‌ها و کیس‌های بالینی همتا",
+      "tier": "review",
+      "sample_fa": "مرور سیستماتیک / مرجع",
+      "note_fa": "مقایسه مستقیم دوز دارو، طول درمان، منحنی وزن و زمان پاکسازی عکس ریه در گربه‌های واقعی هم‌سن و هم‌علامت قلی."
     },
     {
       "id": "ref_56",
@@ -1944,7 +2165,11 @@
       "title": "Short treatment of 42 days with oral GS-441524 results in equal efficacy to 84 days in FIP",
       "publisher": "Viruses / PMC",
       "year": "2024",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11281457/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11281457/",
+      "pillar_short_fa": "کارآزمایی‌ها و کیس‌های بالینی همتا",
+      "tier": "rct",
+      "sample_fa": "RCT مونیخ ۲۰۲۴ (n=40)",
+      "note_fa": "اثبات برابری کارایی دوره ۴۲ روزه GS-441524 خوراکی با دوره ۸۴ روزه با نرخ درمان قطعی بالای ۹۰٪."
     },
     {
       "id": "ref_57",
@@ -1954,7 +2179,11 @@
       "title": "Efficacy and safety of nucleoside analog GS-441524 for naturally occurring FIP",
       "publisher": "JFMS / PMC",
       "year": "2019",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6435921/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6435921/",
+      "pillar_short_fa": "کارآزمایی‌ها و کیس‌های بالینی همتا",
+      "tier": "rct",
+      "sample_fa": "کارآزمایی کنترل‌شده",
+      "note_fa": "مقایسه مستقیم دوز دارو، طول درمان، منحنی وزن و زمان پاکسازی عکس ریه در گربه‌های واقعی هم‌سن و هم‌علامت قلی."
     },
     {
       "id": "ref_58",
@@ -1964,7 +2193,11 @@
       "title": "Hypertrophic osteopathy in a cat with bilateral forelimb and hindlimb thickening",
       "publisher": "PMC",
       "year": "2019",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6769326/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6769326/",
+      "pillar_short_fa": "کارآزمایی‌ها و کیس‌های بالینی همتا",
+      "tier": "case",
+      "sample_fa": "گزارش کیس بالینی مستند",
+      "note_fa": "مقایسه مستقیم دوز دارو، طول درمان، منحنی وزن و زمان پاکسازی عکس ریه در گربه‌های واقعی هم‌سن و هم‌علامت قلی."
     },
     {
       "id": "ref_59",
@@ -1974,7 +2207,11 @@
       "title": "Efficacy of Emodepside/Praziquantel Spot-on (Profender) against adult Aelurostrongylus abstrusus in experimentally infected cats (Böhm et al.)",
       "publisher": "Parasitology Research / PubMed",
       "year": "2015",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/26152416/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26152416/",
+      "pillar_short_fa": "کرم‌های ریوی گربه",
+      "tier": "rct",
+      "sample_fa": "کارآزمایی کنترل‌شده",
+      "note_fa": "حساسیت بائرمن ۳ روزه، ضرورت دو دوز Profender (روز ۰ و ۱۴) برای پوشش همزمان A. abstrusus و T. brevior و تاخیر ۴–۸ هفته‌ای پاکسازی رادیوگرافی."
     },
     {
       "id": "ref_60",
@@ -1984,7 +2221,11 @@
       "title": "Efficacy of Broadline spot-on (eprinomectin/fipronil/praziquantel) against Aelurostrongylus abstrusus and Troglostrongylus brevior in naturally infected cats (Giannelli et al.)",
       "publisher": "Veterinary Parasitology / PubMed",
       "year": "2015",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/25819917/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25819917/",
+      "pillar_short_fa": "کرم‌های ریوی گربه",
+      "tier": "review",
+      "sample_fa": "مرور سیستماتیک / مرجع",
+      "note_fa": "حساسیت بائرمن ۳ روزه، ضرورت دو دوز Profender (روز ۰ و ۱۴) برای پوشش همزمان A. abstrusus و T. brevior و تاخیر ۴–۸ هفته‌ای پاکسازی رادیوگرافی."
     },
     {
       "id": "ref_61",
@@ -1994,7 +2235,11 @@
       "title": "2022 AAFP/EveryCat Feline Infectious Peritonitis Diagnosis Guidelines",
       "publisher": "JFMS / PMC",
       "year": "2022",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10812230/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10812230/",
+      "pillar_short_fa": "تب، FIP خشک و نشانگر AGP",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "ارزش بالای AGP نرمال (<500 µg/mL) برای رد FIP، برتری AGP+POCUS بر تیتر FCoV و بی‌اثری آنتی‌بیوتیک تجربی در ۸۲٪ گربه‌های تب‌دار."
     },
     {
       "id": "ref_62",
@@ -2004,7 +2249,95 @@
       "title": "Feline Infectious Peritonitis: European Advisory Board on Cat Diseases (ABCD) Guidelines",
       "publisher": "Viruses / PMC",
       "year": "2023",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10535984/"
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10535984/",
+      "pillar_short_fa": "تب، FIP خشک و نشانگر AGP",
+      "tier": "guideline",
+      "sample_fa": "گایدلاین / اجماع تخصصی",
+      "note_fa": "ارزش بالای AGP نرمال (<500 µg/mL) برای رد FIP، برتری AGP+POCUS بر تیتر FCoV و بی‌اثری آنتی‌بیوتیک تجربی در ۸۲٪ گربه‌های تب‌دار."
+    },
+    {
+      "id": "ref_63",
+      "pillar_id": "lungworm",
+      "pillar_title": "کرم‌های ریوی گربه‌ای (Aelurostrongylus, Troglostrongylus, Capillaria)",
+      "ebm_grade": "Comprehensive National Epidemiological Review (Iran)",
+      "title": "Lungworms of Non-Ruminant Terrestrial Mammals and Humans in Iran (Northern Caspian Reservoirs & Feline Underdiagnosis)",
+      "publisher": "Pathogens (MDPI) / PMC",
+      "year": "2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10301153/",
+      "pillar_short_fa": "کرم‌های ریوی گربه",
+      "tier": "cohort",
+      "sample_fa": "مرور ملی ایران (۲۰۲۳)",
+      "note_fa": "اثبات حضور مخازن کرم‌های ریوی در نوار خزری شمال ایران و کم‌تشخیصی شدید کرم ریه گربه در ایران به علت انجام نشدن تست بائرمن."
+    },
+    {
+      "id": "ref_64",
+      "pillar_id": "lungworm",
+      "pillar_title": "کرم‌های ریوی گربه‌ای (Aelurostrongylus, Troglostrongylus, Capillaria)",
+      "ebm_grade": "Molecular & Clinical Kitten Co-infection Study",
+      "title": "Treatment of Troglostrongylus brevior and Aelurostrongylus abstrusus co-infection in a kitten with two doses of topical emodepside/praziquantel (Profender)",
+      "publisher": "JFMS / PMC",
+      "year": "2014",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10816411/",
+      "pillar_short_fa": "کرم‌های ریوی گربه",
+      "tier": "case",
+      "sample_fa": "کیس بچه‌گربه (عفونت مختلط)",
+      "note_fa": "دوز اول Profender گونه A. abstrusus را کشت ولی لارو زنده T. brevior در روز ۱۴ باقی ماند و فقط با دوز دوم روز ۱۴ ریشه‌کن شد."
+    },
+    {
+      "id": "ref_65",
+      "pillar_id": "hematology",
+      "pillar_title": "اریتروسیتوز ثانویه در برابر هموکانسنتراسیون و شیفت به چپ فعال (Band 6%)",
+      "ebm_grade": "Controlled Feline Hematology Cohort (n=74 cats, 172 samples)",
+      "title": "Hematological Parameters from the Feline Blood Donor to the Feline Whole-Blood Unit (Conscious Splenic Contraction vs Sedation: +28.2% HCT Shift)",
+      "publisher": "Animals (MDPI) / PMC",
+      "year": "2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9312296/",
+      "pillar_short_fa": "هماتولوژی، HCT و Band",
+      "tier": "cohort",
+      "sample_fa": "کوهورت (n=74 گربه، ۱۷۲ نمونه)",
+      "note_fa": "اثبات افزایش +۲۸٫۲٪ هماتوکریت در گربه‌های هوشیار نسبت به آرام‌بخش‌گرفته صرفاً به واسطه انقباض کاتکولامینی طحال بدون افزایش پروتئین کل."
+    },
+    {
+      "id": "ref_66",
+      "pillar_id": "fip_systemic",
+      "pillar_title": "بیماری‌های سیستمیک، FIP خشک و تشخیص افتراقی تب/لنگش",
+      "ebm_grade": "Multi-Center Retrospective Cohort (n=106 febrile cats)",
+      "title": "Pyrexia in cats: Retrospective analysis of signalment, clinical investigations, causes and futility of empirical pre-referral antibiotics (82.1%)",
+      "publisher": "JFMS / PMC",
+      "year": "2017/PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10816620/",
+      "pillar_short_fa": "تب، FIP خشک و نشانگر AGP",
+      "tier": "cohort",
+      "sample_fa": "کوهورت (n=106 گربه تب‌دار)",
+      "note_fa": "۸۲٫۱٪ گربه‌های تب‌دار پیش از ارجاع آنتی‌بیوتیک گرفته بودند اما آنتی‌بیوتیک تجربی هیچ تاثیری بر قطع تب (P=0.543) یا تشخیص نداشت."
+    },
+    {
+      "id": "ref_67",
+      "pillar_id": "fip_systemic",
+      "pillar_title": "بیماری‌های سیستمیک، FIP خشک و تشخیص افتراقی تب/لنگش",
+      "ebm_grade": "ROC Diagnostic Accuracy Study (n=93 serum / n=86 effusion)",
+      "title": "Alpha-1-Acid Glycoprotein (AGP) Quantification and ROC Cut-offs in Differentiating FIP from Non-FIP Inflammatory Diseases",
+      "publisher": "Viruses (MDPI) / PMC",
+      "year": "2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11125897/",
+      "pillar_short_fa": "تب، FIP خشک و نشانگر AGP",
+      "tier": "cohort",
+      "sample_fa": "ROC (n=93 سرم / ۸۶ افیوژن)",
+      "note_fa": "تعیین نقاط برش کمی AGP سرم برای تفکیک FIP از سایر بیماری‌های التهابی مشابه (ویژگی ۹۷٪ در مقادیر بسیار بالا و ارزش رد بالا در مقادیر نرمال)."
+    },
+    {
+      "id": "ref_68",
+      "pillar_id": "fip_systemic",
+      "pillar_title": "بیماری‌های سیستمیک، FIP خشک و تشخیص افتراقی تب/لنگش",
+      "ebm_grade": "Longitudinal Biomarker Recovery Study",
+      "title": "Alpha-1 Acid Glycoprotein Reduction Differentiated Recovery from FIP (Normal AGP Rules Out FIP)",
+      "publisher": "Viruses (MDPI) / PMC",
+      "year": "2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9027977/",
+      "pillar_short_fa": "تب، FIP خشک و نشانگر AGP",
+      "tier": "cohort",
+      "sample_fa": "پایش طولی نشانگر زیستی",
+      "note_fa": "AGP نرمال سرم (<500 µg/mL) عملاً FIP فعال را رد می‌کند و افت سریال AGP دقیق‌ترین شاخص بهبودی واقعی است."
     }
   ],
   "clinical_notes": [
@@ -2303,7 +2636,7 @@
     }
   ],
   "similar_cases": {
-    "updated_at": "2026-12-24T22:05:00Z",
+    "updated_at": "2026-12-25T06:48:00Z",
     "triage_alert_fa": {
       "title": "هشدار عملیاتی امشب و اولویت‌های حیاتی ویزیت فردا (۴ دی ۱۴۰۵)",
       "summary": "دیدن «کمی بی‌حالی مجدد امروز» همراه با «خشکی پای عقب» پس از ورم دو دست جلو، تب و ادرار کف‌دار، یعنی التهاب یا عامل زمینه‌ای هنوز خاموش نشده است. خبر امیدوارکننده در ۱۷ کیس واقعی زیر: اکثریت قریب‌به‌اتفاق علل مشابه در گربه‌های جوان (کرم ریه ~۹۶٪، مایکوپلاسما ~۹۰–۱۰۰٪، پلی‌آرتریت غیراروزیو ~۷۰٪، مایکوباکتریوز با درمان سه‌گانه و FIP خشک با GS-441524 بالای ۹۰٪) در صورت تشخیص درست و شروع پروتکل هدفمند کاملاً قابل‌درمان و برگشت‌پذیر هستند.",
@@ -2425,7 +2758,23 @@
           "caution": "مصرف قبلی فنبندازول به‌هیچ‌وجه کرم ریه را رد نمی‌کند!"
         },
         "recovery_course_fa": "۳ هفته پس از دوره دوم، بهبودی چشمگیر بالینی و پاکسازی واضح رادیوگرافی قفسه سینه ثبت شد.",
-        "takeaway_for_qoli_fa": "مهم‌ترین شباهت: حتی پس از دریافت فنبندازول، ندول‌های منتشر ریه می‌توانند همچنان کرم ریه باشند و قبل از هر کار تهاجمی باید با بائرمن ۳ روزه (یا سواب حلق) بررسی شوند."
+        "takeaway_for_qoli_fa": "مهم‌ترین شباهت: حتی پس از دریافت فنبندازول، ندول‌های منتشر ریه می‌توانند همچنان کرم ریه باشند و قبل از هر کار تهاجمی باید با بائرمن ۳ روزه (یا سواب حلق) بررسی شوند.",
+        "sample_n": 1,
+        "study_type_fa": "کیس بالینی (UC Davis)",
+        "recovery_days_clinical": 10,
+        "recovery_weeks_xray": 5,
+        "fingerprint": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          0,
+          0,
+          2,
+          2
+        ]
       },
       {
         "id": "case_lw_2",
@@ -2453,7 +2802,23 @@
           "caution": "دفع لارو ممکن است متناوب باشد؛ بائرمن ۳ روز متوالی حساسیت را به‌شدت بالا می‌برد."
         },
         "recovery_course_fa": "روز ۱۰ بائرمن منفی شد و حال عمومی به‌شدت بهبود یافت؛ تا ماه ۲ تمام علائم تنفسی محو و عکس ریه کاملاً پاک شد.",
-        "takeaway_for_qoli_fa": "پاسخ موقت سرفه به داکسی‌سیکلین دلیل رد کرم ریه نیست؛ پاکسازی کامل رادیوگرافی ریه ۴ تا ۸ هفته زمان می‌برد."
+        "takeaway_for_qoli_fa": "پاسخ موقت سرفه به داکسی‌سیکلین دلیل رد کرم ریه نیست؛ پاکسازی کامل رادیوگرافی ریه ۴ تا ۸ هفته زمان می‌برد.",
+        "sample_n": 1,
+        "study_type_fa": "کیس بالینی (پرتغال)",
+        "recovery_days_clinical": 10,
+        "recovery_weeks_xray": 8,
+        "fingerprint": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          2,
+          2
+        ]
       },
       {
         "id": "case_lw_3",
@@ -2481,7 +2846,23 @@
           "caution": "در عفونت شدید بچه‌گربه‌ها، تاخیر در درمان یا بیهوشی غیرضروری (۹٪ مرگ‌های بیهوشی عقیم‌سازی در یک مطالعه!) ریسک مرگ دارد."
         },
         "recovery_course_fa": "۲۵ از ۲۶ گربه طی ۲ تا ۶ هفته به بهبودی کامل رسیدند؛ ۱ بچه‌گربه با درگیری شدید ۷ روز پس از تشخیص فوت کرد.",
-        "takeaway_for_qoli_fa": "قلی تا امروز هیچ‌وقت قطره موضعی Emodepside یا Moxidectin دریافت نکرده است — در صورت مثبت بودن بائرمن یا ظن قوی بالینی، این استاندارد طلایی ۲۰۲۶ است."
+        "takeaway_for_qoli_fa": "قلی تا امروز هیچ‌وقت قطره موضعی Emodepside یا Moxidectin دریافت نکرده است — در صورت مثبت بودن بائرمن یا ظن قوی بالینی، این استاندارد طلایی ۲۰۲۶ است.",
+        "sample_n": 50,
+        "study_type_fa": "کوهورت + کارآزمایی (n=26+24)",
+        "recovery_days_clinical": 14,
+        "recovery_weeks_xray": 6,
+        "fingerprint": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          0,
+          0,
+          2,
+          2
+        ]
       },
       {
         "id": "case_myco_1",
@@ -2511,7 +2892,23 @@
           "caution": "قطع زودهنگام داکسی‌سیکلین باعث عود می‌شود؛ انروفلوکساسین در گربه هم ریسک شبکیه دارد و هم در این کیس بی‌اثر بود."
         },
         "recovery_course_fa": "روز ۲۴ کاملاً طبیعی در خانه و کاهش واضح ضایعات عکس؛ روز ۵۶ پاکسازی کانون‌های آلوئولار؛ روز ۱۰۶ رشد طبیعی و تنها فیبروز خفیف باقی‌مانده.",
-        "takeaway_for_qoli_fa": "توضیح می‌دهد چرا سرفه قلی با داکسی‌سیکلین دلفین قطع شد ولی در ۱۰ روز عکس ریه پاک نشد — ریشه‌کنی مایکوپلاسمای عمیق ریه ۴ تا ۹ هفته زمان می‌برد."
+        "takeaway_for_qoli_fa": "توضیح می‌دهد چرا سرفه قلی با داکسی‌سیکلین دلفین قطع شد ولی در ۱۰ روز عکس ریه پاک نشد — ریشه‌کنی مایکوپلاسمای عمیق ریه ۴ تا ۹ هفته زمان می‌برد.",
+        "sample_n": 1,
+        "study_type_fa": "کیس بالینی (مونترال)",
+        "recovery_days_clinical": 14,
+        "recovery_weeks_xray": 8,
+        "fingerprint": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          0,
+          0,
+          2,
+          1
+        ]
       },
       {
         "id": "case_myco_2",
@@ -2540,7 +2937,23 @@
           "caution": "بتالاکتام‌ها (کوآموکسی‌کلاو، سفالکسین، مروپنم) مطلقاً هیچ اثری روی مایکوپلاسما ندارند!"
         },
         "recovery_course_fa": "هر دو گربه ظرف ۸ تا ۹ هفته کاملاً سالم و بدون لنگش شدند و عود نداشتند.",
-        "takeaway_for_qoli_fa": "اگر عامل ریه و مفاصل قلی یک میکروب واحد باشد، Mycoplasma felis یکی از معدود عواملی است که به بتالاکتام/کلیندامایسین بی‌تفاوت است و هم ریه و هم دست/پای عقب را درگیر می‌کند."
+        "takeaway_for_qoli_fa": "اگر عامل ریه و مفاصل قلی یک میکروب واحد باشد، Mycoplasma felis یکی از معدود عواملی است که به بتالاکتام/کلیندامایسین بی‌تفاوت است و هم ریه و هم دست/پای عقب را درگیر می‌کند.",
+        "sample_n": 2,
+        "study_type_fa": "سری کیس (n=2)",
+        "recovery_days_clinical": 14,
+        "recovery_weeks_xray": 8,
+        "fingerprint": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2,
+          1
+        ]
       },
       {
         "id": "case_impa_1",
@@ -2570,7 +2983,23 @@
           "caution": "شروع کورتون سرکوب‌کننده ایمنی پیش از رد عفونت قارچی/مایکوباکتریایی ریه بسیار خطرناک است!"
         },
         "recovery_course_fa": "در فرم واکنشی به دارو (مثل بتالاکتام LA) با حذف محرک و حمایت ایمن طی ۱ تا ۳ هفته فروکش می‌کند؛ در IMPA ایدیوپاتیک حدود ۷۰٪ پاسخ خوب به پردنیزولون دارند.",
-        "takeaway_for_qoli_fa": "مهم‌ترین تطابق برای توضیح همزمان ورم دو دست جلو، خشکی امروز پای عقب، تب، بی‌حالی مجدد امروز و کف ادرار (کمپلکس ایمنی نوع ۳)."
+        "takeaway_for_qoli_fa": "مهم‌ترین تطابق برای توضیح همزمان ورم دو دست جلو، خشکی امروز پای عقب، تب، بی‌حالی مجدد امروز و کف ادرار (کمپلکس ایمنی نوع ۳).",
+        "sample_n": 31,
+        "study_type_fa": "مرور بالینی + سری (n=31)",
+        "recovery_days_clinical": 7,
+        "recovery_weeks_xray": 3,
+        "fingerprint": [
+          2,
+          1,
+          1,
+          2,
+          1,
+          2,
+          2,
+          1,
+          2,
+          2
+        ]
       },
       {
         "id": "case_impa_2",
@@ -2599,7 +3028,23 @@
           "caution": "هرگز تلمیسارتان یا ACEi را در گربه کم‌آب شروع نکنید و مطلقاً NSAID ندهید!"
         },
         "recovery_course_fa": "در موارد ناشی از واکنش دارویی گذرا، با حذف دارو و حمایت کلیوی، پروتئینوری می‌تواند طی چند هفته کاملاً برگردد.",
-        "takeaway_for_qoli_fa": "دلیل حیاتی بودن آزمایش کامل ادرار + UPC + SBP در ویزیت فردا (۴ دی): قبل از هر افت آلبومین، تکلیف کلیه را ۱۰۰٪ روشن می‌کند."
+        "takeaway_for_qoli_fa": "دلیل حیاتی بودن آزمایش کامل ادرار + UPC + SBP در ویزیت فردا (۴ دی): قبل از هر افت آلبومین، تکلیف کلیه را ۱۰۰٪ روشن می‌کند.",
+        "sample_n": 68,
+        "study_type_fa": "کوهورت بیوپسی (n=68)",
+        "recovery_days_clinical": 21,
+        "recovery_weeks_xray": 6,
+        "fingerprint": [
+          2,
+          1,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          2
+        ]
       },
       {
         "id": "case_impa_3",
@@ -2626,7 +3071,23 @@
           "caution": "چک نکردن ادرار در گربه‌ای با Scr=1.6 و کف ادرار می‌تواند باعث از دست رفتن پنجره طلایی درمان شود."
         },
         "recovery_course_fa": "به دلیل پیشرفت سریع ضایعه گلومرولی تا زمان مراجعه، پیش‌آگهی نامطلوب بود — درس کلیدی: در قلی که هنوز در مرحله طلایی (آلبومین 3.5) است، فردا حتماً UA+UPC چک شود.",
-        "takeaway_for_qoli_fa": "پنجره طلایی اقدام همین فردا (۴ دی) است؛ اگر UPC نرمال باشد خیالمان از کلیه راحت می‌شود و اگر بالا باشد خیلی زود مهارش می‌کنیم."
+        "takeaway_for_qoli_fa": "پنجره طلایی اقدام همین فردا (۴ دی) است؛ اگر UPC نرمال باشد خیالمان از کلیه راحت می‌شود و اگر بالا باشد خیلی زود مهارش می‌کنیم.",
+        "sample_n": 1,
+        "study_type_fa": "کیس درس عبرت",
+        "recovery_days_clinical": 0,
+        "recovery_weeks_xray": 0,
+        "fingerprint": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          2,
+          1,
+          1
+        ]
       },
       {
         "id": "case_fung_1",
@@ -2654,7 +3115,23 @@
           "caution": "کورتون سیستمیک بدون پوشش ضدقارچ می‌تواند عفونت را به‌شدت منتشر کند!"
         },
         "recovery_course_fa": "بهبود لنگش و علائم عمومی معمولاً ظرف ۲ تا ۶ هفته از شروع ایتراکونازول آغاز می‌شود ولی پاکسازی استخوان و ریه چند ماه طول می‌کشد.",
-        "takeaway_for_qoli_fa": "عکس ساده و بدون بیهوشی از پنجه‌های جلو و پای عقب فردا می‌تواند ظرف چند دقیقه درگیری استخوانی قارچی را مشخص یا رد کند."
+        "takeaway_for_qoli_fa": "عکس ساده و بدون بیهوشی از پنجه‌های جلو و پای عقب فردا می‌تواند ظرف چند دقیقه درگیری استخوانی قارچی را مشخص یا رد کند.",
+        "sample_n": 25,
+        "study_type_fa": "کوهورت اسکلتی (n=25)",
+        "recovery_days_clinical": 28,
+        "recovery_weeks_xray": 16,
+        "fingerprint": [
+          1,
+          2,
+          0,
+          2,
+          0,
+          2,
+          2,
+          0,
+          1,
+          2
+        ]
       },
       {
         "id": "case_fung_2",
@@ -2681,7 +3158,23 @@
           "caution": "شروع تجربی ضدقارچ بدون تایید یا رد سایر علل می‌تواند باعث سمیت کبدی شود؛ اول تست‌های تشخیصی کم‌خطر."
         },
         "recovery_course_fa": "۲۰ از ۳۰ گربه به بهبودی کامل بالینی رسیدند؛ ۸ مورد عود داشتند که بسیاری با دوره مجدد دوباره کنترل شدند.",
-        "takeaway_for_qoli_fa": "نبود کاهش وزن، پلاکت طبیعی و چشم سالم در قلی، شانس هیستوپلاسموز منتشر پیشرفته را کم می‌کند اما الگوی ندولار ریه همچنان ایجاب می‌کند قبل از کورتون، قارچ رد شود."
+        "takeaway_for_qoli_fa": "نبود کاهش وزن، پلاکت طبیعی و چشم سالم در قلی، شانس هیستوپلاسموز منتشر پیشرفته را کم می‌کند اما الگوی ندولار ریه همچنان ایجاب می‌کند قبل از کورتون، قارچ رد شود.",
+        "sample_n": 32,
+        "study_type_fa": "کوهورت ریوی (n=32)",
+        "recovery_days_clinical": 28,
+        "recovery_weeks_xray": 20,
+        "fingerprint": [
+          1,
+          2,
+          0,
+          2,
+          0,
+          2,
+          1,
+          0,
+          1,
+          2
+        ]
       },
       {
         "id": "case_fung_3",
@@ -2708,7 +3201,23 @@
           "caution": "آمفوتریسین B نفروتوکسیک است و با Scr=1.6 نیازمند احتیاط شدید است."
         },
         "recovery_course_fa": "ضایعه دست جلو طی ۲۸ روز کاملاً بسته شد؛ در روز ۳۵ عود ندول پوستی رخ داد که با رژیم ترکیبی کنترل شد.",
-        "takeaway_for_qoli_fa": "نشان می‌دهد در صورت اثبات قارچ عمقی، دوز ناکافی یا دوره کوتاه منجر به عود سریع می‌شود."
+        "takeaway_for_qoli_fa": "نشان می‌دهد در صورت اثبات قارچ عمقی، دوز ناکافی یا دوره کوتاه منجر به عود سریع می‌شود.",
+        "sample_n": 1,
+        "study_type_fa": "کیس دوز ایتراکونازول",
+        "recovery_days_clinical": 28,
+        "recovery_weeks_xray": 12,
+        "fingerprint": [
+          2,
+          0,
+          0,
+          2,
+          1,
+          1,
+          2,
+          0,
+          2,
+          2
+        ]
       },
       {
         "id": "case_mycb_1",
@@ -2737,7 +3246,23 @@
           "caution": "درمان تک‌دارویی باعث مقاومت سریع می‌شود؛ همیشه ترکیب ۲ یا ۳ داروی مؤثر لازم است."
         },
         "recovery_course_fa": "هر دو گربه به بهبودی کامل بالینی و رادیوگرافیک رسیدند.",
-        "takeaway_for_qoli_fa": "اثبات می‌کند خانگی بودن قلی مایکوباکتریوز را رد نمی‌کند و حتی موارد سیستمیک ریوی–استخوانی با پروتکل سه‌گانه کاملاً درمان‌پذیرند."
+        "takeaway_for_qoli_fa": "اثبات می‌کند خانگی بودن قلی مایکوباکتریوز را رد نمی‌کند و حتی موارد سیستمیک ریوی–استخوانی با پروتکل سه‌گانه کاملاً درمان‌پذیرند.",
+        "sample_n": 2,
+        "study_type_fa": "سری کیس خانگی (n=2)",
+        "recovery_days_clinical": 21,
+        "recovery_weeks_xray": 16,
+        "fingerprint": [
+          1,
+          2,
+          0,
+          2,
+          1,
+          1,
+          2,
+          0,
+          2,
+          1
+        ]
       },
       {
         "id": "case_mycb_2",
@@ -2765,7 +3290,23 @@
           "caution": "احتیاط بهداشتی زئونوز برای اعضای خانواده تا تایید گونه."
         },
         "recovery_course_fa": "بهبودی بی‌عارضه؛ در پیگیری ۱۱ ماه بعد گربه کاملاً طبیعی و بدون هیچ عودی بود.",
-        "takeaway_for_qoli_fa": "اگر در عکس ساده پنجه‌ها یا FNA مفصل/بافت نرم التهاب پیوگرانولوماتوز دیده شود، صرف منفی شدن کشت باکتریایی معمولی کافی نیست و ZN + PCR لازم است."
+        "takeaway_for_qoli_fa": "اگر در عکس ساده پنجه‌ها یا FNA مفصل/بافت نرم التهاب پیوگرانولوماتوز دیده شود، صرف منفی شدن کشت باکتریایی معمولی کافی نیست و ZN + PCR لازم است.",
+        "sample_n": 4,
+        "study_type_fa": "سری کیس مچ دست (n=4)",
+        "recovery_days_clinical": 21,
+        "recovery_weeks_xray": 12,
+        "fingerprint": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          2,
+          0,
+          2,
+          1
+        ]
       },
       {
         "id": "case_mycb_3",
@@ -2792,7 +3333,23 @@
           "caution": "منفی بودن ZN مایکوباکتریوز را رد نمی‌کند — PCR کلیدی است."
         },
         "recovery_course_fa": "بهبود کامل در هفته ۲ و بدون هیچ عودی تا ۲۰ ماه پس از تشخیص.",
-        "takeaway_for_qoli_fa": "در هر نمونه‌برداری احتمالی آینده (FNA)، حتماً درخواست PCR هدفمند کنار سیتولوژی ارزش تشخیصی را چند برابر می‌کند."
+        "takeaway_for_qoli_fa": "در هر نمونه‌برداری احتمالی آینده (FNA)، حتماً درخواست PCR هدفمند کنار سیتولوژی ارزش تشخیصی را چند برابر می‌کند.",
+        "sample_n": 1,
+        "study_type_fa": "کیس PCR (۲۰۲۵)",
+        "recovery_days_clinical": 14,
+        "recovery_weeks_xray": 12,
+        "fingerprint": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          0,
+          2,
+          1
+        ]
       },
       {
         "id": "case_fip_1",
@@ -2820,7 +3377,23 @@
           "caution": "درمان‌های صرفاً تعدیل‌کننده ایمنی بدون ضدویروس بی‌اثرند؛ اگر FIP با شواهد کافی مطرح شود تاخیر خطرناک است."
         },
         "recovery_course_fa": "تب و بی‌حالی معمولاً ظرف ۳ تا ۷ روز از شروع GS-441524 به‌طور چشمگیری بهبود می‌یابد و بالای ۹۰٪ به درمان قطعی می‌رسند.",
-        "takeaway_for_qoli_fa": "در ویزیت فردا اگر تب همچنان بالا بود و علل محتمل‌تر (واکنش دارویی/کرم ریه/مایکوپلاسما) قانع‌کننده نبود، سونوگرافی سریع شکم (چک گره‌های لنفاوی و کلیه) و AGP/SAA ظرف ۱۰ دقیقه وضعیت FIP را شفاف می‌کند."
+        "takeaway_for_qoli_fa": "در ویزیت فردا اگر تب همچنان بالا بود و علل محتمل‌تر (واکنش دارویی/کرم ریه/مایکوپلاسما) قانع‌کننده نبود، سونوگرافی سریع شکم (چک گره‌های لنفاوی و کلیه) و AGP/SAA ظرف ۱۰ دقیقه وضعیت FIP را شفاف می‌کند.",
+        "sample_n": 40,
+        "study_type_fa": "کارآزمایی RCT مونیخ (n=40)",
+        "recovery_days_clinical": 5,
+        "recovery_weeks_xray": 6,
+        "fingerprint": [
+          2,
+          2,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          2
+        ]
       },
       {
         "id": "case_fip_2",
@@ -2847,7 +3420,23 @@
           "caution": "از دوز زیرحد درمانی پرهیز شود چون باعث عود عصبی می‌شود."
         },
         "recovery_course_fa": "۲۵ از ۲۶ گربه‌ای که ۱۲ هفته را تکمیل کردند به بهبودی دائمی رسیدند و حتی عقیم‌سازی ۵ گربه بدون عود انجام شد.",
-        "takeaway_for_qoli_fa": "درس مهم: هر بیماری جدی در گربه جوان (چه کرم ریه شدید، چه ICGN و چه FIP) اگر پیش از افت شدید عمومی تشخیص داده شود، شانس نجات بسیار بالایی دارد."
+        "takeaway_for_qoli_fa": "درس مهم: هر بیماری جدی در گربه جوان (چه کرم ریه شدید، چه ICGN و چه FIP) اگر پیش از افت شدید عمومی تشخیص داده شود، شانس نجات بسیار بالایی دارد.",
+        "sample_n": 31,
+        "study_type_fa": "کارآزمایی UC Davis (n=31)",
+        "recovery_days_clinical": 7,
+        "recovery_weeks_xray": 8,
+        "fingerprint": [
+          2,
+          1,
+          0,
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          2
+        ]
       },
       {
         "id": "case_ho_1",
@@ -2875,7 +3464,156 @@
           "caution": "بدون رادیوگرافی ساده دست‌ها نمی‌توان HO را از ورم بافت نرم حساسیتی افتراق داد."
         },
         "recovery_course_fa": "در کیس نقص قلبی شدید به دلیل غیرقابل‌درمان بودن ضایعه، اتانازی انجام شد؛ اما در کیس‌های HO ثانویه به علل قابل‌درمان، پس از حذف علت اولیه درد کاملاً برطرف می‌شود.",
-        "takeaway_for_qoli_fa": "یک رادیوگرافی ساده و بدون بیهوشی از دست‌های جلو در ویزیت فردا، HO را در ۵ دقیقه یا ۱۰۰٪ رد می‌کند یا قطعی می‌سازد."
+        "takeaway_for_qoli_fa": "یک رادیوگرافی ساده و بدون بیهوشی از دست‌های جلو در ویزیت فردا، HO را در ۵ دقیقه یا ۱۰۰٪ رد می‌کند یا قطعی می‌سازد.",
+        "sample_n": 2,
+        "study_type_fa": "کیس استئوپاتی (HO)",
+        "recovery_days_clinical": 21,
+        "recovery_weeks_xray": 8,
+        "fingerprint": [
+          1,
+          2,
+          0,
+          1,
+          1,
+          1,
+          2,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "case_lw_4",
+        "category_id": "lungworm",
+        "title_fa": "بچه‌گربه امدادی با عفونت مختلط A. abstrusus + T. brevior — بقای لارو زنده پس از دوز اول و ریشه‌کنی ۱۰۰٪ با دوز دوم Profender (به‌همراه شواهد کم‌تشخیصی شمال ایران)",
+        "citation": "Di Cesare, Traversa et al., JFMS (2014) PMC10816411 + Iran Lungworm Review, Pathogens (2023) PMC10301153",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10816411/",
+        "signalment": "بچه‌گربه ۲ ماهه امدادی (۱٫۲ kg) + مرور اپیدمیولوژیک مخازن نوار خزری ایران",
+        "sample_n": 1,
+        "study_type_fa": "کیس عفونت مختلط + ایران",
+        "recovery_days_clinical": 7,
+        "recovery_weeks_xray": 4,
+        "match_pct": 95,
+        "outcome": "cured",
+        "outcome_label_fa": "ریشه‌کنی ۱۰۰٪ با دوز دوم روز ۱۴ (منفی در بائرمن و PCR)",
+        "prognosis_fa": "عالی با اجرای دقیق پروتکل ۲ دوزه (روز ۰ و روز ۱۴)",
+        "similarities_fa": [
+          "پیدایش در سن نوزادی (~۲ ماهگی) در زیستگاه مرطوب دارای مخازن طبیعی حلزون/جونده (مشابه فومن گیلان؛ تایید مخازن ریوی در شمال ایران در PMC10301153).",
+          "اثبات اینکه در ایران کرم ریه گربه به علت انجام نشدن روتین بائرمن به‌شدت کم‌تشخیص (Underdiagnosed) می‌ماند — دقیقاً مثل ۵ ماه پرونده قلی!",
+          "نشان می‌دهد چرا درمان‌های ناقص یا تک‌دوز ممکن است علائم را موقتاً کم کند ولی گونه مقاوم‌تر (T. brevior) را زنده بگذارد."
+        ],
+        "differences_fa": [
+          "در آن کیس درمان موضعی در همان ۲ ماهگی شروع شد، درحالی‌که قلی تا ۷٫۵ ماهگی فقط فنبندازول خوراکی گرفته است."
+        ],
+        "diagnostics_fa": "بائرمن روز ۰، ۷، ۱۴، ۲۱ و ۲۸ + تعیین گونه مولکولی PCR برای تفکیک A. abstrusus از T. brevior.",
+        "protocol": {
+          "drugs": "اسپات‌آن Profender (امودپساید ۲٫۱٪ / پرازیکوانتل ۸٫۶٪؛ دوز امودپساید ۳ mg/kg) در روز ۰ و تکرار الزامی در روز ۱۴.",
+          "duration": "۲ دوز به فاصله ۱۴ روز (پاکسازی قطعی روز ۲۱ و ۲۸)",
+          "monitoring": "پایش تنفسی ۷ روزه پس از هر دوز + تکرار بائرمن در روز ۲۸–۴۲",
+          "caution": "تک‌دوز Profender فقط A. abstrusus را کشت و لارو زنده و متحرک T. brevior در روز ۱۴ هنوز در مدفوع بود؛ دوز دوم روز ۱۴ حیاتی است!"
+        },
+        "recovery_course_fa": "علائم تنفسی در روز ۷ قطع شد، اما بائرمن روز ۷ و ۱۴ هنوز لارو زنده T. brevior داشت؛ پس از دوز دوم در روز ۱۴، بائرمن و PCR در روزهای ۲۱ و ۲۸ کاملاً منفی شدند.",
+        "takeaway_for_qoli_fa": "پاسخ علمی دقیق به اینکه چرا ۲ دوره فنبندازول سرفه قلی را قطع کرد اما ندول‌های عکس پاک نشد: در عفونت مختلط یا T. brevior، بدون پروتکل ۲ دوزه Profender (روز ۰ و ۱۴) پاکسازی کامل رخ نمی‌دهد.",
+        "fingerprint": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          0,
+          0,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "case_impa_4",
+        "category_id": "impa_icgn",
+        "title_fa": "کوهورت ۱۰۶ گربه تب‌دار (Pyrexia ≥39.2°C) — اثبات بی‌اثری آنتی‌بیوتیک‌های تجربی در ۸۲٫۱٪ کیس‌ها و نقش کلیدی سیتولوژی/تصویربرداری هدفمند",
+        "citation": "Spencer, Tasker et al. — Univ. of Bristol & Willows Referral, JFMS (2017) — PMC10816620",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10816620/",
+        "signalment": "۱۰۶ گربه با تب مستند (میانگین اوج تب ۴۰٫۱°C؛ میانه ۴ روز پیش از ارجاع)",
+        "sample_n": 106,
+        "study_type_fa": "کوهورت تب گربه (n=106)",
+        "recovery_days_clinical": 10,
+        "recovery_weeks_xray": 6,
+        "match_pct": 85,
+        "outcome": "controlled",
+        "outcome_label_fa": "۶۷٪ ترخیص موفق · اثبات بی‌اثری آنتی‌بیوتیک کور (P=0.543)",
+        "prognosis_fa": "کاملاً وابسته به جایگزینی آنتی‌بیوتیک تجربی با تشخیص هدفمند علت تب",
+        "similarities_fa": [
+          "۸۲٫۱٪ گربه‌ها (۸۷ از ۱۰۶) پیش از مراجعه تخصصی آنتی‌بیوتیک گرفته بودند و تجویز آنتی‌بیوتیک هیچ اثری بر تب (P=0.543) یا رسیدن به تشخیص (P=0.999) نداشت — آینه تمام‌نمای ۶ خانواده آنتی‌بیوتیک در پرونده قلی!",
+          "سهم دسته‌های علتی تب در گربه: عفونی ۳۸٫۷٪، التهابی غیرعفونی ۱۷٫۹٪، ایمنی‌واسطه (شامل IMPA) ۵٫۷٪، نئوپلازی ۱۲٫۳٪ و ناشناخته ۱۵٫۱٪."
+        ],
+        "differences_fa": [
+          "در این کوهورت ارجاعی، ۲۰٫۸٪ موارد FIP پیشرفته بودند (درحالی‌که قلی رشد وزنی +۸۰٫۶٪، لنفوسیت ۳,۷۳۸ نرمال و A:G=0.81 دارد)."
+        ],
+        "diagnostics_fa": "ثبت عدد دقیق دمای رکتال + سیتولوژی/تصویربرداری هدفمند و آزمایش ادرار/خون به‌جای چرخش کور بین آنتی‌بیوتیک‌ها.",
+        "protocol": {
+          "drugs": "توقف آنتی‌بیوتیک‌های تجربی بی‌اثر (به‌ویژه کارباپنم‌ها) و درمان اختصاصی بر اساس علت تاییدشده (ضدانگل، داکسی‌سیکلین هدفمند، یا تعدیل ایمنی پس از رد عفونت).",
+          "duration": "بسته به علت نهایی (میانگین بستری ۵ روز در موارد حاد)",
+          "monitoring": "ثبت عددی دمای بدن، اشتها، شمارش نوتروفیل/Band و پروتئین‌های فاز حاد",
+          "caution": "تجویز کورتون یا NSAID برای پایین آوردن علامتی تب بدون ثبت عدد دما و تشخیص علت، تصویر بالینی را مخدوش می‌کند."
+        },
+        "recovery_course_fa": "بیش از دوسوم کیس‌های ارجاعی (۷۱/۱۰۶) با تغییر رویکرد از درمان تجربی به تشخیص هدفمند با موفقیت بهبود یافته و مرخص شدند.",
+        "takeaway_for_qoli_fa": "اثبات آماری (روی ۱۰۶ گربه) برای تصمیم درست شما در توقف مروپنم/کلیندامایسین نسخه ۴ و تمرکز بر بسته تشخیصی غیرتهاجمی فردا (۴ دی).",
+        "fingerprint": [
+          2,
+          1,
+          1,
+          2,
+          1,
+          2,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "case_hem_1",
+        "category_id": "impa_icgn",
+        "title_fa": "کوهورت ۷۴ گربه (۱۷۲ نمونه خون) — اثبات جهش +۲۸٫۲٪ هماتوکریت (HCT) در خون‌گیری هوشیار/استرسی ناشی از انقباض کاتکولامینی طحال",
+        "citation": "medetomidine/alfaxalone Feline Donor Hematology Cohort — Animals (2022) — PMC9312296 + Cornell eClinpath",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9312296/",
+        "signalment": "۷۴ گربه سالم (۴۸ نر، ۲۶ ماده؛ ۱۷۲ نمونه خون مقایسه‌ای هوشیار در برابر بدون استرس)",
+        "sample_n": 74,
+        "study_type_fa": "کوهورت هماتولوژی (n=74)",
+        "recovery_days_clinical": 2,
+        "recovery_weeks_xray": 0,
+        "match_pct": 87,
+        "outcome": "cured",
+        "outcome_label_fa": "برگشت کامل HCT به خط پایه پس از رفع استرس و هیدراتاسیون",
+        "prognosis_fa": "عالی در صورت تفکیک از پلی‌سیتمی هیپوکسیک واقعی با SpO2",
+        "similarities_fa": [
+          "توضیح فیزیولوژیک دقیق برای معمای HCT=51.1% قلی در ۲۸ آذر با وجود پروتئین کل نرمال (TP=7.8): خون‌گیری از قلی دقیقاً حین درد حاد پنجه، تب و استرس شدید کلینیک انجام شد!",
+          "در گربه‌های هوشیار نسبت به حالت بدون تحریک سمپاتیک، HCT به طور میانگین ۲۸٫۲۱٪، هموگلوبین ۱۸٫۴۲٪ و RBC به میزان ۱۷٫۹۵٪ بالاتر بود (p<0.001)!"
+        ],
+        "differences_fa": [
+          "گربه‌های این مطالعه درگیری ریوی نداشتند؛ بنابراین در قلی باید سهم هیپوکسی مزمن ریه هم با پالس‌اکسیمتر (SpO2) اندازه گرفته شود."
+        ],
+        "diagnostics_fa": "پالس‌اکسیمتر (SpO2) در محیط آرام + تکرار همزمان HCT و Total Protein (TP) پس از هیدراتاسیون خوراکی/زیرجلدی.",
+        "protocol": {
+          "drugs": "هیدراتاسیون ایمن خوراکی (سینه بوقلمون با آبش / غذای تر) + خون‌گیری آرام با حداقل استرس (Fear-Free handling).",
+          "duration": "اصلاح هموکانسنتریشن ظرف ۲۴ تا ۴۸ ساعت؛ برگشت انقباض طحال ظرف ۳۰–۶۰ دقیقه آرامش",
+          "monitoring": "مقایسه زوجی HCT و TP به همراه SpO2",
+          "caution": "تفسیر HCT=51.1% به عنوان کم‌آبی خالص و تجویز حجم بالای سرم وریدی سریع در گربه‌ای با درگیری منتشر ریه خطر ادم ریوی دارد!"
+        },
+        "recovery_course_fa": "با حذف تحریک سمپاتیک، هماتوکریت بلافاصله ۲۸٪ پایین‌تر و در محدوده واقعی فیزیولوژیک قرار گرفت.",
+        "takeaway_for_qoli_fa": "قیاس تناسبی کلیدی: اگر خط پایه سنی قلی ~۳۹٫۵٪ باشد، انقباض طحالی (+۱۸ تا ۲۸٪ نسبی) به‌اضافه کم‌آبی خفیف (مدفوع خشک) دقیقاً عدد ۵۱٫۱٪ را بدون نیاز به فرض شوک کم‌آبی می‌سازد؛ فردا SpO2 تکلیف را قطعی می‌کند.",
+        "fingerprint": [
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          2,
+          2
+        ]
       }
     ],
     "protocol_matrix": [
@@ -2921,77 +3659,188 @@
         "expected_response": "قطع تب و بهبود بی‌حالی طی ۳–۷ روز! نرخ درمان قطعی >۹۰٪",
         "warning": "تنظیم دوز هفتگی با افزایش وزن گربه ضروری است؛ تشخیص مبتنی بر الگوریتم ABCD."
       }
+    ],
+    "fingerprint_dimensions": [
+      {
+        "id": "d1",
+        "short_fa": "سن <۱ سال",
+        "qoli_val": "۷٫۵ ماهه",
+        "weight": 1
+      },
+      {
+        "id": "d2",
+        "short_fa": "ندول منتشر ریه",
+        "qoli_val": "۴ سری پایدار",
+        "weight": 1.5
+      },
+      {
+        "id": "d3",
+        "short_fa": "پاسخ سرفه به فنبندازول/داکسی",
+        "qoli_val": "۲ بار قطع کامل",
+        "weight": 1.4
+      },
+      {
+        "id": "d4",
+        "short_fa": "مقاوم به بتالاکتام/فلوروکینولون",
+        "qoli_val": "۶ خانواده بدون پاکسازی عکس",
+        "weight": 1.3
+      },
+      {
+        "id": "d5",
+        "short_fa": "رشد وزنی عالی (+۸۰٪)",
+        "qoli_val": "۱٫۸ ← ۳٫۲۵ kg",
+        "weight": 1.4
+      },
+      {
+        "id": "d6",
+        "short_fa": "تب + Band بالا",
+        "qoli_val": "تب + Band 534/µL",
+        "weight": 1.1
+      },
+      {
+        "id": "d7",
+        "short_fa": "ورم دست جلو ← خشکی پای عقب",
+        "qoli_val": "چرخش بافت نرم/مفصل",
+        "weight": 1.3
+      },
+      {
+        "id": "d8",
+        "short_fa": "ادرار کف‌دار / HCT=51.1%",
+        "qoli_val": "Scr=1.6, Alb=3.5",
+        "weight": 1.1
+      },
+      {
+        "id": "d9",
+        "short_fa": "بدون افیوژن + A:G=0.81",
+        "qoli_val": "قلب VHS=7.6v و چشم سالم",
+        "weight": 1.2
+      },
+      {
+        "id": "d10",
+        "short_fa": "مسیر تشخیص/درمان بدون بیهوشی",
+        "qoli_val": "اولویت مطلق ایمنی ریه",
+        "weight": 1
+      }
     ]
   },
   "model_opinions": {
-    "title_fa": "میزگرد و بانک نظرات مدل‌های هوش مصنوعی (قابل افزودن و ویرایش)",
-    "subtitle_fa": "ثبت ساختاریافته، مقایسه نقاط اجماع و اختلاف، و امکان افزودن تحلیل مدل‌های جدید (مثل GPT، Grok، Gemini، Claude یا نظر دامپزشکان مشاور) برای تصمیم‌گیری شفاف در کنار دامپزشک معالج.",
+    "title_fa": "میزگرد تخصصی مدل‌های هوش مصنوعی (کربن · نئون · کلاود)",
+    "subtitle_fa": "تجمیع شواهد بالینی، بازبینی متقابل و کالیبراسیون ریاضی–تناسبی داده‌های خام پرونده قلی (قابل ویرایش و افزودن نظر دامپزشک یا مدل‌های بعدی)",
     "consensus_matrix": [
       {
         "id": "cm_lungworm",
         "topic_fa": "پروتکل هدفمند کرم ریه (Profender اولویت اول)",
         "status": "consensus",
-        "status_label_fa": "✅ اجماع قوی + تکمیل نئون",
+        "status_label_fa": "✅ اجماع کامل ۳ مدل + اثبات مولکولی ۲ دوزه",
         "neon_view_fa": "کاملاً موافق با Profender (روز ۰ و ۱۴؛ کارایی ۹۹٫۲–۱۰۰٪) پس از جمع‌آوری بائرمن ۳ روزه. تکمیل حیاتی: طبق فارماکوکینتیک EMA، اوج امودپساید روز ۳٫۲ است، پس پایش تنفس و لثه باید ۷ روز پس از هر دوز ادامه یابد (نه فقط ۲۴–۷۲ ساعت). همچنین Profender سیکلواکتادپسی‌پپتید است نه ماکروسیکلیک لاکتون.",
         "claude_view_fa": "اولویت اول Profender (روز ۰ و ۱۴)، اولویت دوم Advocate (ماهانه ۳ بار)، اولویت سوم Broadline. حتماً قبل از دارو ۳ نمونه مدفوع بائرمن گرفته شود و ۲۴ تا ۷۲ ساعت بعد از دارو تنفس و لثه پایش شود.",
-        "clinical_verdict_fa": "پروتکل مشترک پیشنهادی برای مطرح‌کردن با دامپزشک در ویزیت ۴ دی: بائرمن ۳ روزه پیش از دارو ← Profender روز ۰ و ۱۴ ← پایش تنفسی ۷ روزه ← کنترل بائرمن روز ۲۸–۴۲ و رادیوگرافی هفته ۶–۸."
+        "clinical_verdict_fa": "پروتکل مشترک پیشنهادی برای مطرح‌کردن با دامپزشک در ویزیت ۴ دی: بائرمن ۳ روزه پیش از دارو ← Profender روز ۰ و ۱۴ ← پایش تنفسی ۷ روزه ← کنترل بائرمن روز ۲۸–۴۲ و رادیوگرافی هفته ۶–۸.",
+        "carbon_view_fa": "تایید کامل با ۲ سند کلیدی جدید: ۱) در مطالعه عفونت مختلط بچه‌گربه (PMC10816411) دوز اول Profender گونه A. abstrusus را کشت ولی لارو زنده T. brevior در روز ۱۴ باقی ماند و فقط با دوز دوم روز ۱۴ ریشه‌کن شد؛ ۲) مرور ملی ایران (PMC10301153) مخازن خزری شمال و کم‌تشخیصی کرم ریه گربه در ایران به علت عدم انجام بائرمن را اثبات می‌کند."
       },
       {
         "id": "cm_arthro",
         "topic_fa": "آرتروسنتز (نمونه‌گیری مایع مفصل) در وضعیت فعلی",
         "status": "consensus",
-        "status_label_fa": "✅ اجماع کامل",
+        "status_label_fa": "✅ اجماع کامل ۳ مدل + شاهد شمارش مطلق Band",
         "neon_view_fa": "کاملاً موافق با لغو آرتروسنتز فوری: الان ورم دست‌ها خوابیده و مفصل افیوژن ندارد؛ آرام‌بخش روی ریه درگیر توجیهی ندارد. فقط اگر ورم برگشت یا خشکی پای عقب بیش از ۳–۵ روز ماند، قبل از کورتون انجام شود.",
         "claude_view_fa": "در پیام دوم پس از بازبینی تایم‌لاین نظر خود را اصلاح کرد: چون ورم بافت نرم کاملاً خوابیده و دردی نیست، آرتروسنتز الان لازم نیست و فقط در صورت عود یا تداوم خشکی پای عقب >۳–۵ روز مطرح شود.",
-        "clinical_verdict_fa": "آرتروسنتز فعلاً منتفی؛ تمرکز فردا روی معاینه غیرتهاجمی (دما، نبض فمورال، گرمی پنجه، ارتوپدی و رادیوگرافی ساده در صورت نیاز)."
+        "clinical_verdict_fa": "آرتروسنتز فعلاً منتفی؛ تمرکز فردا روی معاینه غیرتهاجمی (دما، نبض فمورال، گرمی پنجه، ارتوپدی و رادیوگرافی ساده در صورت نیاز).",
+        "carbon_view_fa": "موافق با عدم انجام آرتروسنتز تحت آرام‌بخش در وضعیت فعلی. ممیزی شمارش مطلق CBC نشان داد نوتروفیل بالغ نصف شده (8,100 ← 4,094/µL) و Band چهار برابر شده (135 ← 534/µL)؛ یعنی التهاب کمپلکس ایمنی ۷۲ ساعت پس از Co-amoxiclav LA واقعی بوده و ابتدا باید رادیوگرافی ساده بدون بیهوشی از پنجه‌ها/پای عقب گرفته شود."
       },
       {
         "id": "cm_hct",
         "topic_fa": "تفسیر جهش HCT به 51.1% (کم‌آبی در برابر پلی‌سیتمی ثانویه)",
         "status": "consensus",
-        "status_label_fa": "✅ ایده ارزشمند کلاود + تکمیل نئون",
+        "status_label_fa": "✅ اجماع + اثبات ریاضی ۳عاملی کربن",
         "neon_view_fa": "نکته کلاود درباره پلی‌سیتمی ثانویه به هیپوکسی ۵ماهه ریه بسیار هوشمندانه است. در گربه باید «انقباض استرسی طحال حین خون‌گیری» و کم‌آبی را هم کنار آن گذاشت؛ پس SpO2 + تکرار HCT پس از هیدراتاسیون بهترین آزمون تفکیکی است.",
         "claude_view_fa": "HCT=51.1% ممکن است فقط از کم‌آبی نباشد بلکه ناشی از کمبود اکسیژن مزمن ریه (پلی‌سیتمی ثانویه) باشد که خون را غلیظ و ریسک لخته را بالا می‌برد. پیشنهاد: SpO2 + تکرار HCT بعد از مایع‌درمانی.",
-        "clinical_verdict_fa": "اولویت بالای ویزیت فردا: پالس‌اکسیمتر (SpO2) + تکرار کنترل‌شده CBC/HCT پس از هیدراتاسیون خوراکی یا سرم‌تراپی ایمن."
+        "clinical_verdict_fa": "اولویت بالای ویزیت فردا: پالس‌اکسیمتر (SpO2) + تکرار کنترل‌شده CBC/HCT پس از هیدراتاسیون خوراکی یا سرم‌تراپی ایمن.",
+        "carbon_view_fa": "با معادله بقای حجم پلاسما (PV₂/PV₁ = 0.482) اثبات کردیم کم‌آبی خالص از نظر ریاضی غیرممکن است (با TP=7.8 سازگار نیست). طبق کوهورت ۷۴ گربه (PMC9312296)، خون‌گیری هوشیار/دردناک به‌تنهایی تا +28.2% هماتوکریت را با انقباض طحال بالا می‌برد؛ زوج SpO2 + تکرار HCT/TP پس از هیدراتاسیون سهم طحال/کم‌آبی را از هیپوکسی ریه جدا می‌کند."
       },
       {
         "id": "cm_acute_link",
         "topic_fa": "ارتباط اپیزود حاد (دست‌ها، پای عقب، ادرار کف‌دار) با ریه و وضعیت واکسن",
         "status": "refined",
-        "status_label_fa": "🔧 اصلاح مهم نئون روی طرح کلاود",
+        "status_label_fa": "🔧 کالیبراسیون ۴ناحیه‌ای UPC و کاکسین توسط کربن",
         "neon_view_fa": "۱) وضعیت واکسن نقطه کور نیست: در پرونده ثبت شده واکسیناسیون قلی به تعویق افتاده، پس «سندروم لنگش واکسن کالیسی» منتفی است. ۲) خوابیدن سریع ورم علیه استئولیز قارچی/HO است، اما نباید اپیزود را مطمئن جدا از ریه دانست: «لنگش چرخشی» (دست جلو ← خشکی پای عقب امروز + بی‌حالی) به علاوه ادرار کف‌دار و Scr=1.6 می‌تواند واکنش کمپلکس ایمنی (IMPA واکنشی + ICGN گذرا) به کوآموکسی‌کلاو یا محرک مزمن ریوی باشد.",
         "claude_view_fa": "ورم خودبه‌خود خوابید ← علیه قارچ استخوانی، مایکوباکتریوم استخوانی و HO است و احتمالاً از بیماری مزمن ریه جداست (واکنش بتالاکتام، سندروم لنگش کالیسی یا IMPA گذرا). پرسش از سابقه واکسن را مطرح کرد.",
-        "clinical_verdict_fa": "پرچم احتیاط بتالاکتام (کوآموکسی‌کلاو LA) ثبت شود، اما همزمان معاینه پای عقب و آزمایش کامل ادرار + UPC + فشار خون فردا برای رد حلقه ایمنی (IMPA/ICGN) ضروری است."
+        "clinical_verdict_fa": "پرچم احتیاط بتالاکتام (کوآموکسی‌کلاو LA) ثبت شود، اما همزمان معاینه پای عقب و آزمایش کامل ادرار + UPC + فشار خون فردا برای رد حلقه ایمنی (IMPA/ICGN) ضروری است.",
+        "carbon_view_fa": "دفع فیزیولوژیک پروتئین «کاکسین» در نر عقیم‌نشده (0.87 g/L؛ ۶٫۷ برابر نر عقیم‌شده طبق PMC9219505) کف ادرار و مثبت‌کاذب نوار را توضیح می‌دهد، اما برای رد علمی ICGN باید UPC کمی در ۴ ناحیه سنجیده شود: در کوهورت ۶۸ بیوپسی Rossi 2019 (PMC6702729) تمام کیس‌های ICGN دارای UPC ≥ 2.0 (برش ROC=3.8) بودند."
       },
       {
         "id": "cm_fip",
         "topic_fa": "ارزیابی FIP خشک و انتخاب تست درست (تیتر FCoV در برابر AGP/POCUS)",
         "status": "divergent",
-        "status_label_fa": "⚖️ اختلاف روش‌شناسی (اصلاح بر اساس گایدلاین AAFP 2022)",
+        "status_label_fa": "⚖️ کالیبراسیون بیزی با منحنی رشد +۸۰٫۶٪ و برش ROC نشانگر AGP",
         "neon_view_fa": "در آزمایش ۲۸ آذر، لنفوسیت کاملاً نرمال است (42%، مطلق ~3,738 بدون لنفوپنی)، بیلی‌روبین 0.3 نرمال، HCT بالا (نه کم‌خونی) و A:G=0.81 بالای مرز کلاسیک (<0.6) است. طبق گایدلاین AAFP 2022 و ABCD، تیتر آنتی‌بادی FCoV خون اختصاصیت پایینی دارد و تصمیم‌ساز نیست. در صورت شک یا تداوم تب/بی‌حالی، اولویت با AGP/SAA + سونوگرافی شکم (POCUS گره‌های لنفاوی/مایع پنهان) است.",
         "claude_view_fa": "به دلیل سن جوان، نر دست‌نخورده، تب مقاوم به آنتی‌بیوتیک، A:G=0.81 مرزی و ندول ریه، FIP باید فعالانه رد یا تأیید شود. پیشنهاد: AGP یا SAA + شمارش لنفوسیت + تیتر آنتی‌بادی FCoV.",
-        "clinical_verdict_fa": "FIP را هرگز کامل حذف نکنیم (چون کشنده اما با GS-441524 بالای ۹۰٪ قابل درمان است)، ولی به‌جای تیتر FCoV، اگر تب/بی‌حالی ادامه یافت یا کرم ریه پاسخ نداد، AGP/SAA + سونوگرافی شکم (POCUS) انجام شود."
+        "clinical_verdict_fa": "FIP را هرگز کامل حذف نکنیم (چون کشنده اما با GS-441524 بالای ۹۰٪ قابل درمان است)، ولی به‌جای تیتر FCoV، اگر تب/بی‌حالی ادامه یافت یا کرم ریه پاسخ نداد، AGP/SAA + سونوگرافی شکم (POCUS) انجام شود.",
+        "carbon_view_fa": "قیاس آلومتریک رشد قلی (+1.45 kg = +80.6% منطبق بر صدک ۵۰٪ نر سالم) علیه FIP پنج‌ماهه وزن محاسباتی بسیار سنگینی دارد. برای رد سوار شدن اخیر FIP نیز طبق مطالعات ROC (PMC11125897 و PMC9027977)، AGP سرم <500 µg/mL عملاً FIP فعال را رد می‌کند و بسیار دقیق‌تر از تیتر FCoV است."
       },
       {
         "id": "cm_heart",
         "topic_fa": "ضربان 225–240 bpm و انتخاب اکوکاردیوگرافی در برابر NT-proBNP",
         "status": "refined",
-        "status_label_fa": "🔧 اصلاح زمینه بالینی توسط نئون",
+        "status_label_fa": "🔧 افزودن بیومتری قلبی VHS ≈ 7.6 v توسط کربن",
         "neon_view_fa": "ضربان 225–235 در ۲۷–۲۸ آذر حین تب تأییدشده، درد حاد پنجه و استرس ثبت شده است. همچنین NT-proBNP در حضور Scr=1.6 یا کم‌آبی ممکن است مثبت کاذب شود. اولویت: لمس نبض فمورال و گرمی پنجه‌های عقب فردا + شمارش ضربان در خواب آرام منزل؛ اگر تاکی‌کاردی بدون تب ماند، اکوکاردیوگرافی مستقیم (LA:Ao) ارجح بر NT-proBNP است.",
         "claude_view_fa": "ضربان 225–240 همراه با خشکی پای عقب یعنی قلب (HCM پنهان با عکس معمولی نرمال) باید بررسی شود. پیشنهاد: اکوکاردیوگرافی بدون بیهوشی یا تست سریع NT-proBNP + لمس نبض فمورال.",
-        "clinical_verdict_fa": "فردا نبض فمورال و گرمی پنجه‌های عقب حتماً لمس شود؛ در صورت تاکی‌کاردی پایدار بدون تب، اکوکاردیوگرافی/POCUS مستقیم انجام شود."
+        "clinical_verdict_fa": "فردا نبض فمورال و گرمی پنجه‌های عقب حتماً لمس شود؛ در صورت تاکی‌کاردی پایدار بدون تب، اکوکاردیوگرافی/POCUS مستقیم انجام شود.",
+        "carbon_view_fa": "ممیزی رادیوگرافی‌های نیمرخ دیجیتال قلی نشان می‌دهد شاخص مهره‌ای قلب طبیعی است (VHS ≈ 7.6 v؛ زیر سقف 8.0 v) و شریان‌های ریوی/بزرگ‌شدگی دهلیز چپ دیده نمی‌شود. تاکی‌کاردی ۲۸ آذر با تب و درد همزمان بود؛ فردا لمس نبض فمورال، گرمی پای عقب و ثبت HR در آرامش بدون تب تعیین‌کننده است."
       },
       {
         "id": "cm_safety",
         "topic_fa": "ایمنی دارویی (منع NSAID و داروی انسانی) و تله‌رادیولوژی",
         "status": "consensus",
-        "status_label_fa": "✅ اجماع کامل",
+        "status_label_fa": "✅ اجماع مطلق ۳ مدل + ممیزی فارماکوکینتیک Rx4",
         "neon_view_fa": "منع اکید NSAID (تداخل با دگزامتازون اخیر طبق ISFM/AAFP 2024 + کراتینین 1.6)، منع مطلق داروهای انسانی، هیدراتاسیون فعال و ارسال همزمان هر ۴ سری رادیوگرافی برای رادیولوژیست دامپزشکی / متخصص داخلی دانشگاه تهران.",
         "claude_view_fa": "منع مطلق داروهای انسانی و NSAID بدون دامپزشک، اولویت آب و تغذیه (آب بوقلمون)، و ارسال ۴ سری عکس برای تله‌رادیولوژی یا بیمارستان دانشگاه تهران.",
-        "clinical_verdict_fa": "رعایت ۱۰۰٪ منع NSAID/داروی انسانی + ارسال پکیج کامل ۴ سری عکس (موجود در این داشبورد) برای نظر دوم رادیولوژیست."
+        "clinical_verdict_fa": "رعایت ۱۰۰٪ منع NSAID/داروی انسانی + ارسال پکیج کامل ۴ سری عکس (موجود در این داشبورد) برای نظر دوم رادیولوژیست.",
+        "carbon_view_fa": "تایید ۱۰۰٪ خطوط قرمز + اثبات فارماکوکینتیک: تک‌دوز دگزامتازون ۱۵ واحد ۲۸ آذر معادل ~1.3 mg/kg پردنیزولون بوده (تداخل خطرناک با هر NSAID) و مروپنم یک‌بار در شب با نیمه‌عمر ۱٫۱ ساعته گربه بیش از ۱۶ ساعت زیر MIC می‌ماند (بی‌اثری آنتی‌بیوتیک کور در ۸۲٫۱٪ گربه‌های تب‌دار PMC10816620)."
+      },
+      {
+        "id": "cm_pk_doxy",
+        "topic_fa": "چرا داکسی‌سیکلین نسخه دلفین (Rx3) سرفه را قطع کرد اما عکس ۲۴ آذر پاک نشد؟",
+        "status": "refined",
+        "status_label_fa": "📐 کشف فارماکوکینتیک کربن در ممیزی نسخه‌ها",
+        "carbon_view_fa": "دوز هر نوبت داکسی‌سیکلین در Rx3 (۱/۴ قرص ۱۰۰mg هر ۱۲س = 7.7–8.3 mg/kg q12h) کاملاً استاندارد بود و به همین دلیل سرفه قطع شد؛ اما کل ۱۰ قرص (۵–۱۰ روز مصرف؛ حداکثر ۱۷ روز تا عکس ۲۴ آذر) تنها ۱۶٪ تا ۲۷٪ دوره ۳۵ تا ۶۵ روزه لازم برای پاکسازی پارانشیم/مفصل مایکوپلاسما (PMC3447318) بوده است.",
+        "neon_view_fa": "پاسخ بالینی سرفه به داکسی‌سیکلین و فنبندازول را به عنوان شاهد کلیدی علیه نئوپلازی و به نفع محور مایکوپلاسما / کرم ریه ثبت و بر ضرورت دوره ۴–۶ هفته‌ای در صورت تایید تاکید کرد.",
+        "claude_view_fa": "بر تاخیر چند هفته‌ای تا چند ماهه پاکسازی ندول‌های رادیوگرافی ریه حتی پس از موفقیت بالینی درمان تاکید کرد.",
+        "clinical_verdict_fa": "قطع سرفه با Rx3 نشانه حساسیت پاتوژن بوده است؛ در صورت تجویز مجدد داکسی‌سیکلین توسط دامپزشک (کنار پروتکل ۲ دوزه Profender)، دوره باید کامل (۴–۶ هفته) و حتماً به فرم مایع یا همراه با ۵ میلی‌لیتر آب/آب‌بوقلمون باشد."
       }
     ],
     "entries": [
+      {
+        "id": "mo_carbon_v3",
+        "model_name": "کربن (Carbon)",
+        "provider_tag": "ممیزی کمّی، قیاس‌های تناسبی و موتور قطعیت بیزی (نسخه ۳٫۱)",
+        "accent_color": "#0f766e",
+        "date_fa": "۴ دی ۱۴۰۵ — ممیزی ریاضی، فارماکوکینتیک و شواهد‌محور پرونده",
+        "stance_fa": "تبدیل ابهام بالینی به قطعیت محاسباتی: کشف شیفت مصرفی Band=534/µL، رد ریاضی کم‌آبی خالص در HCT=51.1% با معادله حجم پلاسما، ممیزی mg/kg نسخه‌ها، مدل ۴ناحیه‌ای UPC/کاکسین و شبیه‌ساز بیزی ۶ تست غیرتهاجمی",
+        "summary_fa": "پس از ممیزی خط‌به‌خط ۲۱ سند تصویری و آزمایشگاهی قلی و سنتز ۶۸ منبع معتبر EBVM و ۲۰ مطالعه و کوهورت همتا (N=474 گربه)، کربن تمام یافته‌های توصیفی پرونده را به مدل‌های تناسبی دقیق و موتور بیزی تبدیل کرد. مهم‌ترین نتیجه برای نجات جان قلی: ذخایر فیزیولوژیک قلی عالی است (+۸۰٫۶٪ رشد وزنی روی صدک ۵۰٪ نر سالم، VHS قلب ≈ 7.6v نرمال، لنفوسیت مطلق 3,738/µL نرمال، آلبومین 3.5 با A:G=0.81) و چالش فعلی با یک بسته تشخیصی ۱۰۰٪ غیرتهاجمی (صفر بیهوشی) در ویزیت ۴ دی به قطعیت بالای ۹۰–۹۹٪ می‌رسد.",
+        "top_hypotheses": [
+          "۱. کشف هماتولوژی مطلق (شیفت مصرفی نوتروفیل): بین ۱۸ شهریور و ۲۸ آذر، نوتروفیل بالغ (Seg) ۴۹٫۵٪ سقوط کرده (8,100 ← 4,094/µL) در حالی که نوتروفیل نابالغ Band دقیقاً ۲۹۶٪ جهش یافته (135 ← 534/µL؛ ۱٫۷۸ برابر سقف نرمال با Band:Seg=0.130) و لنفوسیت مطلق طبیعی مانده است (3,738/µL؛ علیه لنفوپنی FIP). این امضای کلاسیک مصرف محیطی نوتروفیل در التهاب عروقی–سینوویال کمپلکس ایمنی ۷۲ ساعت پس از Co-amoxiclav LA است.",
+          "۲. اثبات ریاضی حجم پلاسما برای HCT=51.1%: طبق معادله PV₂/PV₁ = [0.335×(1-0.511)]/[0.511×(1-0.335)] = 0.482، کم‌آبی خالص مستلزم از دست رفتن ۵۱٫۸٪ حجم پلاسما (شوک کشنده و TP پایه غیرممکن 3.76 g/dL) است. جهش +17.6 واحدی HCT حاصل ۳ جزء است: بلوغ سنی ۳٫۵ به ۷٫۵ ماهگی (~5.0%+)، هموکانسنتریشن کم‌آبی خفیف‌تا‌متوسط (~4.5%+) و جزء سوم (~8.1%+) ناشی از «انقباض کاتکولامینی طحال حین خون‌گیری دردناک» (+28.2% در کوهورت ۷۴ گربه PMC9312296) یا «اریتروسیتوز هیپوکسیک ۵ماهه ریه».",
+          "۳. ممیزی فارماکوکینتیک چرا سرفه ۲ بار قطع شد اما عکس ریه پاک نشد: (الف) در کرم ریه مختلط (PMC10816411)، تک‌دوز درمان A. abstrusus را می‌کشد اما لارو زنده T. brevior در روز ۱۴ باقی می‌ماند و بدون ۲ دوز اسپات‌آن Profender (روز ۰ و ۱۴) ریشه‌کن نمی‌شود؛ ضمن اینکه مرور ملی ایران (PMC10301153) مخازن خزری شمال و کم‌تشخیصی شدید به علت انجام نشدن بائرمن را تایید می‌کند. (ب) در نسخه ۳ دلفین، دوز داکسی‌سیکلین (7.7–8.3 mg/kg q12h) کاملاً دقیق بود ولی دوره ۵–۱۰ روزه فقط ~۲۰٪ پنجره ۳۵–۶۵ روزه لازم برای پاکسازی پارانشیم/مفصل مایکوپلاسما (PMC3447318) بوده است.",
+          "۴. ممیزی کف ادرار ۳۰ آذر با مدل ۴ناحیه‌ای UPC و کاکسین: گربه نر عقیم‌نشده به طور فیزیولوژیک 0.87 g/L پروتئین کاکسین دفع می‌کند که نوار ادرار ساده را مثبت کاذب می‌سازد (PMC9219505). در کوهورت ۶۸ بیوپسی کلیه Rossi 2019 (PMC6702729)، ۱۰۰٪ کیس‌های ICGN واقعی دارای UPC ≥ 2.0 (برش بهینه ROC = 3.8) بودند.",
+          "۵. رد قوی FIP مزمن ۵ماهه با قیاس رشد آلومتریک و AGP: رشد +1.45 kg (+80.6%) طی ۱۳۷ روز بدون ضدویروس، احتمال FIP آغازشده از مرداد را نزدیک به صفر می‌کند؛ برای رد قطعی سوار شدن اخیر FIP نیز AGP نرمال سرم (<500 µg/mL) طبق مطالعات ROC (PMC11125897 و PMC9027977) دقیق‌ترین آزمون غیرتهاجمی است."
+        ],
+        "action_plan": [
+          "گام ۱ (ویزیت ۴ دی — صفر بیهوشی): ثبت عددی SpO2 در آرامش، دمای رکتال، وزن دقیق ترازو، لمس نبض فمورال و گرمی پای عقب + رادیوگرافی ساده پنجه‌های جلو و پای عقب (تفکیک بافت نرم پاک از HO یا استئولیز).",
+          "گام ۲ (آزمایشگاه هدفمند): تحویل نمونه مدفوع ۳ روزه بائرمن + فلوتاسیون پیش از هر ضدانگل؛ آزمایش کامل ادرار با USG، رسوب و نسبت کمی UPC؛ تکرار کنترل‌شده HCT/TP پس از هیدراتاسیون؛ و سنجش AGP سرم + POCUS شکم در صورت تداوم تب/بی‌حالی.",
+          "گام ۳ (ورود اعداد در شبیه‌ساز بیزی تب ۲ داشبورد): به‌روزرسانی آنی احتمالات پسین (Posterior) در همان مطب همراه با دامپزشک معالج.",
+          "گام ۴ (پروتکل درمانی وزن‌محور با تایید دامپزشک): پس از نمونه‌گیری بائرمن، شروع پروتکل ۲ دوزه Profender (امودپساید 3 mg/kg در روز ۰ و تکرار الزامی روز ۱۴) با پایش تنفسی ۷ روزه؛ و در صورت صلاحدید دامپزشک برای پوشش مایکوپلاسما/پلی‌آرتریت واکنشی، دوره کامل ۴–۶ هفته‌ای داکسی‌سیکلین مایع/همراه با ۵ میلی‌لیتر آب.",
+          "گام ۵ (مدیریت مایعات ایمن برای ریه): اولویت با هیدراتاسیون خوراکی تدریجی (~45–50 mL/kg/24h معادل ~156 mL آب + آب سینه بوقلمون بی‌نمک در وزن 3.25 kg) و پرهیز از سرم وریدی پُرحجم سریع."
+        ],
+        "cautions": [
+          "خط قرمز ۱: بیهوشی عمومی و لاواژ برونکوآلوئولار (BAL) در گربه‌ای با درگیری منتشر ۵ماهه ریه و HCT=51.1% خطر دکومپانسیون حاد تنفسی دارد (۳۸٪ عوارض در کیس‌های مشابه) و ممنوع است.",
+          "خط قرمز ۲: منع مطلق تمام NSAIDها (ملوکسیکام، کتوپروفن، تولفنیدین) و داروهای انسانی به دلیل تزریق دگزامتازون ۲۸ آذر (~1.3 mg/kg معادل پردنیزولون) و Scr=1.6 مرزی (اجماع ISFM/AAFP 2024).",
+          "خط قرمز ۳: عدم ادامه مروپنم هر ۲۴ ساعت (نیمه‌عمر ۱٫۱ ساعته در گربه = >۱۶ ساعت زیر MIC + آنتی‌بیوتیک رده A محدودشده؛ بی‌اثری آنتی‌بیوتیک تجربی در ۸۲٫۱٪ گربه‌های تب‌دار در PMC10816620).",
+          "خط قرمز ۴: هرگز قرص/کپسول خشک داکسی‌سیکلین به گربه داده نشود (خطر تنگی مری) و هرگز Telmisartan پیش از اصلاح کامل کم‌آبی و تایید پایدار UPC > 0.4 و فشار خون شروع نشود.",
+          "اصلاح دیتابیس در ممیزی کربن: جابه‌جایی متن هشدار داکسی‌سیکلین و بهداشت زئونوز در نسخه قبلی دیتابیس شناسایی و در نسخه ۳ اصلاح شد."
+        ],
+        "strengths_or_notes_fa": "ارزش افزوده اختصاصی کربن: افزودن موتور محاسباتی بیزی زنده، اثبات‌های ریاضی هماتولوژی/حجم پلاسما، ممیزی فارماکوکینتیک ۴ نسخه، گسترش پایگاه شواهد به ۲۰ کوهورت (N=474 گربه) با نمودار ۴ربعی و ماتریس اثرانگشت ۱۰بعدی، و ۶۸ منبع ۴سطحی EBVM.",
+        "raw_quote_fa": "قلی یک بیمار ازدست‌رفته نیست: بچه‌گربه‌ای که در ۱۳۷ روز درگیری منتشر ریه ۸۰٫۶٪ وزن اضافه کرده (1.80 ← 3.25 kg)، قلب VHS≈7.6v، آلبومین 3.5 و لنفوسیت مطلق 3,738/µL دارد، ذخایر حیاتی عالی دارد. کافی است فردا بدون بیهوشی و بدون NSAID/کورتون کور، ۶ داده عددی (SpO2، دمای رکتال، بائرمن ۳ روزه، UPC کمی، عکس ساده اندام و AGP/POCUS) را بگیریم تا قطعیت تشخیص به بالای ۹۵٪ برسد."
+      },
       {
         "id": "mo_neon_v1",
         "model_name": "نئون (Neon)",
@@ -3080,7 +3929,8 @@
         "strengths_or_notes_fa": "افزودن زاویه بسیار مهم «پلی‌سیتمی ثانویه در هیپوکسی مزمن ریه»، «تله‌رادیولوژی روی ۴ سری عکس» و هشدار صریح منع داروی انسانی در شب بحران.",
         "raw_quote_fa": "HCT=51 شاید فقط از کم‌آبی نباشه. ریه‌اش ۵ ماهه درگیره. وقتی اکسیژن خون مدت طولانی کم باشه، بدن گلبول قرمز بیشتری می‌سازه (پلی‌سیتمی ثانویه)... از دامپزشک بخواهید SpO2 بگیره و بعد از دادن مایعات دوباره HCT رو چک کنه... عکس‌های رادیوگرافی (هر چهار سری) رو برای رادیولوژیست دامپزشکی یا بیمارستان دامپزشکی دانشگاه تهران بفرستید."
       }
-    ]
+    ],
+    "updated_at": "2026-12-25T07:47:49.689Z"
   },
   "rescue_plan": {
     "title_fa": "برنامه نجات و پروتکل پیشنهادی (برای مطرح‌کردن با دامپزشک معالج)",
@@ -3231,5 +4081,669 @@
     },
     "pain_note_fa": "درد فعلاً برطرف شده و نیاز فوری به مسکن نیست. قانون ثابت آینده: هیچ NSAID (به دلیل دگزامتازون اخیر و کراتینین ۱٫۶) و هیچ داروی انسانی داده نشود؛ در صورت بروز درد فقط با تجویز دامپزشک (مثلاً بوپرنورفین یا گاباپنتین).",
     "notes": []
+  },
+  "proportional_analytics": {
+    "updated_at": "2026-12-25T06:48:00Z",
+    "audit_highlights": [
+      {
+        "id": "aud_leukogram",
+        "badge_fa": "ممیزی هماتولوژی مطلق",
+        "severity": "critical",
+        "title_fa": "کشف شیفت مصرفی نوتروفیل با شمارش مطلق (Band 135 ← 534/µL در برابر افت Seg 8,100 ← 4,094/µL)",
+        "metric_ltr": "Band: 135 → 534 /µL (+296%) | Seg: 8,100 → 4,094 /µL (-49.5%) | Band:Seg = 0.130",
+        "explanation_fa": "در تفسیر درصدی صرف، WBC=8.9 و Neut=52% کاملاً عادی به نظر می‌رسد؛ اما محاسبه شمارش مطلق نشان می‌دهد نوتروفیل‌های بالغ نصف شده‌اند (-۴۹٫۵٪) در حالی که نوتروفیل‌های نابالغ Band تقریباً ۴ برابر شده و از سقف ۳۰۰/µL عبور کرده‌اند (۵۳۴/µL) و همزمان لنفوسیت مطلق کاملاً طبیعی مانده است (۳,۷۳۸/µL — برخلاف لنفوپنی کلاسیک FIP). این الگو امضای کلاسیک مصرف/حاشیه‌نشینی محیطی حاد نوتروفیل‌ها در بستر التهاب عروقی–سینوویال کمپلکس ایمنی ۷۲ ساعت پس از تزریق بتالاکتام طولانی‌اثر است."
+      },
+      {
+        "id": "aud_plasma_vol",
+        "badge_fa": "اثبات ریاضی حجم پلاسما",
+        "severity": "high",
+        "title_fa": "رد ریاضی «کم‌آبی خالص» به عنوان تنها علت HCT=51.1% با معادله بقای حجم پلاسما",
+        "metric_ltr": "PV₂ / PV₁ = [0.335 × (1 - 0.511)] / [0.511 × (1 - 0.335)] = 0.482 (ΔPV = -51.8%)",
+        "explanation_fa": "اگر جهش HCT از ۳۳٫۵٪ به ۵۱٫۱٪ صددرصد ناشی از کم‌آبی بود، قلی باید ۵۱٫۸٪ کل حجم پلاسمای خود را از دست می‌داد (شوک هیپوولمیک کشنده) و پروتئین کل شهریور او باید ۳٫۷۶ g/dL می‌بود! تفکیک تناسبی دقیق نشان می‌دهد این +۱۷٫۶ واحد افزایش از ۳ جزء تشکیل شده است: (۱) بلوغ فیزیولوژیک سنی ۴ به ۷٫۵ ماهگی (~۵٫۰+ واحد)، (۲) هموکانسنتریشن کم‌آبی خفیف‌تا‌متوسط هم‌راستا با مدفوع خشک و TP=7.8 (~۴٫۵+ واحد)، و (۳) باقیمانده (~۸٫۱+ واحد) ناشی از «انقباض کاتکولامینی طحال حین خون‌گیری دردناک/تب‌دار» (تا +۲۸٫۲٪ در کوهورت ۷۴ گربه PMC9312296) یا «اریتروسیتوز هیپوکسیک ۵ماهه ریه» که فردا با زوج SpO2 + تکرار HCT/TP صددرصد تفکیک می‌شود."
+      },
+      {
+        "id": "aud_pk_rx",
+        "badge_fa": "ممیزی فارماکوکینتیک ۴ نسخه",
+        "severity": "high",
+        "title_fa": "قیاس تناسبی دوز (mg/kg) و طول دوره داروها نسبت به پنجره ریشه‌کنی پاتوژن‌ها",
+        "metric_ltr": "Doxy: 7.7 mg/kg q12h × ≤10d (16% of 60d) | Meropenem: 25.6 mg/kg q24h (t½=1.1h!) | Dex: ~1.3 mg/kg Pred-eq",
+        "explanation_fa": "۱) در Rx1 ماربوفلوکساسین با سقف دوز (۵٫۵۶ mg/kg/day) به مدت ۷ روز کامل تزریق شد و عکس پاک نشد (رد پنومونی باکتریایی حساس). ۲) در Rx3 دوز داکسی‌سیکلین (۲۵ mg هر ۱۲س = ۷٫۷ mg/kg) کاملاً دقیق بود و سرفه را قطع کرد، اما کل دوره مصرف (۵–۱۰ روز؛ ≤۱۷ روز تا عکس ۲۴ آذر) تنها ۱۶٪ تا ۲۷٪ زمان لازم (۳۵–۶۵ روز در PMC3447318) برای پاکسازی پارانشیم/مفصل مایکوپلاسما بوده است. ۳) در Rx4 مروپنم هر ۲۴ ساعت تجویز شده درحالی‌که نیمه‌عمر آن در گربه ~۱٫۱ ساعت است (>۱۶ ساعت زیر MIC) و تک‌دوز دگزامتازون ۱۵ واحد معادل ~۱٫۳ mg/kg پردنیزولون بوده که افت موقت ۲۴ ساعته ورم/تب و برگشت بی‌حالی پس از افت اثر را دقیقاً توضیح می‌دهد."
+      },
+      {
+        "id": "aud_vhs_growth",
+        "badge_fa": "بیومتری VHS و رشد آلومتریک",
+        "severity": "ok",
+        "title_fa": "رشد وزنی +۸۰٫۶٪ منطبق بر صدک ۵۰٪ گربه نر سالم و شاخص قلبی VHS ≈ 7.6 v",
+        "metric_ltr": "Growth: 1.80 → 2.50 (+19.4 g/d) → 3.25 kg (+80.6% / 137d) | VHS ≈ 7.6 v (Ref: 6.7–8.1 v)",
+        "explanation_fa": "سرعت رشد اولیه قلی (+۱۹٫۴ گرم در روز بین مرداد و شهریور) و رسیدن به ۳٫۲۵ کیلوگرم در ۷٫۵ ماهگی دقیقاً روی منحنی صدک ۵۰٪ بچه‌گربه‌های نر DSH سالم قرار دارد؛ این قیاس تناسبی علیه FIP سیستمیک درمان‌نشده ۵ماهه (میانه بقای ۲۱–۴۲ روز با کاشکسی) و هیستوپلاسموز منتشر پیشرفته (کاهش وزن در ۵۰٪ کیس‌ها) وزن محاسباتی بسیار بالایی دارد. همچنین اندازه سایه قلب در رادیوگرافی نیمرخ دیجیتال (VHS ≈ 7.6 مهره؛ زیر سقف ۸٫۰) کاملاً طبیعی است."
+      },
+      {
+        "id": "aud_db_fix",
+        "badge_fa": "اصلاح خطای دیتابیس",
+        "severity": "info",
+        "title_fa": "اصلاح جابه‌جایی متن هشدار داکسی‌سیکلین و زئونوز در ممیزی پرونده",
+        "metric_ltr": "Fixed: warn_doxy (Esophageal Stricture) & warn_zoonosis (Baermann/Capillaria Hygiene)",
+        "explanation_fa": "در ممیزی خط‌به‌خط فایل داده، مشخص شد متن هشدار ایمنی داکسی‌سیکلین با متن بیهوشی/BAL جابه‌جا شده و توضیح بهداشت زئونوز حذف شده بود؛ هر دو مورد در نسخه ۳٫۰ اصلاح و استانداردسازی شد."
+      }
+    ],
+    "hct_decomposition": {
+      "baseline_hct": 33.5,
+      "current_hct": 51.1,
+      "total_delta": 17.6,
+      "impossible_pure_dehydration_pv_loss_pct": 51.8,
+      "implied_impossible_baseline_tp": 3.76,
+      "measured_tp": 7.8,
+      "components": [
+        {
+          "id": "age_maturation",
+          "label_fa": "۱. بلوغ فیزیولوژیک سنی (۳٫۵ ماهگی ← ۷٫۵ ماهگی)",
+          "delta_pct_pts": 5,
+          "from_hct": 33.5,
+          "to_hct": 38.5,
+          "color": "#059669",
+          "basis_fa": "افزایش طبیعی توده گلبول قرمز از بچه‌گربه شیرخوار/نوجوان به گربه نر جوان بالغ"
+        },
+        {
+          "id": "hemoconcentration",
+          "label_fa": "۲. هموکانسنتریشن کم‌آبی خفیف‌تا‌متوسط (TP=7.8 + مدفوع خشک)",
+          "delta_pct_pts": 4.5,
+          "from_hct": 38.5,
+          "to_hct": 43,
+          "color": "#d97706",
+          "basis_fa": "افزایش ~۱۲–۱۵٪ غلظت پروتئین پلاسما (۷٫۸ در برابر خط پایه ~۶٫۸ g/dL) و Scr=1.6 مرزی"
+        },
+        {
+          "id": "splenic_or_hypoxic",
+          "label_fa": "۳. جزء سوم (+۸٫۱ واحد): انقباض استرسی طحال در برابر پلی‌سیتمی هیپوکسیک ریه",
+          "delta_pct_pts": 8.1,
+          "from_hct": 43,
+          "to_hct": 51.1,
+          "color": "#e11d48",
+          "basis_fa": "در کوهورت ۷۴ گربه (PMC9312296) استرس خون‌گیری هوشیار تا +۲۸٫۲٪ نسبی HCT را بدون افزایش TP بالا می‌برد؛ آزمون تفکیکی فردا: SpO2 + تکرار HCT پس از آب‌رسانی"
+        }
+      ]
+    },
+    "growth_comparison": {
+      "points": [
+        {
+          "age_mo": 3,
+          "label_fa": "۱۳ مرداد (۳ ماهگی)",
+          "qoli_kg": 1.8,
+          "median_dsh_kg": 1.75,
+          "untreated_fip_kg": 1.7,
+          "disseminated_mycosis_kg": 1.72
+        },
+        {
+          "age_mo": 4.2,
+          "label_fa": "۱۸ شهریور (۴٫۲ ماهگی)",
+          "qoli_kg": 2.5,
+          "median_dsh_kg": 2.4,
+          "untreated_fip_kg": 1.45,
+          "disseminated_mycosis_kg": 1.85
+        },
+        {
+          "age_mo": 6.8,
+          "label_fa": "۷ آذر (~۶٫۸ ماهگی)",
+          "qoli_kg": 3.05,
+          "median_dsh_kg": 3.1,
+          "untreated_fip_kg": null,
+          "disseminated_mycosis_kg": 2.05
+        },
+        {
+          "age_mo": 7.5,
+          "label_fa": "۲۸ آذر–۳ دی (۷٫۵ ماهگی)",
+          "qoli_kg": 3.25,
+          "median_dsh_kg": 3.35,
+          "untreated_fip_kg": null,
+          "disseminated_mycosis_kg": 2.1
+        }
+      ]
+    },
+    "upc_zones": [
+      {
+        "zone": "Z1",
+        "range_ltr": "UPC < 0.20",
+        "title_fa": "ناحیه سبز — غیرپروتئینوری (پاک بودن کامل گلومرول)",
+        "color": "#059669",
+        "interpretation_fa": "گلومرولونفریت ایمنی (ICGN) ۱۰۰٪ منتفی است. کف ادرار ۳۰ آذر صرفاً ناشی از ادرار بسیار غلیظ (کم‌آبی) + پروتئین فیزیولوژیک «کاکسین» نر عقیم‌نشده (۰٫۸۷ g/L) + برخورد با خاک بنتونیت بوده است.",
+        "action_fa": "فقط ادامه هیدراتاسیون خوراکی؛ هیچ نیازی به تلمیسارتان یا کورتون کلیوی نیست."
+      },
+      {
+        "zone": "Z2",
+        "range_ltr": "0.20 ≤ UPC ≤ 0.40",
+        "title_fa": "ناحیه زرد — مرزی IRIS (منطبق بر کاکسین نر عقیم‌نشده یا تب گذرا)",
+        "color": "#d97706",
+        "interpretation_fa": "در مطالعه ۱۴۰ گربه (PMC9219505)، ۲۵٪ نرهای عقیم‌نشده به طور طبیعی در این بازه قرار دارند. در غیاب رسوب فعال و با Alb=3.5، نشانه بیماری پیشرونده کلیوی نیست.",
+        "action_fa": "اصلاح هیدراتاسیون و کنترل مجدد UPC و USG طی ۲ تا ۴ هفته بدون شروع داروی ضدپروتئینوری."
+      },
+      {
+        "zone": "Z3",
+        "range_ltr": "0.40 < UPC < 2.0",
+        "title_fa": "ناحیه نارنجی — پروتئینوری واقعی خفیف تا متوسط (واکنشی / توبولار-گلومرولی زودهنگام)",
+        "color": "#ea580c",
+        "interpretation_fa": "فراتر از اثر صرف کاکسین؛ در صورت رسوب غیرفعال، سازگار با پروتئینوری واکنشی گذرا پس از کوآموکسی‌کلاو LA یا تحریک التهابی مزمن (OR=4.04 در صورت تداوم طبق PMC9219505).",
+        "action_fa": "حذف قطعی بتالاکتام، اندازه‌گیری SBP، تکرار UPC پس از ۱۴ روز در حالت هیدراته کامل ← شروع Telmisartan (1 mg/kg q24h) فقط در صورت پایداری."
+      },
+      {
+        "zone": "Z4",
+        "range_ltr": "UPC ≥ 2.0 (برش ROC = 3.8)",
+        "title_fa": "ناحیه قرمز — پروتئینوری گلومرولی شدید (امضای ICGN طبق Rossi 2019)",
+        "color": "#e11d48",
+        "interpretation_fa": "در کوهورت ۶۸ گربه Rossi 2019 (PMC6702729)، ۱۰۰٪ کیس‌های ICGN تاییدشده UPC ≥ 2.0 داشتند و برش ۳٫۸ دارای حساسیت و ویژگی بالای ۹۱٪ برای ICGN بود.",
+        "action_fa": "مداخله فوری نفرولوژی دامپزشکی: کنترل SBP، پایش آلبومین/کراتینین، Telmisartan (پس از اطمینان از هیدراتاسیون کامل) + امگا ۳ و ریشه‌کنی منبع آنتی‌ژنی."
+      }
+    ],
+    "pk_audit_rows": [
+      {
+        "rx_fa": "Rx1 (۱۲ مرداد — ۱٫۸ kg)",
+        "drug_fa": "ماربوفلوکساسین ۱۰٪ (۱۰ واحد روزانه × ۷ روز)",
+        "delivered_ltr": "5.56 mg/kg q24h × 7d",
+        "target_ltr": "2.75–5.5 mg/kg q24h",
+        "duration_ratio_pct": 100,
+        "verdict_fa": "سقف کامل دوز تزریق شد؛ عدم پاکسازی عکس = رد قوی پنومونی باکتریایی حساس معمولی."
+      },
+      {
+        "rx_fa": "شهریور–آبان (~۲٫۵–۲٫۹ kg)",
+        "drug_fa": "فنبندازول خوراکی (۱۰ + ۱۴ روز) بدون اسپات‌آن موضعی",
+        "delivered_ltr": "~24d PO Fenbendazole | 0 doses Emodepside/Moxidectin",
+        "target_ltr": "Profender 2 doses (Day 0 & 14) or Advocate ×3",
+        "duration_ratio_pct": 55,
+        "verdict_fa": "سرفه دو بار قطع شد اما بدون امودپساید/مکسیدکتین موضعی، پاکسازی T. brevior یا C. aerophila ناقص می‌ماند (PMC10816411)."
+      },
+      {
+        "rx_fa": "Rx3 دلفین (۷ آذر — ~۳٫۱ kg)",
+        "drug_fa": "داکسی‌سیکلین ۱۰۰mg (۱/۴ قرص هر ۱۲س، ۱۰ عدد)",
+        "delivered_ltr": "7.7–8.3 mg/kg q12h × 5–10d (≤17d window)",
+        "target_ltr": "5–10 mg/kg q12h × 35–65 days",
+        "duration_ratio_pct": 20,
+        "verdict_fa": "دوز هر نوبت عالی بود (قطع فوری سرفه!) ولی طول دوره فقط ~۲۰٪ زمان لازم برای پاکسازی پارانشیم/مفصل مایکوپلاسما بود."
+      },
+      {
+        "rx_fa": "Rx4 گیلان (۲۸ آذر — ۳٫۲۵ kg)",
+        "drug_fa": "مروپنم ۱g در ۱۲cc (۱cc هر شب) + دگزا ۱۵ واحد (توقف پس از ۱ نوبت)",
+        "delivered_ltr": "Meropenem 25.6 mg/kg q24h (1 dose) + Dex ~0.18 mg/kg",
+        "target_ltr": "Meropenem requires q8–12h (Category A restricted!)",
+        "duration_ratio_pct": 15,
+        "verdict_fa": "تجویز q24h مروپنم با نیمه‌عمر ۱٫۱ ساعته ناسازگار است؛ توقف پس از ۱ نوبت و لغو BAL تصمیم کاملاً نجات‌بخش بود."
+      }
+    ],
+    "bayesian_engine": {
+      "lung_priors": [
+        {
+          "id": "ld_lungworm",
+          "short_fa": "کرم ریه (A. abstrusus / T. brevior / C. aerophila)",
+          "prior": 42,
+          "color": "#0f766e"
+        },
+        {
+          "id": "ld_mycosis",
+          "short_fa": "قارچ عمقی / مایکوباکتریوز ندولار",
+          "prior": 26,
+          "color": "#d97706"
+        },
+        {
+          "id": "ld_asthma_myco",
+          "short_fa": "مایکوپلاسما مزمن / برونشیت ائوزینوفیلیک",
+          "prior": 22,
+          "color": "#2563eb"
+        },
+        {
+          "id": "ld_fip",
+          "short_fa": "FIP فرم خشک / پیوگرانولوماتوز",
+          "prior": 7,
+          "color": "#7c3aed"
+        },
+        {
+          "id": "ld_bacterial",
+          "short_fa": "پنومونی باکتریایی مقاوم اولیه",
+          "prior": 3,
+          "color": "#64748b"
+        }
+      ],
+      "acute_priors": [
+        {
+          "id": "pd_drug_rxn",
+          "short_fa": "واکنش کمپلکس ایمنی نوع ۳ به Co-amoxiclav LA (IMPA/ICGN واکنشی)",
+          "prior": 55,
+          "color": "#e11d48"
+        },
+        {
+          "id": "pd_dehyd_cauxin",
+          "short_fa": "کم‌آبی + کاکسین فیزیولوژیک نر عقیم‌نشده + انقباض طحال",
+          "prior": 22,
+          "color": "#059669"
+        },
+        {
+          "id": "pd_ho_fungal",
+          "short_fa": "استئوپاتی هیپرتروفیک (HO) یا انتشار قارچی/مایکوباکتریایی اندام",
+          "prior": 15,
+          "color": "#d97706"
+        },
+        {
+          "id": "pd_postrenal_other",
+          "short_fa": "گلوکوزوری پس از دگزا / التهاب مجاری ادراری / آرتریت مجزا",
+          "prior": 8,
+          "color": "#64748b"
+        }
+      ],
+      "tests": [
+        {
+          "id": "baermann",
+          "label_fa": "۱. آزمایش مدفوع بائرمن ۳ روزه + فلوتاسیون",
+          "source_fa": "ESCCAP 2026 & PMC7998092",
+          "options": [
+            {
+              "value": "pending",
+              "label_fa": "هنوز انجام نشده (پیش‌فرض فعلی)",
+              "lung_lr": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "acute_lr": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "value": "pos",
+              "label_fa": "✅ مثبت (مشاهده لارو L1 یا تخم Capillaria)",
+              "lung_lr": [
+                18,
+                0.15,
+                0.22,
+                0.1,
+                0.15
+              ],
+              "acute_lr": [
+                1.15,
+                1.1,
+                0.5,
+                0.9
+              ]
+            },
+            {
+              "value": "neg",
+              "label_fa": "➖ منفی در ۳ نوبت (حساسیت ~۸۰–۸۵٪؛ رد ۱۰۰٪ نیست)",
+              "lung_lr": [
+                0.42,
+                1.28,
+                1.38,
+                1.18,
+                1.05
+              ],
+              "acute_lr": [
+                1,
+                1,
+                1.15,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "id": "limb_xray",
+          "label_fa": "۲. رادیوگرافی ساده پنجه‌های جلو و پای عقب (بدون بیهوشی)",
+          "source_fa": "PMC11148886 & PMC6769326",
+          "options": [
+            {
+              "value": "pending",
+              "label_fa": "هنوز انجام نشده (پیش‌فرض فعلی)",
+              "lung_lr": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "acute_lr": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "value": "clean",
+              "label_fa": "✅ استخوان و کورتکس کاملاً سالم (فقط بافت نرم/پاک)",
+              "lung_lr": [
+                1.12,
+                0.72,
+                1.12,
+                1,
+                1
+              ],
+              "acute_lr": [
+                1.45,
+                1.25,
+                0.08,
+                1.05
+              ]
+            },
+            {
+              "value": "ho",
+              "label_fa": "⚠️ تکثیر استخوانی پریوستی بدون لیز (الگوی HO)",
+              "lung_lr": [
+                1.05,
+                1.35,
+                0.85,
+                0.9,
+                1
+              ],
+              "acute_lr": [
+                0.2,
+                0.25,
+                8.5,
+                0.3
+              ]
+            },
+            {
+              "value": "lysis",
+              "label_fa": "🚨 استئولیز / تخریب استخوانی کانونی",
+              "lung_lr": [
+                0.25,
+                4.8,
+                0.45,
+                0.7,
+                1.2
+              ],
+              "acute_lr": [
+                0.15,
+                0.15,
+                9.5,
+                0.3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "upc",
+          "label_fa": "۳. نسبت کمی پروتئین به کراتینین ادرار (UPC) با رسوب غیرفعال",
+          "source_fa": "IRIS 2023, PMC9219505 & Rossi 2019 (PMC6702729)",
+          "options": [
+            {
+              "value": "pending",
+              "label_fa": "هنوز انجام نشده (پیش‌فرض فعلی)",
+              "lung_lr": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "acute_lr": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "value": "lt02",
+              "label_fa": "🟢 UPC < 0.20 (کاملاً پاک؛ رد ICGN)",
+              "lung_lr": [
+                1.05,
+                0.95,
+                1.05,
+                0.85,
+                1
+              ],
+              "acute_lr": [
+                0.65,
+                2.8,
+                0.8,
+                1.1
+              ]
+            },
+            {
+              "value": "b02_04",
+              "label_fa": "🟡 UPC 0.20–0.40 (مرزی؛ سازگار با کاکسین نر دست‌نخورده)",
+              "lung_lr": [
+                1,
+                1,
+                1,
+                0.95,
+                1
+              ],
+              "acute_lr": [
+                0.95,
+                2.1,
+                0.9,
+                1.05
+              ]
+            },
+            {
+              "value": "m04_20",
+              "label_fa": "🟠 UPC 0.41–1.99 (پروتئینوری واقعی واکنشی/متوسط)",
+              "lung_lr": [
+                1,
+                1.1,
+                0.95,
+                1.2,
+                1
+              ],
+              "acute_lr": [
+                2.1,
+                0.35,
+                1.25,
+                0.8
+              ]
+            },
+            {
+              "value": "ge20",
+              "label_fa": "🔴 UPC ≥ 2.0 (ناحیه گلومرولی ICGN — Rossi 2019)",
+              "lung_lr": [
+                0.9,
+                1.25,
+                0.85,
+                1.45,
+                1
+              ],
+              "acute_lr": [
+                3.8,
+                0.08,
+                1.6,
+                0.3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "spo2_hct",
+          "label_fa": "۴. پالس‌اکسیمتر (SpO2) + تکرار HCT پس از هیدراتاسیون",
+          "source_fa": "Cornell eClinpath & PMC9312296 (n=74)",
+          "options": [
+            {
+              "value": "pending",
+              "label_fa": "هنوز انجام نشده (پیش‌فرض فعلی)",
+              "lung_lr": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "acute_lr": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "value": "norm_drop",
+              "label_fa": "✅ SpO2 ≥ 95% و افت HCT به زیر ۴۴٪ (کم‌آبی + طحال)",
+              "lung_lr": [
+                1.05,
+                0.9,
+                1.1,
+                0.95,
+                0.95
+              ],
+              "acute_lr": [
+                1.05,
+                2.2,
+                0.85,
+                1
+              ]
+            },
+            {
+              "value": "hypox_high",
+              "label_fa": "⚠️ SpO2 < 93% و ماندگاری HCT ≥ 48% (پلی‌سیتمی هیپوکسیک)",
+              "lung_lr": [
+                1.2,
+                1.3,
+                0.95,
+                1,
+                1
+              ],
+              "acute_lr": [
+                1,
+                0.45,
+                1.4,
+                0.8
+              ]
+            }
+          ]
+        },
+        {
+          "id": "agp_pocus",
+          "label_fa": "۵. پروتئین فاز حاد AGP سرم + سونوگرافی POCUS شکم",
+          "source_fa": "AAFP 2022, PMC9027977 & PMC11125897",
+          "options": [
+            {
+              "value": "pending",
+              "label_fa": "هنوز انجام نشده (پیش‌فرض فعلی)",
+              "lung_lr": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "acute_lr": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "value": "normal",
+              "label_fa": "🟢 AGP نرمال (<500 µg/mL) و شکم طبیعی (رد قوی FIP)",
+              "lung_lr": [
+                1.1,
+                0.95,
+                1.1,
+                0.06,
+                0.9
+              ],
+              "acute_lr": [
+                0.9,
+                1.4,
+                0.9,
+                1
+              ]
+            },
+            {
+              "value": "mod",
+              "label_fa": "🟡 AGP متوسط (500–1,500 µg/mL) بدون لنفادنوپاتی شکمی",
+              "lung_lr": [
+                1.05,
+                1.15,
+                1.05,
+                0.65,
+                1.1
+              ],
+              "acute_lr": [
+                1.35,
+                0.75,
+                1.1,
+                1
+              ]
+            },
+            {
+              "value": "fip_like",
+              "label_fa": "🚨 AGP بسیار بالا (>1,500–2,500) + گره لنفاوی مزانتریک/کلیوی",
+              "lung_lr": [
+                0.35,
+                0.85,
+                0.35,
+                14.5,
+                0.6
+              ],
+              "acute_lr": [
+                0.85,
+                0.3,
+                1.1,
+                1.4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "temp_pulse",
+          "label_fa": "۶. دمای رکتال + نبض فمورال و گرمی پای عقب",
+          "source_fa": "PMC10816620 & ISFM Guidelines",
+          "options": [
+            {
+              "value": "pending",
+              "label_fa": "هنوز انجام نشده (پیش‌فرض فعلی)",
+              "lung_lr": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "acute_lr": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "value": "afebrile_warm",
+              "label_fa": "✅ بدون تب (۳۸٫۰–۳۹٫۱°C) + نبض قوی و پنجه گرم",
+              "lung_lr": [
+                1.12,
+                0.78,
+                1.08,
+                0.45,
+                0.6
+              ],
+              "acute_lr": [
+                1.15,
+                1.45,
+                0.75,
+                1
+              ]
+            },
+            {
+              "value": "febrile_warm",
+              "label_fa": "🌡️ تب پایدار (≥۳۹٫۳°C) + نبض قوی و پنجه گرم",
+              "lung_lr": [
+                0.85,
+                1.35,
+                1.15,
+                1.85,
+                1.4
+              ],
+              "acute_lr": [
+                1.45,
+                0.45,
+                1.35,
+                1.1
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }

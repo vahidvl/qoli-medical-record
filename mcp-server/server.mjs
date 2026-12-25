@@ -27,7 +27,7 @@ const UPLOADS_REL_DIR = "data/uploads";
 
 const SERVER_INFO = {
   name: "qoli-dashboard-mcp",
-  version: "1.0.0"
+  version: "3.0.0"
 };
 
 const PROTOCOL_VERSION = "2024-11-05";
@@ -37,7 +37,7 @@ function ghHeaders(extra = {}) {
     Accept: "application/vnd.github+json",
     "X-GitHub-Api-Version": "2022-11-28",
     Authorization: `Bearer ${GH_TOKEN}`,
-    "User-Agent": "qoli-dashboard-mcp/1.0",
+    "User-Agent": "qoli-dashboard-mcp/3.0",
     ...extra
   };
 }
@@ -106,6 +106,55 @@ function uid(prefix) {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 }
 
+function computeBayesianFromDB(db, selections = {}) {
+  const engine = db?.proportional_analytics?.bayesian_engine;
+  if (!engine) throw new Error("bayesian_engine missing in proportional_analytics");
+  const lungScores = (engine.lung_priors || []).map((p) => Number(p.prior) || 0);
+  const acuteScores = (engine.acute_priors || []).map((p) => Number(p.prior) || 0);
+  const appliedTests = [];
+
+  for (const t of engine.tests || []) {
+    const chosenVal = selections[t.id] || "pending";
+    const opt = (t.options || []).find((o) => o.value === chosenVal) || t.options?.[0];
+    if (!opt) continue;
+    if (opt.value !== "pending") {
+      appliedTests.push({ test_id: t.id, test_fa: t.label_fa, selected: opt.value, outcome_fa: opt.label_fa });
+    }
+    (opt.lung_lr || []).forEach((lr, idx) => {
+      if (idx < lungScores.length) lungScores[idx] *= Number(lr) || 1;
+    });
+    (opt.acute_lr || []).forEach((lr, idx) => {
+      if (idx < acuteScores.length) acuteScores[idx] *= Number(lr) || 1;
+    });
+  }
+
+  const lungSum = lungScores.reduce((a, b) => a + b, 0) || 1;
+  const acuteSum = acuteScores.reduce((a, b) => a + b, 0) || 1;
+
+  const lungPosteriors = (engine.lung_priors || []).map((p, idx) => ({
+    id: p.id,
+    name_fa: p.short_fa,
+    prior_pct: p.prior,
+    posterior_pct: Number(((lungScores[idx] / lungSum) * 100).toFixed(1)),
+    delta_pct_pts: Number((((lungScores[idx] / lungSum) * 100) - p.prior).toFixed(1))
+  })).sort((a, b) => b.posterior_pct - a.posterior_pct);
+
+  const acutePosteriors = (engine.acute_priors || []).map((p, idx) => ({
+    id: p.id,
+    name_fa: p.short_fa,
+    prior_pct: p.prior,
+    posterior_pct: Number(((acuteScores[idx] / acuteSum) * 100).toFixed(1)),
+    delta_pct_pts: Number((((acuteScores[idx] / acuteSum) * 100) - p.prior).toFixed(1))
+  })).sort((a, b) => b.posterior_pct - a.posterior_pct);
+
+  return {
+    applied_tests_count: appliedTests.length,
+    applied_tests: appliedTests,
+    lung_posteriors: lungPosteriors,
+    acute_posteriors: acutePosteriors
+  };
+}
+
 function buildVetSummary(db) {
   const p = db.profile || {};
   const cs = p.current_status || {};
@@ -118,21 +167,23 @@ function buildVetSummary(db) {
   const pawTop = (db.paw_differentials || []).map((d) => `${d.probability_pct}% ${d.name_fa}`).join(" | ");
   const phase1 = (db.roadmap_phases || []).filter((x) => String(x.phase) === "1").flatMap((x) => x.steps || []);
   const pendingP1 = phase1.filter((s) => !s.done).map((s) => `- ${s.label_fa}`).join("\n");
+  const casesList = db.similar_cases?.cases || [];
+  const totalCohortCats = casesList.reduce((acc, c) => acc + (Number(c.sample_n) || 1), 0);
 
   return [
-    `گزارش خلاصه دامپزشکی — ${p.official_name || "تیله"} (${p.nickname || "قلی"})`,
-    `به‌روزرسانی: ${db.updated_at || "—"} | حالت: ${USE_GITHUB ? "GitHub Live" : "Local Disk"}`,
+    `گزارش خلاصه دامپزشکی و ممیزی تناسبی (نسخه ${db.schema_version || "3.0"}) — ${p.official_name || "تیله"} (${p.nickname || "قلی"})`,
+    `به‌روزرسانی: ${db.updated_at || "—"} | حالت: ${USE_GITHUB ? "GitHub Live" : "Local Disk"} | پایگاه شواهد: ${(db.references || []).length} منبع معتبر و ${casesList.length} مطالعه همتا (N=${totalCohortCats} گربه)`,
     `مشخصات: ${p.species || ""} | ${p.sex || ""} | ${p.age || ""} | ${p.location || ""}`,
-    `رشد وزنی: ${weights || "—"}`,
+    `رشد آلومتریک وزنی (+۸۰٫۶٪ روی صدک ۵۰٪ نر DSH): ${weights || "—"} | بیومتری قلب: VHS ≈ 7.6 v (نرمال <8.0)`,
     `وضعیت فعلی (${cs.date || "—"}): ${cs.headline || ""}`,
     `${cs.details || ""}`,
     `بحران حاد (${cr.date || "—"}): RR=${cr.rr_rest || "—"} | HR=${cr.hr_rest || "—"} | تب: ${cr.fever_status || "—"} | SpO2: ${cr.spo2_status || "—"}`,
-    cr.urine_stool_30_azar ? `یافته ادراری جدید: ${cr.urine_stool_30_azar}` : "",
+    cr.urine_stool_30_azar ? `یافته ادراری جدید: ${cr.urine_stool_30_azar} (الزامی: تفکیک کاکسین ۰٫۸۷ g/L نر عقیم‌نشده با UPC کمی ۴ناحیه‌ای)` : "",
     l1 && l2
-      ? `مقایسه آزمایش: HCT ${l1.cbc?.HCT?.value}% → ${l2.cbc?.HCT?.value}% | RBC ${l1.cbc?.RBC?.value} → ${l2.cbc?.RBC?.value} | Hb ${l1.cbc?.Hb?.value} → ${l2.cbc?.Hb?.value} | Band ${l1.cbc?.Band?.value}% → ${l2.cbc?.Band?.value}% | Scr=${l2.biochem?.Scr?.value ?? "—"} | Alb=${l2.biochem?.Albumin?.value ?? "—"} | TP=${l2.biochem?.["Total Protein"]?.value ?? "—"}`
+      ? `ممیزی هماتولوژی و حجم پلاسما: HCT ${l1.cbc?.HCT?.value}% → ${l2.cbc?.HCT?.value}% (PV₂/PV₁=0.482؛ رد کم‌آبی خالص با TP=${l2.biochem?.["Total Protein"]?.value ?? "7.8"}) | شمارش مطلق لکوسیت: Band 135 → 534/µL (+296%) در برابر افت Seg 8,100 → 4,094/µL (-49.5%) و Lymph=3,738/µL (نرمال) | Scr=${l2.biochem?.Scr?.value ?? "—"} | Alb=${l2.biochem?.Albumin?.value ?? "—"} (A:G=0.81)`
       : "",
-    `تشخیص‌های افتراقی ریه: ${lungTop}`,
-    `تشخیص‌های افتراقی حاد سیستمیک/پنجه/ادرار: ${pawTop}`,
+    `تشخیص‌های افتراقی ریه (Prior): ${lungTop}`,
+    `تشخیص‌های افتراقی حاد سیستمیک/پنجه/ادرار (Prior): ${pawTop}`,
     `اقدامات اولویت‌دار باقی‌مانده (فاز ۱ بدون بیهوشی):\n${pendingP1 || "همه تکمیل شده"}`
   ].filter(Boolean).join("\n\n");
 }
@@ -142,20 +193,20 @@ const VALID_SECTIONS = new Set([
   "media", "timeline", "data_cloud", "attention_gap",
   "lung_differentials", "paw_differentials", "roadmap_phases",
   "safety_warnings", "references", "clinical_notes", "similar_cases",
-  "model_opinions", "rescue_plan"
+  "model_opinions", "rescue_plan", "proportional_analytics"
 ]);
 
 const RESOURCES = [
   {
     uri: "qoli://db/full",
-    name: "Full Qoli Medical Database (JSON)",
+    name: "Full Qoli Medical Database v3.0 (JSON)",
     description: "Complete structured JSON database powering Qoli's interactive dashboard (data/db.json).",
     mimeType: "application/json"
   },
   {
     uri: "qoli://report/vet-summary",
-    name: "Live Veterinary Referral Summary (Persian)",
-    description: "Concise, live-generated Persian clinical referral summary for Qoli.",
+    name: "Live Veterinary Referral & Proportional Audit Summary (Persian)",
+    description: "Concise, live-generated Persian clinical referral and quantitative proportional audit summary for Qoli.",
     mimeType: "text/plain"
   }
 ];
@@ -163,18 +214,33 @@ const RESOURCES = [
 const TOOLS = [
   {
     name: "get_qoli_summary",
-    description: "Returns Qoli's latest live clinical summary, stats, weights, differentials, and pending Phase 1 actions.",
+    description: "Returns Qoli's latest live clinical & proportional audit summary, stats, weights, differentials, and pending Phase 1 actions.",
     inputSchema: { type: "object", properties: {} }
   },
   {
     name: "get_section",
-    description: "Reads a specific top-level section from Qoli's database (e.g., timeline, daily_logs, labs, medications, media, roadmap_phases, references).",
+    description: "Reads a specific top-level section from Qoli's database (e.g., proportional_analytics, similar_cases, timeline, daily_logs, labs, medications, media, roadmap_phases, references).",
     inputSchema: {
       type: "object",
       properties: {
         section: { type: "string", description: "Top-level key in data/db.json" }
       },
       required: ["section"]
+    }
+  },
+  {
+    name: "compute_bayesian_posteriors",
+    description: "Computes live multiclass Bayesian posterior probabilities (%) for Qoli's lung and acute systemic/limb/urine differentials given non-invasive Phase 1 test results.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        baermann: { type: "string", enum: ["pending", "pos", "neg"] },
+        limb_xray: { type: "string", enum: ["pending", "clean", "ho", "lysis"] },
+        upc: { type: "string", enum: ["pending", "lt02", "b02_04", "m04_20", "ge20"] },
+        spo2_hct: { type: "string", enum: ["pending", "norm_drop", "hypox_high"] },
+        agp_pocus: { type: "string", enum: ["pending", "normal", "mod", "fip_like"] },
+        temp_pulse: { type: "string", enum: ["pending", "afebrile_warm", "febrile_warm"] }
+      }
     }
   },
   {
@@ -294,13 +360,16 @@ async function handleToolCall(name, args = {}) {
     const { db, mode } = await loadDB();
     return {
       mode,
+      schema_version: db.schema_version || "3.0",
       updated_at: db.updated_at,
       counts: {
         media: (db.media || []).length,
         timeline: (db.timeline || []).length,
         daily_logs: (db.daily_logs || []).length,
         medications: (db.medications || []).length,
-        references: (db.references || []).length
+        references: (db.references || []).length,
+        similar_cases: (db.similar_cases?.cases || []).length,
+        audit_highlights: (db.proportional_analytics?.audit_highlights || []).length
       },
       summary: buildVetSummary(db)
     };
@@ -312,6 +381,11 @@ async function handleToolCall(name, args = {}) {
     }
     const { db, mode } = await loadDB();
     return { mode, section: args.section, data: db[args.section] };
+  }
+
+  if (name === "compute_bayesian_posteriors") {
+    const { db, mode } = await loadDB();
+    return { mode, ...computeBayesianFromDB(db, args) };
   }
 
   if (name === "update_current_status") {

@@ -3,63 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>پرونده پزشکی جامع و پویا — قلی (تیله)</title>
-  <meta name="description" content="سیستم تعاملی، مبتنی بر شواهد (EBVM) و دیتابیس‌محور پرونده پزشکی قلی (تیله) با قابلیت افزودن، ویرایش، آپلود فایل، همگام‌سازی گیت‌هاب و گزارش قابل پرینت برای دامپزشک.">
-  <link rel="stylesheet" href="assets/styles.css?v=20261224-3">
+  <meta name="color-scheme" content="light dark">
+  <title>پرونده پزشکی جامع و سامانه تصمیم‌یار بالینی — قلی (تیله)</title>
+  <meta name="description" content="سامانه تصمیم‌یار بالینی شواهد‌محور (EBVM)، ممیزی فارماکوکینتیک، قیاس‌های تناسبی، شبیه‌ساز بیزین و مقایسه آماری ۲۰ مطالعه همتا برای نجات و پیگیری درمان قلی (تیله).">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css?v=20261225-v31">
 </head>
 <body>
+  <a href="#app-main" class="skip-link visually-hidden">پرش به محتوای اصلی پرونده</a>
+
   <header class="app-header">
     <div class="header-inner">
       <div class="header-top">
         <div class="brand-group">
-          <h1 class="brand-title">
-            <span class="brand-dot" aria-hidden="true"></span>
-            پرونده پزشکی جامع و پویا — قلی (تیله)
-          </h1>
-          <div class="header-chips" id="header-chips"></div>
+          <div class="brand-row">
+            <span class="patient-emblem" aria-hidden="true">🐾</span>
+            <div>
+              <h1 class="brand-title">پرونده پزشکی و تصمیم‌یار بالینی — قلی (تیله)</h1>
+              <div class="header-chips" id="header-chips"></div>
+            </div>
+          </div>
         </div>
-        <div class="header-actions no-print">
-          <button class="btn" id="btn-sync-modal" type="button" title="مدیریت دیتابیس و همگام‌سازی گیت‌هاب">
-            <span class="sync-dot synced" id="header-sync-dot"></span>
-            <span id="header-sync-label">دیتابیس</span>
-          </button>
-          <button class="btn" id="btn-theme-toggle" type="button" title="تغییر تم روشن/تیره">
-            <span id="theme-icon">🌙</span>
-            <span id="theme-label">تم تیره</span>
-          </button>
-          <button class="btn btn-primary" id="btn-quick-print" type="button">
-            🖨️ پرینت گزارش دامپزشک
-          </button>
+
+        <div class="header-controls no-print">
+          <div class="global-search-wrap" id="global-search-wrap">
+            <label for="global-search-input" class="visually-hidden">جستجوی سراسری در کل پرونده، داروها، کیس‌ها و مطالعات</label>
+            <input
+              class="input global-search-input"
+              id="global-search-input"
+              type="search"
+              autocomplete="off"
+              placeholder="جستجو در کل پرونده، داروها، ۲۰ کیس، ۶۸ مطالعه... (/)"
+            >
+            <div class="global-search-results" id="global-search-results" hidden></div>
+          </div>
+
+          <div class="header-actions">
+            <button class="btn btn-soft" id="btn-jump-certainty" type="button">
+              📐 شبیه‌ساز قطعیت ۴ دی
+            </button>
+            <button class="btn" id="btn-sync-modal" type="button">
+              <span class="sync-dot synced" id="header-sync-dot" aria-hidden="true"></span>
+              <span id="header-sync-label">دیتابیس</span>
+            </button>
+            <button class="btn" id="btn-theme-toggle" type="button" aria-label="تغییر تم روشن و تیره">
+              <span id="theme-icon" aria-hidden="true">🌙</span>
+              <span id="theme-label">تم تیره</span>
+            </button>
+            <button class="btn btn-primary" id="btn-quick-print" type="button">
+              🖨️ چاپ گزارش دامپزشک
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="tabs-wrap no-print">
-        <nav class="tabs" role="tablist" aria-label="تب‌های پرونده">
-          <button class="tab-btn active" role="tab" data-tab="overview" aria-selected="true">
-            📊 نمای کلی لایه‌بندی‌شده
+      <div class="tabs-wrap no-print" id="tabs-scroller">
+        <div class="tabs" role="tablist" aria-label="بخش‌های پرونده پزشکی قلی">
+          <button class="tab-btn" role="tab" id="tabbtn-overview" data-tab="overview" aria-selected="true" type="button">
+            <span class="tab-ico" aria-hidden="true">📊</span>
+            <span>نمای کلی</span>
           </button>
-          <button class="tab-btn" role="tab" data-tab="timeline" aria-selected="false">
-            🕒 تایم‌لاین تعاملی کامل
+          <button class="tab-btn" role="tab" id="tabbtn-certainty" data-tab="certainty" aria-selected="false" tabindex="-1" type="button">
+            <span class="tab-ico" aria-hidden="true">📐</span>
+            <span>قیاس تناسبی و قطعیت</span>
+            <span class="tab-pill">جدید</span>
           </button>
-          <button class="tab-btn" role="tab" data-tab="datacloud" aria-selected="false">
-            ☁️ ابر داده و نقاط کور
+          <button class="tab-btn" role="tab" id="tabbtn-cases" data-tab="cases" aria-selected="false" tabindex="-1" type="button">
+            <span class="tab-ico" aria-hidden="true">🔬</span>
+            <span>مقایسه کیس‌ها</span>
+            <span class="tab-count num" id="tab-cnt-cases">20</span>
           </button>
-          <button class="tab-btn" role="tab" data-tab="analysis" aria-selected="false">
-            🧠 تحلیل تخصصی و خط درمانی
+          <button class="tab-btn" role="tab" id="tabbtn-analysis" data-tab="analysis" aria-selected="false" tabindex="-1" type="button">
+            <span class="tab-ico" aria-hidden="true">📚</span>
+            <span>کتابخانه مطالعات</span>
+            <span class="tab-count num" id="tab-cnt-refs">68</span>
           </button>
-          <button class="tab-btn" role="tab" data-tab="cases" aria-selected="false">
-            🔬 پژوهش کیس‌های مشابه واقعی
+          <button class="tab-btn" role="tab" id="tabbtn-rescue" data-tab="rescue" aria-selected="false" tabindex="-1" type="button">
+            <span class="tab-ico" aria-hidden="true">🚑</span>
+            <span>برنامه نجات ۴ دی</span>
           </button>
-          <button class="tab-btn" role="tab" data-tab="models" aria-selected="false">
-            🤖 نظر مدل‌ها
+          <button class="tab-btn" role="tab" id="tabbtn-timeline" data-tab="timeline" aria-selected="false" tabindex="-1" type="button">
+            <span class="tab-ico" aria-hidden="true">🕒</span>
+            <span>تایم‌لاین</span>
           </button>
-          <button class="tab-btn" role="tab" data-tab="rescue" aria-selected="false">
-            🚑 برنامه نجات
+          <button class="tab-btn" role="tab" id="tabbtn-datacloud" data-tab="datacloud" aria-selected="false" tabindex="-1" type="button">
+            <span class="tab-ico" aria-hidden="true">☁️</span>
+            <span>ابر داده</span>
           </button>
-          <button class="tab-btn" role="tab" data-tab="report" aria-selected="false">
-            📄 گزارش فنی دامپزشک (پرینت)
+          <button class="tab-btn" role="tab" id="tabbtn-models" data-tab="models" aria-selected="false" tabindex="-1" type="button">
+            <span class="tab-ico" aria-hidden="true">🤖</span>
+            <span>میزگرد مدل‌ها</span>
+            <span class="tab-count num" id="tab-cnt-models">3</span>
           </button>
-        </nav>
+          <button class="tab-btn" role="tab" id="tabbtn-report" data-tab="report" aria-selected="false" tabindex="-1" type="button">
+            <span class="tab-ico" aria-hidden="true">📄</span>
+            <span>گزارش دامپزشک (A4)</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -74,23 +117,24 @@
     </div>
   </div>
 
-  <main class="app-main" id="app-main">
-    <section class="tab-panel active" id="tab-overview" role="tabpanel"></section>
-    <section class="tab-panel" id="tab-timeline" role="tabpanel"></section>
-    <section class="tab-panel" id="tab-datacloud" role="tabpanel"></section>
-    <section class="tab-panel" id="tab-analysis" role="tabpanel"></section>
-    <section class="tab-panel" id="tab-cases" role="tabpanel"></section>
-    <section class="tab-panel" id="tab-models" role="tabpanel"></section>
-    <section class="tab-panel" id="tab-rescue" role="tabpanel"></section>
-    <section class="tab-panel" id="tab-report" role="tabpanel"></section>
+  <main class="app-main" id="app-main" tabindex="-1">
+    <section class="tab-panel active" id="tab-overview" role="tabpanel" aria-labelledby="tabbtn-overview"></section>
+    <section class="tab-panel" id="tab-certainty" role="tabpanel" aria-labelledby="tabbtn-certainty" hidden></section>
+    <section class="tab-panel" id="tab-cases" role="tabpanel" aria-labelledby="tabbtn-cases" hidden></section>
+    <section class="tab-panel" id="tab-analysis" role="tabpanel" aria-labelledby="tabbtn-analysis" hidden></section>
+    <section class="tab-panel" id="tab-rescue" role="tabpanel" aria-labelledby="tabbtn-rescue" hidden></section>
+    <section class="tab-panel" id="tab-timeline" role="tabpanel" aria-labelledby="tabbtn-timeline" hidden></section>
+    <section class="tab-panel" id="tab-datacloud" role="tabpanel" aria-labelledby="tabbtn-datacloud" hidden></section>
+    <section class="tab-panel" id="tab-models" role="tabpanel" aria-labelledby="tabbtn-models" hidden></section>
+    <section class="tab-panel" id="tab-report" role="tabpanel" aria-labelledby="tabbtn-report" hidden></section>
   </main>
 
   <!-- Generic CRUD Modal -->
-  <div class="modal-backdrop" id="crud-modal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="crud-modal" role="dialog" aria-modal="true" aria-labelledby="crud-modal-title">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="crud-modal-title">ویرایش</h3>
-        <button class="btn btn-sm" id="crud-modal-close" type="button">✕</button>
+        <h2 id="crud-modal-title">ویرایش</h2>
+        <button class="btn btn-sm" id="crud-modal-close" type="button" aria-label="بستن پنجره">✕</button>
       </div>
       <form id="crud-modal-form">
         <div class="form-grid" id="crud-modal-fields"></div>
@@ -103,17 +147,17 @@
   </div>
 
   <!-- GitHub Sync & Database Modal -->
-  <div class="modal-backdrop" id="sync-modal" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="sync-modal" role="dialog" aria-modal="true" aria-labelledby="sync-modal-heading">
     <div class="modal">
       <div class="modal-head">
-        <h3>⚙️ مدیریت دیتابیس و همگام‌سازی گیت‌هاب</h3>
-        <button class="btn btn-sm" id="sync-modal-close" type="button">✕</button>
+        <h2 id="sync-modal-heading">⚙️ مدیریت دیتابیس ۳لایه و همگام‌سازی گیت‌هاب</h2>
+        <button class="btn btn-sm" id="sync-modal-close" type="button" aria-label="بستن پنجره دیتابیس">✕</button>
       </div>
       <div id="sync-modal-status" class="report-box" style="margin-bottom:12px;"></div>
       <div class="form-grid">
         <div class="form-group">
           <label for="gh-owner">نام کاربری گیت‌هاب (Owner)</label>
-          <input class="input ltr" id="gh-owner" type="text" placeholder="vahidvl">
+          <input class="input ltr" id="gh-owner" type="text" placeholder="vahidvl" autocomplete="username">
         </div>
         <div class="form-group">
           <label for="gh-repo">نام مخزن (Repository)</label>
@@ -125,9 +169,9 @@
         </div>
         <div class="form-group">
           <label for="gh-token">توکن دسترسی محدود (Fine-Grained PAT)</label>
-          <input class="input ltr" id="gh-token" type="password" placeholder="github_pat_...">
+          <input class="input ltr" id="gh-token" type="password" placeholder="github_pat_..." autocomplete="current-password">
         </div>
-        <div class="form-group full" style="font-size:12px;color:var(--text-muted);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;">
+        <div class="form-group full" style="font-size:12px;color:var(--text-muted);background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
           <strong>راهنمای سریع اتصال دائمی (فقط یک‌بار روی هر دستگاه):</strong>
           <ol style="margin:6px 0 0;padding-right:18px;">
             <li>وارد <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">ساخت Fine-Grained Token گیت‌هاب</a> شوید.</li>
@@ -155,7 +199,7 @@
   </div>
 
   <!-- Zoomable Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
     <div class="lb-bar">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong id="lb-title" style="font-size:13.5px;"></strong>
@@ -178,7 +222,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/db.js?v=20261224-3"></script>
-  <script src="assets/app.js?v=20261224-3"></script>
+  <script src="assets/db.js?v=20261225-v31"></script>
+  <script src="assets/app.js?v=20261225-v31"></script>
 </body>
 </html>

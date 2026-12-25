@@ -193,27 +193,117 @@
           this.uploads.set(u.id, u);
         }
         if (saved && saved.data && saved.dirty) {
-          // Local unsynced edits take priority so nothing is ever lost
+          // Local unsynced edits take priority so nothing is ever lost; non-destructively backfill v3.0 scientific modules
           this.data = saved.data;
-          const missingAny =
-            !this.data.similar_cases || !(this.data.similar_cases.cases || []).length ||
-            !this.data.model_opinions || !(this.data.model_opinions.entries || []).length ||
+          const warnDoxy = (this.data.safety_warnings || []).find((w) => w.id === "warn_doxy");
+          const hasCarbonOpinion = (this.data.model_opinions?.entries || []).some((e) => e.id === "mo_carbon_v3");
+          const needsV3Backfill =
+            this.data.schema_version !== "3.1" ||
+            !hasCarbonOpinion ||
+            !this.data.proportional_analytics ||
+            !this.data.similar_cases ||
+            !(this.data.similar_cases.cases || []).length ||
+            (this.data.similar_cases.cases || []).length < 20 ||
+            !(this.data.similar_cases.fingerprint_dimensions || []).length ||
+            (this.data.references || []).length < 68 ||
+            !(this.data.references || [])[0]?.tier ||
+            (warnDoxy && String(warnDoxy.text || "").includes("بیهوشی")) ||
+            !this.data.model_opinions ||
+            !(this.data.model_opinions.entries || []).length ||
             !this.data.rescue_plan;
-          if (missingAny) {
+
+          if (needsV3Backfill) {
             try {
               const r = await fetch(`./${this.gh.dbPath}?t=${Date.now()}`, { cache: "no-store" });
               if (r.ok) {
                 const fresh = await r.json();
                 if (fresh) {
-                  if (!this.data.similar_cases || !(this.data.similar_cases.cases || []).length) {
-                    if (fresh.similar_cases) this.data.similar_cases = fresh.similar_cases;
+                  this.data.schema_version = fresh.schema_version || "3.1";
+                  if (!this.data.proportional_analytics && fresh.proportional_analytics) {
+                    this.data.proportional_analytics = fresh.proportional_analytics;
                   }
-                  if (!this.data.model_opinions || !(this.data.model_opinions.entries || []).length) {
-                    if (fresh.model_opinions) this.data.model_opinions = fresh.model_opinions;
+                  if (fresh.similar_cases) {
+                    if (!this.data.similar_cases || !(this.data.similar_cases.cases || []).length) {
+                      this.data.similar_cases = fresh.similar_cases;
+                    } else {
+                      this.data.similar_cases.fingerprint_dimensions =
+                        fresh.similar_cases.fingerprint_dimensions || this.data.similar_cases.fingerprint_dimensions;
+                      const freshCaseMap = new Map((fresh.similar_cases.cases || []).map((c) => [c.id, c]));
+                      for (const existingCase of this.data.similar_cases.cases) {
+                        const fc = freshCaseMap.get(existingCase.id);
+                        if (fc) {
+                          existingCase.sample_n = existingCase.sample_n ?? fc.sample_n;
+                          existingCase.study_type_fa = existingCase.study_type_fa || fc.study_type_fa;
+                          existingCase.recovery_days_clinical = existingCase.recovery_days_clinical ?? fc.recovery_days_clinical;
+                          existingCase.recovery_weeks_xray = existingCase.recovery_weeks_xray ?? fc.recovery_weeks_xray;
+                          existingCase.fingerprint = existingCase.fingerprint || fc.fingerprint;
+                        }
+                      }
+                      const localIds = new Set(this.data.similar_cases.cases.map((c) => c.id));
+                      for (const fc of fresh.similar_cases.cases || []) {
+                        if (!localIds.has(fc.id)) this.data.similar_cases.cases.push(fc);
+                      }
+                    }
+                  }
+                  if (Array.isArray(fresh.references)) {
+                    this.data.references = this.data.references || [];
+                    const freshRefMap = new Map(fresh.references.map((ref) => [ref.id, ref]));
+                    for (const existingRef of this.data.references) {
+                      const fr = freshRefMap.get(existingRef.id);
+                      if (fr) {
+                        existingRef.tier = existingRef.tier || fr.tier;
+                        existingRef.sample_fa = existingRef.sample_fa || fr.sample_fa;
+                        existingRef.note_fa = existingRef.note_fa || fr.note_fa;
+                        existingRef.pillar_short_fa = existingRef.pillar_short_fa || fr.pillar_short_fa;
+                      }
+                    }
+                    const localRefIds = new Set(this.data.references.map((ref) => ref.id));
+                    for (const fr of fresh.references) {
+                      if (!localRefIds.has(fr.id)) this.data.references.push(fr);
+                    }
+                  }
+                  if (Array.isArray(fresh.safety_warnings) && Array.isArray(this.data.safety_warnings)) {
+                    for (const fixId of ["warn_doxy", "warn_zoonosis"]) {
+                      const freshWarn = fresh.safety_warnings.find((w) => w.id === fixId);
+                      const localWarn = this.data.safety_warnings.find((w) => w.id === fixId);
+                      if (freshWarn && localWarn && (fixId === "warn_zoonosis" || String(localWarn.text || "").includes("بیهوشی"))) {
+                        localWarn.severity = freshWarn.severity;
+                        localWarn.title = freshWarn.title;
+                        localWarn.text = freshWarn.text;
+                      }
+                    }
+                  }
+                  if (fresh.model_opinions) {
+                    if (!this.data.model_opinions || !(this.data.model_opinions.entries || []).length) {
+                      this.data.model_opinions = fresh.model_opinions;
+                    } else {
+                      this.data.model_opinions.title_fa = fresh.model_opinions.title_fa || this.data.model_opinions.title_fa;
+                      this.data.model_opinions.subtitle_fa = fresh.model_opinions.subtitle_fa || this.data.model_opinions.subtitle_fa;
+                      const localEntryIds = new Set((this.data.model_opinions.entries || []).map((e) => e.id));
+                      for (const fe of (fresh.model_opinions.entries || []).slice().reverse()) {
+                        if (!localEntryIds.has(fe.id)) {
+                          this.data.model_opinions.entries.unshift(fe);
+                        }
+                      }
+                      this.data.model_opinions.consensus_matrix = this.data.model_opinions.consensus_matrix || [];
+                      const freshCmMap = new Map((fresh.model_opinions.consensus_matrix || []).map((m) => [m.id, m]));
+                      for (const row of this.data.model_opinions.consensus_matrix) {
+                        const fm = freshCmMap.get(row.id);
+                        if (fm) {
+                          row.carbon_view_fa = row.carbon_view_fa || fm.carbon_view_fa;
+                          row.status_label_fa = fm.status_label_fa || row.status_label_fa;
+                        }
+                      }
+                      const localCmIds = new Set(this.data.model_opinions.consensus_matrix.map((m) => m.id));
+                      for (const fm of fresh.model_opinions.consensus_matrix || []) {
+                        if (!localCmIds.has(fm.id)) this.data.model_opinions.consensus_matrix.push(fm);
+                      }
+                    }
                   }
                   if (!this.data.rescue_plan && fresh.rescue_plan) {
                     this.data.rescue_plan = fresh.rescue_plan;
                   }
+                  await this.persistState();
                 }
               }
             } catch (_) {}
@@ -475,7 +565,7 @@
 
     exportFullBackup() {
       const bundle = {
-        format: "qoli-medical-backup-v2",
+        format: "qoli-medical-backup-v3",
         exported_at: new Date().toISOString(),
         db: this.data,
         uploads: Array.from(this.uploads.values()).filter((u) => !u.syncedToGithub)
