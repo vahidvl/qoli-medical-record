@@ -637,7 +637,7 @@
       { id: "tl_6", x: 702, y: 72, w: 140, h: 52, t1: "۲۴ آذر (انشعاب)", t2: "کوآموکسی‌کلاو LA", c: "var(--purple)" },
       { id: "tl_7", x: 866, y: 16, w: 146, h: 52, t1: "۲۷–۲۸ آذر", t2: "ورم دست + Band=534", c: "var(--rose)" },
       { id: "tl_9", x: 866, y: 74, w: 146, h: 50, t1: "۳۰ آذر", t2: "ادرار کف‌دار + لغو BAL", c: "var(--amber)" },
-      { id: "tl_10", x: 866, y: 132, w: 146, h: 52, t1: "۳–۴ دی", t2: "خشکی پای عقب + ویزیت", c: "var(--emerald)" }
+      { id: "tl_10", x: 866, y: 132, w: 146, h: 52, t1: "۳ دی / پیگیری", t2: "خشکی پای عقب + ویزیت", c: "var(--emerald)" }
     ];
     const arrows = [
       "M124,98 L140,98", "M260,98 L276,98", "M400,98 L416,98", "M548,98 L564,98", "M686,98 L702,98",
@@ -746,7 +746,7 @@
         <div class="kpi-card warn">
           <div class="kpi-label">اسپات‌آن کرم ریه و UPC</div>
           <div class="kpi-val">۰ نوبت</div>
-          <div class="kpi-note">اولویت ۱ ویزیت ۴ دی (بدون بیهوشی)</div>
+          <div class="kpi-note">اولویت ۱ ویزیت پیش‌رو (بدون بیهوشی)</div>
         </div>
       </div>
     `;
@@ -852,7 +852,7 @@
       <div class="quick-nav-strip no-print">
         <button class="quick-nav-card" type="button" data-goto-tab="certainty">
           <div>
-            <div class="quick-nav-title">📐 شبیه‌ساز بیزین و قیاس‌های تناسبی ۴ دی</div>
+            <div class="quick-nav-title">📐 شبیه‌ساز بیزین و قیاس‌های تناسبی</div>
             <div class="quick-nav-sub">ورود نتایج ویزیت فردا ← محاسبه زنده قطعیت + دوز وزن‌محور</div>
           </div>
           <span class="chip chip-primary">باز کردن ←</span>
@@ -1367,7 +1367,7 @@
             </div>
             <h2 style="margin:0 0 6px;font-size:18px;font-weight:900;">📐 ممیزی کمّی پرونده و شبیه‌ساز تصمیم‌گیری بالینی قلی (تیله)</h2>
             <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.7;">
-              در این بخش، تمام اعداد خام آزمایش‌ها، دوز نسخه‌ها و منحنی رشد قلی از حالت توصیفی به <strong>نسبت‌های تناسبی دقیق، معادلات فیزیولوژیک و احتمالات پسین بیزین (Bayesian Posteriors)</strong> تبدیل شده‌اند تا ابهام بالینی به حداقل برسد. <em>تمام محاسبات صرفاً ابزار کمکی شواهد‌محور برای بررسی مشترک با دامپزشک معالج در ویزیت ۴ دی است.</em>
+              در این بخش، تمام اعداد خام آزمایش‌ها، دوز نسخه‌ها و منحنی رشد قلی از حالت توصیفی به <strong>نسبت‌های تناسبی دقیق، معادلات فیزیولوژیک و احتمالات پسین بیزین (Bayesian Posteriors)</strong> تبدیل شده‌اند تا ابهام بالینی به حداقل برسد. <em>تمام محاسبات صرفاً ابزار کمکی شواهد‌محور برای بررسی مشترک با دامپزشک معالج در ویزیت دامپزشکی است.</em>
             </p>
           </div>
         </div>
@@ -1377,7 +1377,7 @@
       <div class="card section-gap">
         <div class="card-header">
           <div>
-            <h2 class="card-title">🧮 ۱. شبیه‌ساز زنده بیزین — به‌روزرسانی احتمالات با جواب آزمایش‌های ۴ دی</h2>
+            <h2 class="card-title">🧮 ۱. شبیه‌ساز زنده بیزین — به‌روزرسانی احتمالات با جواب آزمایش‌های آتی</h2>
             <p class="card-sub">نتیجه هر کدام از ۶ تست غیرتهاجمی فردا را انتخاب کنید تا احتمال هر تشخیص بر اساس نسبت درست‌نمایی (Likelihood Ratio) مقالات مرجع به‌صورت آنی محاسبه شود.</p>
           </div>
           <div class="filter-row no-print">
@@ -1391,7 +1391,7 @@
         <div class="bayes-layout">
           <div class="bayes-controls">
             <div style="font-size:12.2px;font-weight:800;color:var(--primary);display:flex;justify-content:space-between;">
-              <span>ورودی نتایج ویزیت ۴ دی (صفر بیهوشی)</span>
+              <span>ورودی نتایج معاینه و آزمایش‌ها (صفر بیهوشی)</span>
               <span class="num">${activeTestCount} از ۶ تست وارد شده</span>
             </div>
             ${(be.tests || []).map((t) => {
@@ -1409,7 +1409,7 @@
           <div class="bayes-output-pane">
             <div class="bayes-verdict-banner">
               <div style="font-weight:800;font-size:13.8px;margin-bottom:4px;">
-                🎯 خروجی فعلی موتور بیزین (${activeTestCount === 0 ? "احتمالات پیشین قبل از ویزیت ۴ دی" : `احتمالات پسین با اعمال ${activeTestCount} تست`}):
+                🎯 خروجی فعلی موتور بیزین (${activeTestCount === 0 ? "احتمالات پیشین پیش از آزمایش‌های جدید" : `احتمالات پسین با اعمال ${activeTestCount} تست`}):
               </div>
               <div>• <strong>محور مزمن ۵ماهه ریه:</strong> صدرنشین = <strong>${esc(topLung?.short_fa || "")} (${topLung?.post}%)</strong></div>
               <div style="margin-top:2px;">• <strong>محور حاد اندام/کلیه/تب:</strong> صدرنشین = <strong>${esc(topAcute?.short_fa || "")} (${topAcute?.post}%)</strong></div>
@@ -1618,7 +1618,7 @@
       <div class="card section-gap">
         <div class="card-header">
           <div>
-            <h2 class="card-title">⚖️ ۷. مرجع محاسبه تناسبی دوز و آب‌رسانی بر اساس وزن دقیق ترازو در ویزیت ۴ دی</h2>
+            <h2 class="card-title">⚖️ ۷. مرجع محاسبه تناسبی دوز و آب‌رسانی بر اساس وزن دقیق ترازو</h2>
             <p class="card-sub">فردا پس از وزن‌کشی دقیق قلی در کلینیک، عدد ترازو را وارد کنید تا مقادیر مرجع متناسب با وزن روز برای مرور با دامپزشک معالج محاسبه شود.</p>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
@@ -1881,7 +1881,7 @@
       <div class="triage-alert-card">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
           <div>
-            <span class="chip chip-rose" style="margin-bottom:6px;">اولویت عملیاتی — ویزیت ۴ دی ۱۴۰۵</span>
+            <span class="chip chip-rose" style="margin-bottom:6px;">اولویت عملیاتی — ویزیت پیش‌رو</span>
             <h2>🚨 ${esc(triage.title || "")}</h2>
           </div>
           <span class="chip chip-emerald num">${totalCases} مطالعه همتا · مجموعاً N=${totalCatsN} گربه</span>
@@ -1893,7 +1893,7 @@
             <ul>${(triage.tonight_red_flags || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
           </div>
           <div class="triage-box action">
-            <h3>🩺 ۵ اولویت کلیدی ویزیت فردا (۴ دی — صفر بیهوشی)</h3>
+            <h3>🩺 ۵ اولویت کلیدی ویزیت پیش‌رو (صفر بیهوشی)</h3>
             <ul>${(triage.tomorrow_vet_top5 || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
           </div>
         </div>
@@ -2121,12 +2121,12 @@
               </tr>
               <tr>
                 <th scope="row">آزمایش تعیین‌کننده</th>
-                <td class="qoli-col"><strong>برنامه ۴ دی:</strong> بائرمن ۳ روزه + UA/UPC/SBP + SpO2 + عکس ساده پنجه + CBC کنترلی</td>
+                <td class="qoli-col"><strong>برنامه ویزیت پیش‌رو:</strong> بائرمن ۳ روزه + UA/UPC/SBP + SpO2 + عکس ساده پنجه + CBC کنترلی</td>
                 ${pinnedCases.map((c) => `<td>${esc(c.diagnostics_fa || "")}</td>`).join("")}
               </tr>
               <tr>
                 <th scope="row">پروتکل دارویی موفق</th>
-                <td class="qoli-col">در انتظار تایید دامپزشک معالج در ویزیت ۴ دی (منع مطلق NSAID و مروپنم تجربی)</td>
+                <td class="qoli-col">در انتظار تایید دامپزشک معالج در ویزیت پیش‌رو (منع مطلق NSAID و مروپنم تجربی)</td>
                 ${pinnedCases.map((c) => `<td><strong>${esc(c.protocol?.drugs || "")}</strong><div style="font-size:11.5px;color:var(--text-soft);margin-top:3px;">مدت: ${esc(c.protocol?.duration || "")}</div></td>`).join("")}
               </tr>
               <tr>
@@ -2257,7 +2257,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">📋 جدول مرجع مقایسه پروتکل‌های خط اول شواهد‌محور (۶ دسته تشخیصی)</h2>
-            <p class="card-sub">برای مرور سریع همراه با دامپزشک معالج در ویزیت ۴ دی — تنظیم دوز نهایی صرفاً بر عهده دامپزشک است.</p>
+            <p class="card-sub">برای مرور سریع همراه با دامپزشک معالج در ویزیت دامپزشکی — تنظیم دوز نهایی صرفاً بر عهده دامپزشک است.</p>
           </div>
         </div>
         <div class="table-wrap">
@@ -3416,7 +3416,7 @@
       <div class="card section-gap">
         <div class="card-header">
           <div>
-            <h3 class="card-title">✅ چک‌لیست اولویت‌دار ویزیت ۴ دی (${doneCnt} از ${checklist.length} — ${pct}%)</h3>
+            <h3 class="card-title">✅ چک‌لیست اولویت‌دار ویزیت دامپزشک (${doneCnt} از ${checklist.length} — ${pct}%)</h3>
             <div class="card-sub">تیک زدن هر مورد فوراً در دیتابیس مرورگر ذخیره و در گزارش پرینتی دامپزشک منعکس می‌شود.</div>
           </div>
           <button class="btn btn-sm btn-primary no-print" id="btn-add-rescue-check" type="button">+ افزودن مورد جدید</button>
@@ -3515,7 +3515,7 @@
         <div class="card-header">
           <div>
             <h3 class="card-title">📝 یادداشت‌های برنامه نجات و ویزیت (${notes.length})</h3>
-            <div class="card-sub">نتیجه ویزیت ۴ دی، پاسخ دامپزشک یا مشاهدات شبانه را اینجا ثبت کنید.</div>
+            <div class="card-sub">نتیجه ویزیت دامپزشک، پاسخ معاینه یا مشاهدات شبانه را اینجا ثبت کنید.</div>
           </div>
           <button class="btn btn-sm btn-primary no-print" id="btn-add-rescue-note" type="button">+ افزودن یادداشت</button>
         </div>
@@ -3583,7 +3583,7 @@
       `بحران حاد (${cr.date}): ۳ روز پس از Co-amoxiclav LA، ورم قرینه بافت نرم دو دست جلو (پَدها، ناخن‌ها و محل تزریق سالم)، تب تاییدشده، RR=${cr.rr_rest}، HR=${cr.hr_rest}. کاهش ورم پیش از دارو آغاز شد. ۳۰ آذر ادرار کف‌دار + مدفوع خشک؛ ۳ دی خشکی پای عقب.`,
       `آزمایش خون و شمارش مطلق (${l1?.date} → ${l2?.date}): HCT ${l1?.cbc?.HCT?.value}% → ${l2?.cbc?.HCT?.value}% | Band مطلق 135 → 534/µL (+296%, سقف 300) | Seg مطلق 8100 → 4094/µL (-49.5%) | لنفوسیت مطلق 3738/µL (نرمال، بدون لنفوپنی) | MCHC چاپی 13.1 جابه‌جایی تایپی 31.1 (واقعی 30.7) | TP 7.8, Alb 3.5, Glob 4.3 (A:G=0.81), ALT 82, Scr 1.6 | FIV/FeLV/Toxo منفی.`,
       `ممیزی کمّی: ۱) کم‌آبی خالص برای HCT=51.1% نیازمند افت ۵۱٫۸٪ حجم پلاسما است که با TP=7.8 رد می‌شود (ترکیب بلوغ سنی + هموکانسنتریشن خفیف + انقباض طحال یا هیپوکسی ریه ← تفکیک با SpO2). ۲) داکسی‌سیکلین دلفین (7.7 mg/kg q12h) سرفه را قطع کرد ولی طول دوره فقط ~۲۰٪ دوره ۳۵–۶۵ روزه مایکوپلاسما بود. ۳) هیچ اسپات‌آن کرم ریه (Profender/Advocate) مصرف نشده است.`,
-      `۶ اقدام پیشنهادی ویزیت ۴ دی (صفر بیهوشی): ۱) دمای رکتال + نبض فمورال و معاینه پای عقب ۲) آزمایش کامل ادرار (USG+رسوب+قند) + نسبت کمی UPC + فشار خون (SBP) ۳) SpO2 + تکرار کنترل‌شده CBC/HCT/TP و Scr/Alb پس از هیدراتاسیون ۴) رادیوگرافی ساده پنجه‌ها و پای عقب ۵) بائرمن ۳ روزه + فلوتاسیون پیش از Profender (روز ۰ و ۱۴) ۶) منع مطلق NSAID نزدیک دگزا (ISFM/AAFP 2024) و پرهیز از مروپنم تجربی.`
+      `۶ اقدام پیشنهادی ویزیت پیش‌رو (صفر بیهوشی): ۱) دمای رکتال + نبض فمورال و معاینه پای عقب ۲) آزمایش کامل ادرار (USG+رسوب+قند) + نسبت کمی UPC + فشار خون (SBP) ۳) SpO2 + تکرار کنترل‌شده CBC/HCT/TP و Scr/Alb پس از هیدراتاسیون ۴) رادیوگرافی ساده پنجه‌ها و پای عقب ۵) بائرمن ۳ روزه + فلوتاسیون پیش از Profender (روز ۰ و ۱۴) ۶) منع مطلق NSAID نزدیک دگزا (ISFM/AAFP 2024) و پرهیز از مروپنم تجربی.`
     ].join("\n\n");
   }
 
@@ -3864,7 +3864,7 @@
 
   function openNewLabModal() {
     openFormModal("ثبت نتیجه آزمایش جدید", [
-      { name: "title", label: "عنوان آزمایش", placeholder: "مثلاً CBC + ادرار ۴ دی", required: true },
+      { name: "title", label: "عنوان آزمایش", placeholder: "مثلاً CBC + آزمایش ادرار جدید", required: true },
       { name: "date", label: "تاریخ (شمسی)", value: new Date().toLocaleDateString("fa-IR"), required: true },
       { name: "clinic", label: "کلینیک / آزمایشگاه", value: "" },
       { name: "HCT", label: "HCT (%)", type: "number", step: "0.1" },
@@ -3938,7 +3938,7 @@
   function openUploadModal(tlItem) {
     openFormModal(`آپلود فایل برای: ${tlItem.title}`, [
       { name: "file", label: "انتخاب تصویر، PDF، فایل صوتی یا سند", type: "file", accept: "image/*,application/pdf,audio/*,.doc,.docx,.txt", required: true, full: true },
-      { name: "title", label: "عنوان فایل", placeholder: "مثلاً عکس پنجه‌ها / برگ آزمایش ۴ دی", required: true },
+      { name: "title", label: "عنوان فایل", placeholder: "مثلاً عکس پنجه‌ها / برگ آزمایش جدید", required: true },
       { name: "category", label: "نوع فایل", type: "select", value: "radiograph", options: [
         { value: "radiograph", label: "رادیوگرافی / تصویر بالینی (اضافه به مقایسه‌گر)" },
         { value: "lab", label: "برگه آزمایش" },
