@@ -193,7 +193,8 @@ const VALID_SECTIONS = new Set([
   "media", "timeline", "data_cloud", "attention_gap",
   "lung_differentials", "paw_differentials", "roadmap_phases",
   "safety_warnings", "references", "clinical_notes", "similar_cases",
-  "model_opinions", "rescue_plan", "proportional_analytics"
+  "model_opinions", "rescue_plan", "proportional_analytics",
+  "treatment_protocols"
 ]);
 
 const RESOURCES = [

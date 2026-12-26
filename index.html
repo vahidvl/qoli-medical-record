@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=20261225-v31">
+  <link rel="stylesheet" href="assets/styles.css?v=20261226-v32">
 </head>
 <body>
   <a href="#app-main" class="skip-link visually-hidden">پرش به محتوای اصلی پرونده</a>
@@ -85,6 +85,11 @@
             <span class="tab-ico" aria-hidden="true">🚑</span>
             <span>برنامه نجات ۴ دی</span>
           </button>
+          <button class="tab-btn" role="tab" id="tabbtn-treatment" data-tab="treatment" aria-selected="false" tabindex="-1" type="button">
+            <span class="tab-ico" aria-hidden="true">💊</span>
+            <span>پروتکل درمان قطعی</span>
+            <span class="tab-count num" id="tab-cnt-treatment">6</span>
+          </button>
           <button class="tab-btn" role="tab" id="tabbtn-timeline" data-tab="timeline" aria-selected="false" tabindex="-1" type="button">
             <span class="tab-ico" aria-hidden="true">🕒</span>
             <span>تایم‌لاین</span>
@@ -123,6 +128,7 @@
     <section class="tab-panel" id="tab-cases" role="tabpanel" aria-labelledby="tabbtn-cases" hidden></section>
     <section class="tab-panel" id="tab-analysis" role="tabpanel" aria-labelledby="tabbtn-analysis" hidden></section>
     <section class="tab-panel" id="tab-rescue" role="tabpanel" aria-labelledby="tabbtn-rescue" hidden></section>
+    <section class="tab-panel" id="tab-treatment" role="tabpanel" aria-labelledby="tabbtn-treatment" hidden></section>
     <section class="tab-panel" id="tab-timeline" role="tabpanel" aria-labelledby="tabbtn-timeline" hidden></section>
     <section class="tab-panel" id="tab-datacloud" role="tabpanel" aria-labelledby="tabbtn-datacloud" hidden></section>
     <section class="tab-panel" id="tab-models" role="tabpanel" aria-labelledby="tabbtn-models" hidden></section>
@@ -222,7 +228,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/db.js?v=20261225-v31"></script>
-  <script src="assets/app.js?v=20261225-v31"></script>
+  <script src="assets/db.js?v=20261226-v32"></script>
+  <script src="assets/app.js?v=20261226-v32"></script>
 </body>
 </html>

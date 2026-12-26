@@ -210,7 +210,9 @@
             (warnDoxy && String(warnDoxy.text || "").includes("بیهوشی")) ||
             !this.data.model_opinions ||
             !(this.data.model_opinions.entries || []).length ||
-            !this.data.rescue_plan;
+            !this.data.rescue_plan ||
+            !this.data.treatment_protocols ||
+            !(this.data.treatment_protocols.protocols || []).length;
 
           if (needsV3Backfill) {
             try {
@@ -302,6 +304,9 @@
                   }
                   if (!this.data.rescue_plan && fresh.rescue_plan) {
                     this.data.rescue_plan = fresh.rescue_plan;
+                  }
+                  if ((!this.data.treatment_protocols || !(this.data.treatment_protocols.protocols || []).length) && fresh.treatment_protocols) {
+                    this.data.treatment_protocols = fresh.treatment_protocols;
                   }
                   await this.persistState();
                 }

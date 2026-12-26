@@ -40,6 +40,9 @@
     modelFilter: "all",
     modelSearch: "",
     openModelIds: new Set(["mo_carbon_v3", "mo_neon_v1"]),
+    tpAvailFilter: "all",
+    tpSearch: "",
+    openProtocolIds: new Set(["tp_lungworm", "tp_mycoplasma"]),
     lb: { items: [], idx: 0, zoomIdx: 0, invert: false, hiContrast: false }
   };
 
@@ -318,6 +321,10 @@
       const distinctModels = new Set((db.model_opinions?.entries || []).map((e) => e.model_name).filter(Boolean)).size;
       cntModelsEl.textContent = String(distinctModels || 3);
     }
+    const cntTpEl = document.getElementById("tab-cnt-treatment");
+    if (cntTpEl) {
+      cntTpEl.textContent = String((db.treatment_protocols?.protocols || []).length);
+    }
 
     document.getElementById("header-chips").innerHTML = `
       <span class="chip chip-primary">${esc(p.sex)} · ${esc(p.age)}</span>
@@ -385,6 +392,18 @@
         hits.push({ tab: "timeline", tlId: t.id, cat: `🕒 تایم‌لاین (${t.date})`, title: t.title, sub: t.analysis || "" });
       }
     }
+    for (const p of (db.treatment_protocols?.protocols || [])) {
+      const pHay = `${p.diagnosis_fa} ${p.entry_gate_fa} ${p.status_label_fa}`.toLowerCase();
+      if (pHay.includes(q)) {
+        hits.push({ tab: "treatment", tpId: p.id, cat: `💊 پروتکل درمان (اولویت ${p.priority})`, title: p.diagnosis_fa, sub: p.cure_rate_fa });
+      }
+      for (const dr of (p.drugs || [])) {
+        const dHay = `${dr.generic_name} ${dr.brands_fa} ${dr.role_fa} ${dr.sourcing_tip_fa}`.toLowerCase();
+        if (dHay.includes(q)) {
+          hits.push({ tab: "treatment", tpId: p.id, cat: `💊 دارو (${dr.availability_label_fa})`, title: dr.generic_name, sub: `${dr.brands_fa} — ${p.diagnosis_fa}` });
+        }
+      }
+    }
     for (const r of (db.references || [])) {
       const hay = `${r.title} ${r.publisher} ${r.pillar_short_fa || ""} ${r.note_fa || ""}`.toLowerCase();
       if (hay.includes(q)) {
@@ -392,7 +411,7 @@
       }
     }
 
-    const topHits = hits.slice(0, 10);
+    const topHits = hits.slice(0, 12);
     if (!topHits.length) {
       resEl.innerHTML = `<div style="padding:10px 12px;font-size:12px;color:var(--text-soft);">موردی برای «${esc(rawQuery)}» یافت نشد.</div>`;
       resEl.hidden = false;
@@ -412,6 +431,17 @@
       btn.onclick = () => {
         const h = topHits[Number(btn.dataset.gsIdx)];
         resEl.hidden = true;
+        if (h.tpId) {
+          state.tpAvailFilter = "all";
+          state.tpSearch = "";
+          state.openProtocolIds.add(h.tpId);
+          renderTreatmentProtocols();
+          switchTab("treatment");
+          setTimeout(() => {
+            document.querySelector(`[data-tp-card="${h.tpId}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 80);
+          return;
+        }
         if (h.caseId) {
           state.caseCatFilter = "all";
           state.caseSearch = "";
@@ -3702,6 +3732,35 @@
           </table>
         </section>
 
+        ${db.treatment_protocols ? (() => {
+          const tp = db.treatment_protocols;
+          const ar = tp.active_recommendation || {};
+          const wKg = Number(tp.weight_kg) || 3.25;
+          const activeProt = (tp.protocols || []).find((x) => x.id === ar.protocol_id) || (tp.protocols || [])[0];
+          const primaryDrugs = (activeProt?.drugs || []).filter((dr) => dr.is_primary);
+          return `
+        <section class="report-sec">
+          <h3>💊 پروتکل درمان قطعی فعال و داروهای اولویت‌دار (وزن مبنا: ${wKg} kg)</h3>
+          <div class="report-box">
+            <div><strong>${esc(ar.headline_fa || "")}</strong></div>
+            <div style="margin-top:4px;">${esc(ar.rationale_fa || "")}</div>
+            ${primaryDrugs.length ? `
+              <table style="margin-top:8px;">
+                <thead><tr><th>داروی ژنریک</th><th>اسامی تجاری / ایران</th><th>دوز محاسبه‌شده (${wKg} kg)</th><th>موجودی</th></tr></thead>
+                <tbody>
+                  ${primaryDrugs.map((dr) => {
+                    const mn = dr.dose_min_mg_kg != null ? +(Number(dr.dose_min_mg_kg) * wKg).toFixed(1) : null;
+                    const mx = dr.dose_max_mg_kg != null ? +(Number(dr.dose_max_mg_kg) * wKg).toFixed(1) : null;
+                    const dStr = mn != null ? (mx != null && mx !== mn ? `${mn} – ${mx} mg` : `${mn} mg`) : "طبق برچسب";
+                    return `<tr><td class="ltr"><strong>${esc(dr.generic_name)}</strong></td><td>${esc(dr.brands_fa)}</td><td class="ltr num">${esc(dStr)}</td><td>${esc(dr.availability_label_fa)}</td></tr>`;
+                  }).join("")}
+                </tbody>
+              </table>` : ""}
+            ${(ar.hard_blocks_fa || []).length ? `<div style="margin-top:8px;color:#9f1239;"><strong>خط قرمزهای ایمنی:</strong> ${ar.hard_blocks_fa.map((b) => esc(b)).join(" | ")}</div>` : ""}
+          </div>
+        </section>`;
+        })() : ""}
+
         <div class="report-footer">
           <span>تهیه‌شده از سامانه پرونده پزشکی پویا و تصمیم‌یار بالینی — قلی (تیله)</span>
           <span>مبتنی بر ${(db.similar_cases?.cases || []).length} مطالعه بالینی همتا (N=${(db.similar_cases?.cases || []).reduce((acc, c) => acc + (Number(c.sample_n) || 1), 0)}) و ${(db.references || []).length} منبع معتبر EBVM</span>
@@ -4178,6 +4237,579 @@
     });
   }
 
+  /* ==================== TAB 10: DEFINITIVE TREATMENT PROTOCOLS ==================== */
+  function calcDoseRange(drug, kg) {
+    const w = Number(kg);
+    if (!w || w <= 0 || drug.dose_min_mg_kg == null || drug.dose_min_mg_kg === "") return "طبق برچسب / وزن";
+    const mn = +(Number(drug.dose_min_mg_kg) * w).toFixed(1);
+    const mx = (drug.dose_max_mg_kg != null && drug.dose_max_mg_kg !== "") ? +(Number(drug.dose_max_mg_kg) * w).toFixed(1) : mn;
+    const unit = (drug.dose_unit || "mg/kg").split("/")[0] || "mg";
+    return mn !== mx ? `${mn} – ${mx} ${unit}` : `${mn} ${unit}`;
+  }
+
+  function renderTreatmentProtocols() {
+    const container = document.getElementById("tab-treatment");
+    if (!container) return;
+    const db = D();
+    const tp = db.treatment_protocols;
+    if (!tp) {
+      container.innerHTML = `<div class="card"><p style="color:var(--text-soft);">بخش پروتکل درمان قطعی هنوز در دیتابیس ثبت نشده است.</p></div>`;
+      return;
+    }
+
+    const protocols = (tp.protocols || []).slice().sort((a, b) => (Number(a.priority) || 99) - (Number(b.priority) || 99));
+    const ar = tp.active_recommendation || {};
+    const wKg = Number(tp.weight_kg) || Number(state.calcWeightKg) || 3.25;
+    const totalDrugs = protocols.reduce((acc, p) => acc + (p.drugs || []).length, 0);
+    const localDrugs = protocols.reduce((acc, p) => acc + (p.drugs || []).filter((d) => d.availability_level === "high_local").length, 0);
+    const q = (state.tpSearch || "").trim().toLowerCase();
+    const availFilter = state.tpAvailFilter || "all";
+
+    const STATUS_LABELS = {
+      active: "پیشنهاد فعال",
+      standby: "آماده‌باش (خط دوم)",
+      conditional: "مشروط به تست/یافته",
+      started: "شروع‌شده",
+      stopped: "متوقف‌شده"
+    };
+
+    const filteredProtocols = protocols.map((p) => {
+      const pMatch = !q || `${p.diagnosis_fa} ${p.entry_gate_fa} ${p.evidence_fa} ${p.status_label_fa}`.toLowerCase().includes(q);
+      const drugs = (p.drugs || []).filter((dr) => {
+        if (availFilter !== "all" && dr.availability_level !== availFilter) return false;
+        if (!q) return true;
+        if (pMatch) return true;
+        return `${dr.generic_name} ${dr.brands_fa} ${dr.role_fa} ${dr.sourcing_tip_fa} ${dr.caution_fa}`.toLowerCase().includes(q);
+      });
+      const show = (availFilter === "all" && (!q || pMatch || drugs.length > 0)) || drugs.length > 0;
+      return { protocol: p, visibleDrugs: drugs, show };
+    }).filter((x) => x.show);
+
+    const activeProtObj = protocols.find((p) => p.id === ar.protocol_id);
+    const sourcing = tp.sourcing_channels || [];
+
+    container.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">💊 ${esc(tp.title_fa)}</h2>
+            <div class="card-sub">${esc(tp.subtitle_fa)} · لوکیشن هدف: <strong>${esc(tp.location_fa || "فومن / رشت / ایران")}</strong></div>
+          </div>
+          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="btn-tp-edit-active" type="button">✏️ ویرایش پیشنهاد فعال</button>
+            <button class="btn btn-primary btn-sm" id="btn-tp-add-protocol" type="button">+ افزودن پروتکل جدید</button>
+          </div>
+        </div>
+        <div class="kpi-grid" style="margin-top:8px;">
+          <div class="kpi-card" style="border-top-color:var(--emerald);">
+            <div class="kpi-label">تعداد پروتکل‌ها</div>
+            <div class="kpi-value num">${protocols.length}</div>
+            <div class="kpi-sub">مرتب‌شده بر اساس اولویت بیزی</div>
+          </div>
+          <div class="kpi-card" style="border-top-color:var(--blue);">
+            <div class="kpi-label">داروهای ثبت‌شده</div>
+            <div class="kpi-value num">${totalDrugs}</div>
+            <div class="kpi-sub">با برندهای ایران و جهان</div>
+          </div>
+          <div class="kpi-card" style="border-top-color:var(--primary);">
+            <div class="kpi-label">دسترسی فوری فومن/رشت</div>
+            <div class="kpi-value num">${localDrugs}</div>
+            <div class="kpi-sub">از ${totalDrugs} داروی لیست‌شده</div>
+          </div>
+          <div class="kpi-card" style="border-top-color:var(--amber);">
+            <div class="kpi-label">وزن مبنای دوز</div>
+            <div class="kpi-value num ltr">${wKg} kg</div>
+            <div class="kpi-sub">قابل تغییر و ذخیره زنده</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:12.2px;color:var(--text-soft);">${esc(tp.disclaimer_fa || "")}</div>
+      </div>
+
+      <div class="tp-hero">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;">
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">
+              <span class="badge badge-emerald">⭐ پیشنهاد فعال</span>
+              ${activeProtObj ? `<span class="badge badge-primary">اولویت ${esc(activeProtObj.priority)} · احتمال ${esc(activeProtObj.probability_pct)}%</span>` : ""}
+            </div>
+            <h3 style="margin:0 0 6px;font-size:16px;font-weight:800;color:var(--text);">${esc(ar.headline_fa || "پیشنهاد فعالی انتخاب نشده")}</h3>
+            <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.7;">${esc(ar.rationale_fa || "")}</p>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:12px;margin-top:12px;">
+          <div class="report-box" style="background:var(--surface);">
+            <strong style="display:block;margin-bottom:6px;">🧭 گام‌های اجرایی پیشنهاد فعال:</strong>
+            <ol class="tp-hero-steps">
+              ${(ar.immediate_steps_fa || []).map((st) => `<li>${esc(st)}</li>`).join("")}
+            </ol>
+          </div>
+          <div class="tp-hero-blocks">
+            <strong style="color:var(--rose);">🛑 خط قرمزهای قطعی ایمنی:</strong>
+            <ul>
+              ${(ar.hard_blocks_fa || []).map((hb) => `<li>${esc(hb)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tp-weight-bar no-print">
+          <div class="tp-weight-group">
+            <label for="inp-tp-weight" style="font-size:12.8px;font-weight:800;color:var(--text);">⚖️ وزن قلی (kg) برای محاسبه دوز:</label>
+            <input class="input tp-weight-inp ltr" id="inp-tp-weight" type="number" step="0.05" min="0.5" max="15" value="${esc(wKg)}">
+            ${[3.0, 3.25, 3.5, 4.0].map((v) => `<button class="btn btn-xs ${Math.abs(wKg - v) < 0.01 ? "btn-primary" : ""}" type="button" data-tp-preset-w="${v}">${v}</button>`).join("")}
+            <button class="btn btn-sm btn-soft" id="btn-tp-save-weight" type="button">💾 ذخیره وزن</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="btn-tp-expand-all" type="button">باز کردن همه</button>
+            <button class="btn btn-sm" id="btn-tp-collapse-all" type="button">بستن همه</button>
+          </div>
+        </div>
+
+        <div class="model-toolbar no-print">
+          <div class="filter-row" style="margin:0;">
+            <button class="filter-pill ${availFilter === "all" ? "active" : ""}" type="button" data-tp-avail="all">همه دسترسی‌ها (${totalDrugs})</button>
+            <button class="filter-pill ${availFilter === "high_local" ? "active" : ""}" type="button" data-tp-avail="high_local">🟢 فومن / رشت</button>
+            <button class="filter-pill ${availFilter === "rasht_online" ? "active" : ""}" type="button" data-tp-avail="rasht_online">🔵 رشت / آنلاین ایران</button>
+            <button class="filter-pill ${availFilter === "limited_import" ? "active" : ""}" type="button" data-tp-avail="limited_import">🟠 وارداتی محدود</button>
+            <button class="filter-pill ${availFilter === "tehran_special" ? "active" : ""}" type="button" data-tp-avail="tehran_special">🟣 تهران / تخصصی</button>
+          </div>
+          <input class="input case-search" id="inp-tp-search" type="search" placeholder="جستجو در نام دارو، برند ایرانی، تشخیص..." value="${esc(state.tpSearch)}">
+        </div>
+
+        <div>
+          ${filteredProtocols.map(({ protocol: p, visibleDrugs }) => {
+            const isOpen = state.openProtocolIds.has(p.id);
+            const isActiveRec = ar.protocol_id === p.id;
+            const badgeCls = isActiveRec || p.status === "active"
+              ? "badge-emerald"
+              : p.status === "standby"
+                ? "badge-blue"
+                : p.status === "started"
+                  ? "badge-primary"
+                  : p.status === "stopped"
+                    ? "badge-rose"
+                    : "badge-amber";
+            return `
+              <article class="tp-card status-${esc(p.status || "conditional")} ${isActiveRec ? "is-active" : ""} ${isOpen ? "open" : ""}" data-tp-card="${esc(p.id)}">
+                <button class="tp-card-head" type="button" data-tp-toggle="${esc(p.id)}">
+                  <div style="display:flex;align-items:flex-start;gap:10px;min-width:0;flex:1;">
+                    <span class="tp-rank num">${esc(p.priority)}</span>
+                    <div style="min-width:0;">
+                      <div style="font-size:14.5px;font-weight:800;color:var(--text);">
+                        ${isActiveRec ? "⭐ " : ""}${esc(p.diagnosis_fa)}
+                      </div>
+                      <div style="font-size:12px;color:var(--text-soft);margin-top:3px;">
+                        ${esc(p.duration_fa || "")}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="case-badges">
+                    <span class="badge badge-primary num">احتمال ${esc(p.probability_pct)}%</span>
+                    <span class="badge badge-emerald">${esc(p.cure_rate_fa || "")}</span>
+                    <span class="badge ${badgeCls}">${esc(p.status_label_fa || STATUS_LABELS[p.status] || p.status)}</span>
+                    <span class="tp-arrow" style="font-size:14px;color:var(--text-soft);">${isOpen ? "▴" : "▾"}</span>
+                  </div>
+                </button>
+                <div class="tp-card-body">
+                  <div class="tp-actions-bar no-print">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                      ${!isActiveRec
+                        ? `<button class="btn btn-xs btn-primary" type="button" data-tp-set-active="${esc(p.id)}">⭐ تنظیم به عنوان پیشنهاد فعال</button>`
+                        : `<span class="badge badge-emerald">✓ این پروتکل هم‌اکنون پیشنهاد فعال است</span>`}
+                      <select class="select" style="font-size:12px;padding:4px 8px;width:auto;" data-tp-status="${esc(p.id)}" aria-label="وضعیت پروتکل">
+                        ${Object.entries(STATUS_LABELS).map(([val, lbl]) => `<option value="${val}" ${p.status === val ? "selected" : ""}>${esc(lbl)}</option>`).join("")}
+                      </select>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button class="btn btn-xs btn-soft" type="button" data-tp-add-drug="${esc(p.id)}">+ افزودن دارو</button>
+                      <button class="btn btn-xs" type="button" data-tp-edit="${esc(p.id)}">✏️ ویرایش پروتکل</button>
+                      <button class="btn btn-xs btn-danger" type="button" data-tp-del="${esc(p.id)}">🗑️ حذف</button>
+                    </div>
+                  </div>
+
+                  <div class="tp-meta-grid">
+                    <div class="tp-meta-box"><strong>🚪 گیت ورود / پیش‌نیاز تشخیصی</strong>${esc(p.entry_gate_fa || "—")}</div>
+                    <div class="tp-meta-box"><strong>⏱️ مدت و برنامه پایش</strong>${esc(p.monitoring_fa || "—")}</div>
+                    <div class="tp-meta-box"><strong>🔀 شرط تغییر مسیر درمانی</strong>${esc(p.switch_rule_fa || "—")}</div>
+                  </div>
+
+                  ${p.evidence_fa ? `<div style="margin-top:8px;font-size:11.8px;color:var(--text-soft);"><strong>📚 مبنای شواهد:</strong> ${esc(p.evidence_fa)}</div>` : ""}
+
+                  <div class="tp-drug-grid">
+                    ${visibleDrugs.map((dr) => `
+                      <div class="tp-drug-card ${dr.is_primary ? "is-primary" : ""}">
+                        <div class="tp-drug-head">
+                          <div style="min-width:0;flex:1;">
+                            <div class="tp-drug-name ltr" dir="ltr">${dr.is_primary ? "★ " : ""}${esc(dr.generic_name)}</div>
+                            <div style="font-size:11.8px;color:var(--text-soft);margin-top:2px;">${esc(dr.role_fa || "")}</div>
+                          </div>
+                          <span class="tp-avail-badge tp-avail-${esc(dr.availability_level || "high_local")}">${esc(dr.availability_label_fa || dr.availability_level)}</span>
+                        </div>
+                        <div class="tp-dose-pill ltr" dir="ltr">💊 ${esc(calcDoseRange(dr, wKg))} @ ${esc(wKg)} kg</div>
+                        <div style="font-size:12.3px;color:var(--text);"><strong>اسامی تجاری / ایران:</strong> ${esc(dr.brands_fa || "—")}</div>
+                        <div style="font-size:12.2px;color:var(--text-muted);"><strong>دوز و ریتم:</strong> ${esc(dr.dose_schedule_fa || "—")}</div>
+                        ${dr.practical_pack_fa ? `<div style="font-size:12px;color:var(--text-muted);"><strong>شکل عملی مصرف:</strong> ${esc(dr.practical_pack_fa)}</div>` : ""}
+                        ${dr.sourcing_tip_fa ? `<div style="font-size:12px;color:var(--primary);font-weight:600;"><strong>📍 محل تأمین:</strong> ${esc(dr.sourcing_tip_fa)}</div>` : ""}
+                        ${dr.caution_fa ? `<div class="tp-drug-caution">⚠️ ${esc(dr.caution_fa)}</div>` : ""}
+                        <div class="no-print" style="display:flex;gap:6px;justify-content:flex-end;margin-top:auto;padding-top:4px;">
+                          <button class="btn btn-xs" type="button" data-tp-edit-drug="${esc(p.id)}::${esc(dr.id)}">✏️ ویرایش</button>
+                          <button class="btn btn-xs btn-danger" type="button" data-tp-del-drug="${esc(p.id)}::${esc(dr.id)}">حذف</button>
+                        </div>
+                      </div>
+                    `).join("") || `<div class="report-box" style="grid-column:1/-1;">دارویی مطابق فیلتر فعلی در این پروتکل نیست.</div>`}
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("") || `<div class="report-box" style="margin-top:10px;">پروتکلی با این فیلتر یافت نشد.</div>`}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">📍 مسیر تأمین دارو و آزمایش در فومن، رشت و ایران (${sourcing.length})</h3>
+            <div class="card-sub">می‌توانید شماره تلفن یا آدرس داروخانه‌ها و کلینیک‌های مورداعتماد خودتان را اینجا اضافه و ذخیره کنید.</div>
+          </div>
+          <button class="btn btn-sm btn-primary no-print" id="btn-tp-add-source" type="button">+ افزودن مرکز / داروخانه</button>
+        </div>
+        <div class="tp-sourcing-grid">
+          ${sourcing.map((sc) => `
+            <div class="tp-sourcing-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                <strong style="font-size:13.8px;color:var(--text);">${esc(sc.title_fa)}</strong>
+                <span class="badge badge-blue">${esc(sc.city_fa || "")}</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-soft);font-weight:700;">${esc(sc.scope_fa || "")}</div>
+              <div style="font-size:12.4px;color:var(--text);line-height:1.65;">${esc(sc.items_fa || "")}</div>
+              ${sc.contact_note_fa ? `<div style="font-size:12px;color:var(--text-muted);margin-top:auto;padding-top:4px;border-top:1px dashed var(--border);">💡 ${esc(sc.contact_note_fa)}</div>` : ""}
+              <div class="no-print" style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px;">
+                <button class="btn btn-xs" type="button" data-tp-edit-src="${esc(sc.id)}">✏️ ویرایش</button>
+                <button class="btn btn-xs btn-danger" type="button" data-tp-del-src="${esc(sc.id)}">حذف</button>
+              </div>
+            </div>
+          `).join("") || `<div class="report-box">هنوز مرکزی ثبت نشده است.</div>`}
+        </div>
+      </div>
+    `;
+
+    // Bind events
+    document.getElementById("btn-tp-edit-active").onclick = () => openActiveRecModal();
+    document.getElementById("btn-tp-add-protocol").onclick = () => openProtocolModal(null);
+    document.getElementById("btn-tp-add-source").onclick = () => openSourcingModal(null);
+
+    const wInp = document.getElementById("inp-tp-weight");
+    const applyLiveWeight = (val) => {
+      const n = Number(val);
+      if (!n || n <= 0) return;
+      D().treatment_protocols.weight_kg = n;
+      state.calcWeightKg = n;
+      renderTreatmentProtocols();
+    };
+    if (wInp) {
+      wInp.addEventListener("change", (e) => applyLiveWeight(e.target.value));
+    }
+    document.querySelectorAll("[data-tp-preset-w]").forEach((btn) => {
+      btn.onclick = () => applyLiveWeight(btn.dataset.tpPresetW);
+    });
+    document.getElementById("btn-tp-save-weight").onclick = async () => {
+      const n = Number(document.getElementById("inp-tp-weight")?.value) || wKg;
+      D().treatment_protocols.weight_kg = n;
+      state.calcWeightKg = n;
+      await dbm.commitLocal("tp_weight_updated");
+      renderTreatmentProtocols();
+      renderReport();
+      toast(`وزن مبنای دوز (${n} kg) ذخیره شد.`);
+    };
+
+    document.querySelectorAll("[data-tp-avail]").forEach((btn) => {
+      btn.onclick = () => {
+        state.tpAvailFilter = btn.dataset.tpAvail;
+        renderTreatmentProtocols();
+      };
+    });
+    const srch = document.getElementById("inp-tp-search");
+    if (srch) {
+      srch.oninput = (e) => {
+        state.tpSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        renderTreatmentProtocols();
+        const r = document.getElementById("inp-tp-search");
+        if (r) {
+          r.focus();
+          try { r.setSelectionRange(pos, pos); } catch (_) {}
+        }
+      };
+    }
+
+    document.getElementById("btn-tp-expand-all").onclick = () => {
+      filteredProtocols.forEach(({ protocol }) => state.openProtocolIds.add(protocol.id));
+      renderTreatmentProtocols();
+    };
+    document.getElementById("btn-tp-collapse-all").onclick = () => {
+      state.openProtocolIds.clear();
+      renderTreatmentProtocols();
+    };
+
+    document.querySelectorAll("[data-tp-toggle]").forEach((btn) => {
+      btn.onclick = () => {
+        const id = btn.dataset.tpToggle;
+        if (state.openProtocolIds.has(id)) state.openProtocolIds.delete(id);
+        else state.openProtocolIds.add(id);
+        btn.closest(".tp-card").classList.toggle("open");
+        const arr = btn.querySelector(".tp-arrow");
+        if (arr) arr.textContent = state.openProtocolIds.has(id) ? "▴" : "▾";
+      };
+    });
+
+    document.querySelectorAll("[data-tp-set-active]").forEach((btn) => {
+      btn.onclick = async () => {
+        const pid = btn.dataset.tpSetActive;
+        const target = (D().treatment_protocols.protocols || []).find((x) => x.id === pid);
+        if (!target) return;
+        D().treatment_protocols.active_recommendation.protocol_id = pid;
+        D().treatment_protocols.active_recommendation.headline_fa =
+          `پیشنهاد فعال (اولویت ${target.priority}): ${target.diagnosis_fa}`;
+        target.status = "active";
+        target.status_label_fa = "پیشنهاد فعال";
+        state.openProtocolIds.add(pid);
+        await dbm.commitLocal("tp_active_changed");
+        renderTreatmentProtocols();
+        renderReport();
+        toast("پیشنهاد فعال به‌روزرسانی شد.");
+      };
+    });
+
+    document.querySelectorAll("[data-tp-status]").forEach((sel) => {
+      sel.onchange = async (e) => {
+        const target = (D().treatment_protocols.protocols || []).find((x) => x.id === sel.dataset.tpStatus);
+        if (!target) return;
+        target.status = e.target.value;
+        target.status_label_fa = STATUS_LABELS[e.target.value] || e.target.value;
+        await dbm.commitLocal("tp_status_changed");
+        renderTreatmentProtocols();
+        renderReport();
+        toast("وضعیت پروتکل ذخیره شد.");
+      };
+    });
+
+    document.querySelectorAll("[data-tp-edit]").forEach((btn) => {
+      btn.onclick = () => {
+        const p = (D().treatment_protocols.protocols || []).find((x) => x.id === btn.dataset.tpEdit);
+        if (p) openProtocolModal(p);
+      };
+    });
+    document.querySelectorAll("[data-tp-del]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (!confirm("این پروتکل و داروهای داخلش حذف شود؟")) return;
+        const pid = btn.dataset.tpDel;
+        D().treatment_protocols.protocols = D().treatment_protocols.protocols.filter((x) => x.id !== pid);
+        if (D().treatment_protocols.active_recommendation?.protocol_id === pid) {
+          D().treatment_protocols.active_recommendation.protocol_id = D().treatment_protocols.protocols[0]?.id || "";
+        }
+        await dbm.commitLocal("tp_protocol_deleted");
+        renderHeader();
+        renderTreatmentProtocols();
+        renderReport();
+        toast("پروتکل حذف شد.");
+      };
+    });
+
+    document.querySelectorAll("[data-tp-add-drug]").forEach((btn) => {
+      btn.onclick = () => openProtocolDrugModal(btn.dataset.tpAddDrug, null);
+    });
+    document.querySelectorAll("[data-tp-edit-drug]").forEach((btn) => {
+      btn.onclick = () => {
+        const [pid, did] = btn.dataset.tpEditDrug.split("::");
+        const p = (D().treatment_protocols.protocols || []).find((x) => x.id === pid);
+        const dr = (p?.drugs || []).find((x) => x.id === did);
+        if (p && dr) openProtocolDrugModal(pid, dr);
+      };
+    });
+    document.querySelectorAll("[data-tp-del-drug]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (!confirm("این دارو از پروتکل حذف شود؟")) return;
+        const [pid, did] = btn.dataset.tpDelDrug.split("::");
+        const p = (D().treatment_protocols.protocols || []).find((x) => x.id === pid);
+        if (!p) return;
+        p.drugs = (p.drugs || []).filter((x) => x.id !== did);
+        await dbm.commitLocal("tp_drug_deleted");
+        renderTreatmentProtocols();
+        renderReport();
+        toast("دارو حذف شد.");
+      };
+    });
+
+    document.querySelectorAll("[data-tp-edit-src]").forEach((btn) => {
+      btn.onclick = () => {
+        const sc = (D().treatment_protocols.sourcing_channels || []).find((x) => x.id === btn.dataset.tpEditSrc);
+        if (sc) openSourcingModal(sc);
+      };
+    });
+    document.querySelectorAll("[data-tp-del-src]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (!confirm("این مرکز تأمین حذف شود؟")) return;
+        D().treatment_protocols.sourcing_channels = (D().treatment_protocols.sourcing_channels || []).filter((x) => x.id !== btn.dataset.tpDelSrc);
+        await dbm.commitLocal("tp_source_deleted");
+        renderTreatmentProtocols();
+        toast("مرکز تأمین حذف شد.");
+      };
+    });
+  }
+
+  function openActiveRecModal() {
+    const tp = D().treatment_protocols;
+    const ar = tp.active_recommendation || {};
+    const opts = (tp.protocols || []).map((p) => ({ value: p.id, label: `اولویت ${p.priority}: ${p.diagnosis_fa}` }));
+    openFormModal("ویرایش پیشنهاد فعال درمانی", [
+      { name: "protocol_id", label: "پروتکل انتخاب‌شده", type: "select", value: ar.protocol_id || opts[0]?.value || "", options: opts, full: true },
+      { name: "headline_fa", label: "تیتر پیشنهاد فعال", value: ar.headline_fa || "", full: true, required: true },
+      { name: "rationale_fa", label: "استدلال بالینی", type: "textarea", value: ar.rationale_fa || "", full: true, required: true },
+      { name: "immediate_steps_fa", label: "گام‌های اجرایی (هر گام در یک خط)", type: "textarea", value: (ar.immediate_steps_fa || []).join("\n"), full: true },
+      { name: "hard_blocks_fa", label: "خط قرمزهای ایمنی (هر مورد در یک خط)", type: "textarea", value: (ar.hard_blocks_fa || []).join("\n"), full: true }
+    ], async (fd) => {
+      const splitL = (s) => String(s || "").split("\n").map((x) => x.trim()).filter(Boolean);
+      tp.active_recommendation = {
+        protocol_id: fd.protocol_id,
+        headline_fa: fd.headline_fa,
+        rationale_fa: fd.rationale_fa,
+        immediate_steps_fa: splitL(fd.immediate_steps_fa),
+        hard_blocks_fa: splitL(fd.hard_blocks_fa)
+      };
+      await dbm.commitLocal("tp_active_rec_updated");
+      renderTreatmentProtocols();
+      renderReport();
+      toast("پیشنهاد فعال ذخیره شد.");
+    });
+  }
+
+  function openProtocolModal(existing) {
+    const nextPri = (D().treatment_protocols?.protocols || []).length + 1;
+    openFormModal(existing ? "ویرایش پروتکل درمانی" : "افزودن پروتکل درمانی جدید", [
+      { name: "priority", label: "شماره اولویت", type: "number", value: existing?.priority ?? nextPri, required: true },
+      { name: "probability_pct", label: "احتمال بیزی (%)", type: "number", value: existing?.probability_pct ?? 15, required: true },
+      { name: "diagnosis_fa", label: "نام تشخیص / پروتکل", value: existing?.diagnosis_fa || "", full: true, required: true },
+      { name: "cure_rate_fa", label: "نرخ بهبودی / پیش‌آگهی", value: existing?.cure_rate_fa || "" },
+      { name: "status", label: "وضعیت", type: "select", value: existing?.status || "conditional", options: [
+        { value: "active", label: "پیشنهاد فعال" },
+        { value: "standby", label: "آماده‌باش (خط دوم)" },
+        { value: "conditional", label: "مشروط به تست/یافته" },
+        { value: "started", label: "شروع‌شده" },
+        { value: "stopped", label: "متوقف‌شده" }
+      ]},
+      { name: "status_label_fa", label: "برچسب کوتاه وضعیت", value: existing?.status_label_fa || "مشروط به تست/یافته" },
+      { name: "duration_fa", label: "خلاصه مدت درمان", value: existing?.duration_fa || "" },
+      { name: "entry_gate_fa", label: "گیت ورود / پیش‌نیاز تشخیصی", type: "textarea", value: existing?.entry_gate_fa || "", full: true },
+      { name: "monitoring_fa", label: "برنامه پایش", type: "textarea", value: existing?.monitoring_fa || "", full: true },
+      { name: "switch_rule_fa", label: "شرط تغییر مسیر درمانی", type: "textarea", value: existing?.switch_rule_fa || "", full: true },
+      { name: "evidence_fa", label: "مبنای شواهد علمی / رفرنس‌ها", value: existing?.evidence_fa || "", full: true }
+    ], async (fd) => {
+      const rec = {
+        id: existing ? existing.id : uid("tp"),
+        priority: Number(fd.priority) || nextPri,
+        diagnosis_fa: fd.diagnosis_fa,
+        probability_pct: Math.max(0, Math.min(100, Number(fd.probability_pct) || 0)),
+        cure_rate_fa: fd.cure_rate_fa,
+        status: fd.status,
+        status_label_fa: fd.status_label_fa,
+        entry_gate_fa: fd.entry_gate_fa,
+        duration_fa: fd.duration_fa,
+        monitoring_fa: fd.monitoring_fa,
+        switch_rule_fa: fd.switch_rule_fa,
+        evidence_fa: fd.evidence_fa,
+        drugs: existing ? (existing.drugs || []) : []
+      };
+      if (existing) Object.assign(existing, rec);
+      else {
+        D().treatment_protocols.protocols.push(rec);
+        state.openProtocolIds.add(rec.id);
+      }
+      await dbm.commitLocal(existing ? "tp_protocol_updated" : "tp_protocol_added");
+      renderHeader();
+      renderTreatmentProtocols();
+      renderReport();
+      toast(existing ? "پروتکل به‌روزرسانی شد." : "پروتکل جدید اضافه شد.");
+    });
+  }
+
+  function openProtocolDrugModal(protocolId, existing) {
+    const p = (D().treatment_protocols?.protocols || []).find((x) => x.id === protocolId);
+    if (!p) return;
+    openFormModal(existing ? "ویرایش دارو در پروتکل" : "افزودن دارو به پروتکل", [
+      { name: "generic_name", label: "نام ژنریک دارو", value: existing?.generic_name || "", ltr: true, required: true },
+      { name: "role_fa", label: "نقش دارو در پروتکل", value: existing?.role_fa || "" },
+      { name: "brands_fa", label: "اسامی تجاری (ایران و جهان)", value: existing?.brands_fa || "", full: true, required: true },
+      { name: "dose_min_mg_kg", label: "حداقل دوز (mg/kg)", type: "number", step: "0.01", value: existing?.dose_min_mg_kg ?? "" },
+      { name: "dose_max_mg_kg", label: "حداکثر دوز (mg/kg)", type: "number", step: "0.01", value: existing?.dose_max_mg_kg ?? "" },
+      { name: "availability_level", label: "سطح دسترسی در لوکیشن", type: "select", value: existing?.availability_level || "high_local", options: [
+        { value: "high_local", label: "🟢 فراوان در فومن/رشت" },
+        { value: "rasht_online", label: "🔵 رشت / آنلاین ایران" },
+        { value: "limited_import", label: "🟠 وارداتی محدود" },
+        { value: "tehran_special", label: "🟣 تهران / تأمین تخصصی" }
+      ]},
+      { name: "availability_label_fa", label: "برچسب دسترسی", value: existing?.availability_label_fa || "فراوان در فومن/رشت" },
+      { name: "is_primary", label: "خط اول / اصلی؟", type: "select", value: existing?.is_primary ? "yes" : "no", options: [
+        { value: "yes", label: "بله — داروی اصلی (★)" },
+        { value: "no", label: "خیر — جایگزین / پشتیبان" }
+      ]},
+      { name: "dose_schedule_fa", label: "توضیح دوز و ریتم مصرف", type: "textarea", value: existing?.dose_schedule_fa || "", full: true, required: true },
+      { name: "practical_pack_fa", label: "شکل عملی مصرف / پیپت / قرص", value: existing?.practical_pack_fa || "", full: true },
+      { name: "sourcing_tip_fa", label: "راهنمای تهیه در فومن / رشت / ایران", type: "textarea", value: existing?.sourcing_tip_fa || "", full: true },
+      { name: "caution_fa", label: "هشدار ایمنی و پایش", type: "textarea", value: existing?.caution_fa || "", full: true }
+    ], async (fd) => {
+      const rec = {
+        id: existing ? existing.id : uid("dr"),
+        generic_name: fd.generic_name,
+        role_fa: fd.role_fa,
+        brands_fa: fd.brands_fa,
+        dose_min_mg_kg: fd.dose_min_mg_kg !== "" ? Number(fd.dose_min_mg_kg) : null,
+        dose_max_mg_kg: fd.dose_max_mg_kg !== "" ? Number(fd.dose_max_mg_kg) : null,
+        dose_unit: "mg/kg",
+        dose_schedule_fa: fd.dose_schedule_fa,
+        practical_pack_fa: fd.practical_pack_fa,
+        availability_level: fd.availability_level,
+        availability_label_fa: fd.availability_label_fa,
+        sourcing_tip_fa: fd.sourcing_tip_fa,
+        caution_fa: fd.caution_fa,
+        is_primary: fd.is_primary === "yes"
+      };
+      if (!p.drugs) p.drugs = [];
+      if (existing) Object.assign(existing, rec);
+      else p.drugs.push(rec);
+      state.openProtocolIds.add(protocolId);
+      await dbm.commitLocal(existing ? "tp_drug_updated" : "tp_drug_added");
+      renderTreatmentProtocols();
+      renderReport();
+      toast(existing ? "دارو به‌روزرسانی شد." : "داروی جدید اضافه شد.");
+    });
+  }
+
+  function openSourcingModal(existing) {
+    openFormModal(existing ? "ویرایش مرکز تأمین / داروخانه" : "افزودن مرکز تأمین / داروخانه جدید", [
+      { name: "title_fa", label: "نام مرکز / کانال تأمین", value: existing?.title_fa || "", required: true },
+      { name: "city_fa", label: "شهر / منطقه", value: existing?.city_fa || "فومن / رشت" },
+      { name: "scope_fa", label: "حوزه فعالیت / نوع مرکز", value: existing?.scope_fa || "", full: true },
+      { name: "items_fa", label: "داروها و خدمات قابل دریافت", type: "textarea", value: existing?.items_fa || "", full: true, required: true },
+      { name: "contact_note_fa", label: "تلفن، آدرس یا یادداشت سفارش", type: "textarea", value: existing?.contact_note_fa || "", full: true }
+    ], async (fd) => {
+      const rec = {
+        id: existing ? existing.id : uid("src"),
+        title_fa: fd.title_fa,
+        city_fa: fd.city_fa,
+        scope_fa: fd.scope_fa,
+        items_fa: fd.items_fa,
+        contact_note_fa: fd.contact_note_fa
+      };
+      if (!D().treatment_protocols.sourcing_channels) D().treatment_protocols.sourcing_channels = [];
+      if (existing) Object.assign(existing, rec);
+      else D().treatment_protocols.sourcing_channels.push(rec);
+      await dbm.commitLocal(existing ? "tp_source_updated" : "tp_source_added");
+      renderTreatmentProtocols();
+      toast(existing ? "مرکز تأمین به‌روزرسانی شد." : "مرکز تأمین جدید اضافه شد.");
+    });
+  }
+
   /* ==================== GLOBAL INIT ==================== */
   function renderAll() {
     const weights = D()?.weights || [];
@@ -4190,6 +4822,7 @@
     renderSimilarCases();
     renderAnalysis();
     renderRescuePlan();
+    renderTreatmentProtocols();
     renderTimeline();
     renderDataCloud();
     renderModelOpinions();
